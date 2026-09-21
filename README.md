@@ -1,69 +1,51 @@
-# Film Color Reference 🎞️
+# Film Rendition Reference
 
-An interactive web application for comparing the color science of various analog film stocks. This tool visualizes vectorscope analysis data using radar charts, allowing photographers to make informed decisions about which film stock involves the specific color comparisons they need for their projects.
+A SvelteKit reference that keeps manufacturer specifications separate from experimental film-rendition observations. The application charts only source-supported measurements, exposes uncertainty and methodology, and withholds numeric graphics for `spec-only` or `pending` records.
 
-## 🌟 Features
+## What is included
 
-- **Interactive Radar Charts**: Visualize how different film stocks handle 6 primary color channels (Red, Yellow, Green, Cyan, Blue, Magenta).
-- **Multi-Film Comparison**: Select and compare up to 3 different film stocks simultaneously against a neutral baseline.
-- **Detailed Analysis**: View in-depth color science breakdowns, "Best For" use cases, and technical details for each film.
-- **Internationalization**: Fully localized in English, Spanish, and French.
-- **Responsive Design**: Seamless experience across desktop and mobile devices.
-- **Dark/Light Mode**: Automatic theme detection with manual toggle.
-- **Accessibility**: Built with a11y best practices, including screen reader support and keyboard navigation.
+- 14 PARVEC Part 1 films with timestamped, checksummed evidence records.
+- 60 product records and 68 references, including 19 additions in the September 2026 audit. These are product records, not 60 independently tested emulsions.
+- Six author-reported overall figures: three reported decreases, two unsigned differences, and one spoken increase with conflicting chart semantics. None is independently reproduced; error bounds are unknown.
+- The 14 original six-axis shapes remain available as approximate video overlays. They are stored separately from measurements, visibly labeled, excluded from calculations, and preserved in the audit archive. No numeric per-hue measurement set currently passes the evidence threshold.
+- 46 specification-only records spanning still, creative, cinema, reversal and historical products. Old data-sheet formats do not establish current supply.
+- A searchable `/research` library with calculation rules, color-reference limitations, source dates and historical/model provenance caveats.
+- First-party specification links, emulsion-family IDs, aliases, lifecycle, generation, process, format, and speed metadata.
+- Rights-gated evidence UI: internal frames stay outside the public site until cleared, with timestamped video links as the fallback.
+- Responsive, keyboard-accessible comparison and source/method panels.
 
-## 🚀 Tech Stack
+Screenshots document what a source reported. They are not colorimetric truth and are never sampled for measurements.
 
-- **Framework**: [SvelteKit](https://kit.svelte.dev/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Runtime/Package Manager**: [Bun](https://bun.sh/)
-- **Styling**: Native CSS with Custom Properties (Variables)
-- **Icons**: Custom SVG icons & integration
+## Data model
 
-## 🛠️ Getting Started
+Data lives in:
 
-### Prerequisites
+- `src/lib/data/filmStocks.ts` — film identity, specifications, and separate rendition profiles.
+- `src/lib/data/sources.ts` — attributable research and manufacturer sources.
+- `src/lib/data/researchCatalog.ts` — newly researched specifications and document links.
+- `research/2026-09-15-audit.md` — findings, retired values, calculation examples and remaining evidence gaps.
+- `src/lib/data/parvecEvidence.ts` — timestamps, paths, dimensions, checksums, capture dates, and rights state.
+- `research/parvec-part-1/` — internal captures, display crops, contact sheet, and capture policy.
 
-- [Bun](https://bun.sh/) installed on your machine.
+Every numeric metric requires a value, unit, precision, derivation, source, method, confidence, and an uncertainty explanation. Unknown uncertainty is `null`, never a guessed error bar. Unsigned differences cannot be formatted as signed deltas. Graph digitization requires a linked extraction record. Approximate display overlays use a separate type and are never valid calculation inputs. Results from different studies must remain separate and must not be averaged into a synthetic profile.
 
-### Installation
+## Development
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/FilmReference.git
-   cd FilmReference
-   ```
+```bash
+bun install
+bun run dev
+```
 
-2. Install dependencies:
-   ```bash
-   bun install
-   ```
+Quality gates:
 
-3. Start the development server:
-   ```bash
-   bun run dev
-   ```
+```bash
+bun run validate:data
+bun run check
+bun run build
+```
 
-4. Open your browser and navigate to `http://localhost:5173`.
+`validate:data` verifies schema invariants, all 14 PARVEC film/evidence links, timestamps, JPEG signatures, SHA-256 checksums, rights gating, reported-value transcription fixtures, unresolved-sign formatting, uncertainty handling and corrected identity/specification regressions. It validates internal consistency, not the underlying experiment's numerical accuracy.
 
-## 📊 Data & Attribution
+## Attribution
 
-The vectorscope analysis data and color science findings presented in this application are derived from **Parvec's** extensive research.
-
-- **Source**: [Every 35mm Film Color Science Explained](https://www.youtube.com/watch?v=AVFTtE-8C94) by Parvec.
-
-This tool was built to make that valuable technical data more accessible and interactive for the film photography community.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-Built while drinking chocolate milk by [Ronny](https://ron.nyc) in NYC.
+The initial rendition study is [Every 35mm Film Color Science Explained — Part 1](https://www.youtube.com/watch?v=AVFTtE-8C94) by PARVEC. Manufacturer claims are attributed qualitative or specification information, never relabeled as experimental results.

@@ -1,8 +1,6 @@
 <script lang="ts">
   import type { FilmStock } from "$lib/data/filmStocks";
   import { t } from "$lib/i18n";
-  import { getLocalizedFilmContent } from "$lib/data/filmStocksTranslations";
-  import { language } from "$lib/i18n";
 
   interface Props {
     films: FilmStock[];
@@ -40,7 +38,7 @@
     const action = isFilmSelected ? $t.a11yDeselectFilm : $t.a11ySelectFilm;
     const status = isFilmSelected ? $t.a11yFilmSelected : "";
     const disabled = !canSelectFilm ? $t.a11yMaxFilmsSelected : "";
-    return `${action}: ${film.name}, ISO ${film.iso}, ${film.manufacturer}. ${status} ${disabled}`.trim();
+    return `${action}: ${film.name}, ${film.speed.label}, ${film.manufacturer}. ${status} ${disabled}`.trim();
   }
 </script>
 
@@ -71,7 +69,7 @@
       ></div>
       <div class="film-info">
         <span class="film-name">{$t.reference}</span>
-        <span class="film-meta">{$t.neutralBaseline}</span>
+        <span class="film-meta">{$t.digitalTargetBaseline}</span>
       </div>
       <div class="check-icon" class:visible={showReference} aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -108,11 +106,15 @@
             : 'var(--border-subtle)'};"
           aria-hidden="true"
         >
-          <img src={film.image} alt="" class="film-image" loading="lazy" />
+          {#if film.image}
+            <img src={film.image} alt="" class="film-image" loading="lazy" />
+          {:else}
+            <span class="film-placeholder">{film.name.slice(0, 2).toUpperCase()}</span>
+          {/if}
         </div>
         <div class="film-info">
           <span class="film-name">{film.name}</span>
-          <span class="film-meta">ISO {film.iso} • {film.manufacturer}</span>
+          <span class="film-meta">{film.speed.label} • {film.manufacturer}</span>
         </div>
         <div
           class="check-icon"
@@ -249,6 +251,16 @@
     height: 100%;
     object-fit: cover;
     transition: transform 0.2s ease;
+  }
+
+  .film-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
   }
 
   .film-item:hover .film-image {

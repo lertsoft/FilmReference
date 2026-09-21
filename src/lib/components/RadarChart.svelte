@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { FilmStock } from "$lib/data/filmStocks";
-  import { referenceBaseline } from "$lib/data/filmStocks";
   import { t } from "$lib/i18n";
+  import VectorscopeChart from "./VectorscopeChart.svelte";
 
   interface Props {
     selectedFilms: FilmStock[];
@@ -11,7 +11,10 @@
 
   let { selectedFilms, showReference }: Props = $props();
 
-  let canvas: HTMLCanvasElement;
+  type ChartView = "vectorscope" | "assumption";
+  let activeView: ChartView = $state("vectorscope");
+
+  let canvas: HTMLCanvasElement | null = $state(null);
   let ctx: CanvasRenderingContext2D | null = null;
 
   const colors = [
@@ -29,8 +32,9 @@
   let colorLabels: string[] = [];
   $effect(() => {
     colorLabels = [$t.red, $t.yellow, $t.green, $t.cyan, $t.blue, $t.magenta];
-    drawChart();
+    if (activeView === "assumption") drawChart();
   });
+
   const colorKeys = [
     "red",
     "yellow",
@@ -40,22 +44,29 @@
     "magenta",
   ] as const;
 
-  function getFilmData(film: FilmStock | null) {
-    if (!film) return colorKeys.map(() => 1);
-    return colorKeys.map((key) => film.vectorscope_analysis[key].saturation);
+  function getFilmData(film: FilmStock): number[] | null {
+    const measuredProfile = film.rendition?.saturationByHue;
+    if (measuredProfile) return colorKeys.map((key) => measuredProfile[key].value);
+    const approximateProfile = film.rendition?.approximateOverlay;
+    if (approximateProfile) return colorKeys.map((key) => approximateProfile.values[key]);
+    return null;
   }
 
   function getComputedColor(varName: string): string {
-    return getComputedStyle(document.documentElement)
-      .getPropertyValue(varName)
-      .trim();
+    return typeof window !== "undefined"
+      ? getComputedStyle(document.documentElement).getPropertyValue(varName).trim()
+      : "";
   }
 
   function drawChart() {
-    if (!ctx || !canvas) return;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
 
     canvas.width = rect.width * dpr;
     canvas.height = rect.height * dpr;
@@ -67,6 +78,7 @@
     const centerY = height / 2;
     const maxRadius = Math.min(width, height) / 2 - 60;
     const levels = 5;
+    const maximum = Math.max(2, ...selectedFilms.flatMap((film) => getFilmData(film) ?? []));
     const angleStep = (Math.PI * 2) / 6;
 
     // Get theme-aware colors
@@ -124,17 +136,12 @@
       );
     }
 
-    // Draw film polygons
+    // Draw measured profiles or explicitly labeled visual transcriptions
     selectedFilms.forEach((film, index) => {
       const data = getFilmData(film);
+      if (!data) return;
       const color = colors[index];
       drawPolygon(data, color.fill, color.stroke, 2.5, false);
-    });
-
-    // Draw data points for films
-    selectedFilms.forEach((film, index) => {
-      const data = getFilmData(film);
-      const color = colors[index];
       drawDataPoints(data, color.stroke);
     });
 
@@ -148,8 +155,7 @@
       ctx!.beginPath();
       for (let i = 0; i < 6; i++) {
         const angle = angleStep * i - Math.PI / 2;
-        const value = Math.min(data[i], 2); // Cap at 2x for display
-        const radius = (value / 2) * maxRadius;
+        const radius = (data[i] / maximum) * maxRadius;
         const x = centerX + Math.cos(angle) * radius;
         const y = centerY + Math.sin(angle) * radius;
 
@@ -180,24 +186,15 @@
     function drawDataPoints(data: number[], color: string) {
       for (let i = 0; i < 6; i++) {
         const angle = angleStep * i - Math.PI / 2;
-        const value = Math.min(data[i], 2);
-        const radius = (value / 2) * maxRadius;
+        const radius = (data[i] / maximum) * maxRadius;
         const x = centerX + Math.cos(angle) * radius;
         const y = centerY + Math.sin(angle) * radius;
 
-        // Outer glow
         ctx!.beginPath();
-        ctx!.arc(x, y, 8, 0, Math.PI * 2);
-        ctx!.fillStyle = color.replace(")", ", 0.2)").replace("rgb", "rgba");
-        ctx!.fill();
-
-        // Inner point
-        ctx!.beginPath();
-        ctx!.arc(x, y, 5, 0, Math.PI * 2);
+        ctx!.arc(x, y, 7, 0, Math.PI * 2);
         ctx!.fillStyle = color;
         ctx!.fill();
 
-        // White center
         ctx!.beginPath();
         ctx!.arc(x, y, 2, 0, Math.PI * 2);
         ctx!.fillStyle = "#fff";
@@ -219,84 +216,218 @@
   }
 
   onMount(() => {
-    ctx = canvas.getContext("2d");
-    drawChart();
-
-    const resizeObserver = new ResizeObserver(() => {
+    if (activeView === "assumption") {
       drawChart();
-    });
-    resizeObserver.observe(canvas);
+    }
 
-    // Watch for theme changes
-    const themeObserver = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.attributeName === "class") {
+    if (canvas) {
+      const ro = new ResizeObserver(() => {
+        if (activeView === "assumption") {
           drawChart();
         }
       });
-    });
-    themeObserver.observe(document.documentElement, { attributes: true });
+      ro.observe(canvas);
 
-    return () => {
-      resizeObserver.disconnect();
-      themeObserver.disconnect();
-    };
+      const themeObserver = new MutationObserver(() => {
+        if (activeView === "assumption") {
+          drawChart();
+        }
+      });
+      themeObserver.observe(document.documentElement, { attributes: true });
+
+      return () => {
+        ro.disconnect();
+        themeObserver.disconnect();
+      };
+    }
   });
 
   $effect(() => {
-    // Re-draw when films or reference changes
+    // Re-draw when view, films, or reference changes
+    activeView;
     selectedFilms;
     showReference;
-    drawChart();
+    colorLabels;
+    if (activeView === "assumption") {
+      requestAnimationFrame(() => drawChart());
+    }
   });
 </script>
 
-<div class="chart-container">
-  <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
-  <canvas
-    bind:this={canvas}
-    role="img"
-    aria-label={$t.a11yRadarChartDescription}
+<div class="multi-chart-root">
+  <!-- View Mode Switcher -->
+  <div class="view-switch-tabs" role="tablist" aria-label="Color analysis view mode">
+    <button
+      class="view-tab-btn"
+      class:active={activeView === "vectorscope"}
+      onclick={() => (activeView = "vectorscope")}
+      role="tab"
+      aria-selected={activeView === "vectorscope"}
+      id="tab-vectorscope"
+      aria-controls="panel-vectorscope"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" /><line x1="12" y1="2" x2="12" y2="22" /><line x1="2" y1="12" x2="22" y2="12" />
+      </svg>
+      <span>{$t.viewVectorscope}</span>
+    </button>
+
+    <button
+      class="view-tab-btn"
+      class:active={activeView === "assumption"}
+      onclick={() => {
+        activeView = "assumption";
+        requestAnimationFrame(() => drawChart());
+      }}
+      role="tab"
+      aria-selected={activeView === "assumption"}
+      id="tab-assumption"
+      aria-controls="panel-assumption"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" />
+      </svg>
+      <span>{$t.viewAssumption}</span>
+    </button>
+  </div>
+
+  <!-- Active View Panels -->
+  <div
+    id="panel-vectorscope"
+    role="tabpanel"
+    aria-labelledby="tab-vectorscope"
+    class:hidden-panel={activeView !== "vectorscope"}
   >
-    <p>{$t.a11yRadarChartDescription}</p>
-    <ul>
-      {#each selectedFilms as film}
-        <li>{film.name}: {film.description}</li>
-      {/each}
-    </ul>
-  </canvas>
-
-  <div class="legend">
-    {#if showReference}
-      <div class="legend-item">
-        <span class="legend-color reference"></span>
-        <span class="legend-text">{$t.reference}</span>
-      </div>
-    {/if}
-    {#each selectedFilms as film, i}
-      <div class="legend-item">
-        <span class="legend-color" style="background: {colors[i].stroke}"
-        ></span>
-        <span class="legend-text">{film.name}</span>
-      </div>
-    {/each}
+    <VectorscopeChart {selectedFilms} {showReference} />
   </div>
 
-  <div class="chart-info">
-    <span class="info-label">R</span>={$t.red},
-    <span class="info-label">Y</span>={$t.yellow},
-    <span class="info-label">G</span>={$t.green},
-    <span class="info-label">C</span>={$t.cyan},
-    <span class="info-label">B</span>={$t.blue},
-    <span class="info-label">M</span>={$t.magenta}
-  </div>
+  <div
+    id="panel-assumption"
+    role="tabpanel"
+    aria-labelledby="tab-assumption"
+    class="chart-container"
+    class:hidden-panel={activeView !== "assumption"}
+  >
+      {#if selectedFilms.some((film) => film.rendition?.approximateOverlay)}
+        <div class="data-notice approximate">
+          <strong>Assumption (6-Axis Visual Approximation)</strong>
+          <p>
+            Shapes preserve the original video-based visual transcription. They are not calibrated measurements and are not used to calculate the reported percentages.
+          </p>
+          <a href="/research#methodology">How to read this chart</a>
+        </div>
+      {:else if selectedFilms.length > 0 && !selectedFilms.some((film) => film.rendition?.saturationByHue)}
+        <div class="data-notice">
+          <strong>No overlay for this film</strong>
+          <p>No defensible per-hue shape is available for the selected product. The baseline is schematic, not a measured color target.</p>
+          <a href="/research#methodology">Calculation and color-reference audit</a>
+        </div>
+      {/if}
+
+      <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
+      <canvas
+        bind:this={canvas}
+        role="img"
+        aria-label={$t.a11yRadarChartDescription}
+      >
+        <p>{$t.a11yRadarChartDescription}</p>
+        <ul>
+          {#each selectedFilms as film}
+            <li>{film.name}: {film.description}</li>
+          {/each}
+        </ul>
+      </canvas>
+
+      <div class="legend">
+        {#if showReference}
+          <div class="legend-item">
+            <span class="legend-color reference"></span>
+            <span class="legend-text">{$t.reference}</span>
+          </div>
+        {/if}
+        {#each selectedFilms as film, i}
+          <div class="legend-item">
+            <span class="legend-color" style="background: {colors[i].stroke}"></span>
+            <span class="legend-text">
+              {#if film.rendition?.saturationByHue}
+                {film.name} · measured profile
+              {:else if film.rendition?.approximateOverlay}
+                {film.name} · assumption overlay
+              {:else}
+                {film.name}: no verified per-hue profile
+              {/if}
+            </span>
+          </div>
+        {/each}
+      </div>
+
+      <div class="chart-info">
+        <span class="info-label">R</span>={$t.red},
+        <span class="info-label">Y</span>={$t.yellow},
+        <span class="info-label">G</span>={$t.green},
+        <span class="info-label">C</span>={$t.cyan},
+        <span class="info-label">B</span>={$t.blue},
+        <span class="info-label">M</span>={$t.magenta}
+      </div>
+    </div>
 </div>
 
 <style>
+  .hidden-panel {
+    display: none !important;
+  }
+
+  .multi-chart-root {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  /* Segmented pill switcher */
+  .view-switch-tabs {
+    display: flex;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 0.25rem;
+    gap: 0.25rem;
+    width: fit-content;
+    align-self: center;
+  }
+
+  .view-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .view-tab-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .view-tab-btn.active {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Radar canvas container */
   .chart-container {
     position: relative;
     width: 100%;
-    height: 100%;
     min-height: 400px;
     display: flex;
     flex-direction: column;
@@ -305,8 +436,8 @@
 
   canvas {
     width: 100%;
-    height: 100%;
-    flex: 1;
+    height: clamp(360px, 50vh, 520px);
+    flex: 0 0 clamp(360px, 50vh, 520px);
   }
 
   .legend {
@@ -317,7 +448,7 @@
     margin-top: 1rem;
     padding: 0.75rem 1.5rem;
     background: var(--bg-elevated);
-    border-radius: 9999px;
+    border-radius: 8px;
     transition: background-color 0.25s ease;
   }
 
@@ -340,7 +471,7 @@
   }
 
   .legend-text {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     font-weight: 500;
     color: var(--text-secondary);
   }
@@ -355,5 +486,46 @@
   .info-label {
     color: var(--text-secondary);
     font-weight: 600;
+  }
+
+  .data-notice {
+    width: 100%;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.75rem 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .data-notice.approximate {
+    border-left: 2px solid var(--accent-warning);
+    padding-left: 0.75rem;
+  }
+
+  .data-notice p {
+    color: var(--text-muted);
+  }
+
+  .data-notice a {
+    color: var(--accent-primary);
+  }
+
+  @media (max-width: 768px) {
+    .view-switch-tabs {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .view-tab-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.7rem;
+    }
+    canvas {
+      height: 320px;
+      flex-basis: 320px;
+    }
+    .data-notice {
+      padding-top: 0.5rem;
+    }
   }
 </style>

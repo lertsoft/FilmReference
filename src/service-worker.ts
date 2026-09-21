@@ -10,7 +10,7 @@ const ASSETS = [
 ];
 
 // HTML pages to pre-cache for offline navigation
-const ROUTES = ['/', '/about'];
+const ROUTES = ['/', '/about', '/research'];
 
 // Skip waiting to activate immediately on update
 (self as any).addEventListener('install', (event: any) => {

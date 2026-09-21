@@ -8,6 +8,8 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
+		"validate:data": "bun run scripts/validate-film-data.ts",
+		"test": "bun run validate:data && bun run check",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
@@ -19,9 +21,5 @@
 		"svelte-check": "^4.3.4",
 		"typescript": "^5.9.3",
 		"vite": "^7.2.6"
-	},
-	"dependencies": {
-		"chart.js": "^4.5.1",
-		"svelte-chartjs": "^3.1.5"
 	}
 }

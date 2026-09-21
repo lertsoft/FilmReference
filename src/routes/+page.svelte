@@ -20,7 +20,9 @@
     filmStocks.filter(
       (film) =>
         film.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        film.manufacturer.toLowerCase().includes(searchQuery.toLowerCase()),
+        film.manufacturer.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        film.aliases.some((alias) => alias.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        film.emulsionFamilyId.toLowerCase().includes(searchQuery.toLowerCase()),
     ),
   );
 
@@ -39,10 +41,10 @@
 </script>
 
 <svelte:head>
-  <title>Film Color Reference | Quick Reference for Film Color Science</title>
+  <title>Film Rendition Reference | Source-aware film research</title>
   <meta
     name="description"
-    content="Interactive references of analog film color science. Compare vectorscope analysis and color response of different film stocks."
+    content="Compare source-backed film rendition observations, manufacturer specifications, evidence timestamps, and clearly labeled uncertainty."
   />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 </svelte:head>
@@ -89,6 +91,7 @@
           aria-label={$t.searchPlaceholder}
         />
       </div>
+      <a href="/research" class="about-link desktop-only">Research</a>
       <a href="/about" class="about-link desktop-only">
         <svg
           width="16"
@@ -585,6 +588,8 @@
     width: 100%;
     height: 100%;
     padding: 0.5rem;
+    min-height: 0;
+    overflow-y: auto;
   }
 
   .right-panel {

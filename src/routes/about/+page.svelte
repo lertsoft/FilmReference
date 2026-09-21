@@ -92,31 +92,23 @@
             <p>{$t.howItWorksIntro}</p>
             <ul class="feature-list">
                 <li>
-                    <span class="color-dot" style="background: #ef4444;"></span>
-                    <strong>{$t.red}</strong> — {$t.howItWorksRedDesc}
-                </li>
-                <li>
-                    <span class="color-dot" style="background: #eab308;"></span>
-                    <strong>{$t.yellow}</strong> — {$t.howItWorksYellowDesc}
-                </li>
-                <li>
-                    <span class="color-dot" style="background: #22c55e;"></span>
-                    <strong>{$t.green}</strong> — {$t.howItWorksGreenDesc}
+                    <span class="color-dot" style="background: #8b5cf6;"></span>
+                    <strong>Manufacturer specification</strong> — ISO/EI, process,
+                    formats, generation, and lifecycle are attributed to first-party sources.
                 </li>
                 <li>
                     <span class="color-dot" style="background: #06b6d4;"></span>
-                    <strong>{$t.cyan}</strong> — {$t.howItWorksCyanDesc}
+                    <strong>Rendition study</strong> — measurements remain tied to a named
+                    workflow, method, source, confidence, and uncertainty.
                 </li>
                 <li>
-                    <span class="color-dot" style="background: #3b82f6;"></span>
-                    <strong>{$t.blue}</strong> — {$t.howItWorksBlueDesc}
-                </li>
-                <li>
-                    <span class="color-dot" style="background: #d946ef;"></span>
-                    <strong>{$t.magenta}</strong> — {$t.howItWorksMagentaDesc}
+                    <span class="color-dot" style="background: #10b981;"></span>
+                    <strong>Analysis evidence</strong> — exact timestamps and archived frames
+                    make transcription auditable; public crops remain rights-gated.
                 </li>
             </ul>
             <p>{$t.howItWorksOutro}</p>
+            <p><a href="/research">Read the calculation audit and browse the technical reference library</a></p>
         </section>
 
         <section class="content-section">

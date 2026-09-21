@@ -1,473 +1,453 @@
 <script lang="ts">
   import type { FilmStock } from "$lib/data/filmStocks";
-  import { getLocalizedFilmContent } from "$lib/data/filmStocksTranslations";
-  import { t, language } from "$lib/i18n";
+  import { formatMeasurement } from "$lib/data/filmStocks";
+  import { evidenceByFilmId } from "$lib/data/parvecEvidence";
+  import { sourceById } from "$lib/data/sources";
+  import { t } from "$lib/i18n";
 
-  interface Props {
-    selectedFilms: FilmStock[];
-  }
-
+  interface Props { selectedFilms: FilmStock[]; }
   let { selectedFilms }: Props = $props();
-
-  const filmColors = ["#ef4444", "#f59e0b", "#8b5cf6"];
-
-  function getBiasIcon(bias: string): string {
-    if (
-      bias.toLowerCase().includes("warm") ||
-      bias.toLowerCase().includes("yellow") ||
-      bias.toLowerCase().includes("red")
-    ) {
-      return "🔥";
-    }
-    if (
-      bias.toLowerCase().includes("cool") ||
-      bias.toLowerCase().includes("blue") ||
-      bias.toLowerCase().includes("cyan")
-    ) {
-      return "❄️";
-    }
-    if (
-      bias.toLowerCase().includes("neutral") ||
-      bias.toLowerCase().includes("natural")
-    ) {
-      return "⚖️";
-    }
-    if (bias.toLowerCase().includes("green")) {
-      return "🌿";
-    }
-    if (bias.toLowerCase().includes("experimental")) {
-      return "🧪";
-    }
-    if (bias.toLowerCase().includes("saturation")) {
-      return "🎨";
-    }
-    return "📊";
-  }
-
-  function getStrengthBars(film: FilmStock): { warm: number; cool: number } {
-    const analysis = film.vectorscope_analysis;
-    const warmAvg =
-      (analysis.red.saturation +
-        analysis.yellow.saturation +
-        analysis.magenta.saturation) /
-      3;
-    const coolAvg =
-      (analysis.green.saturation +
-        analysis.cyan.saturation +
-        analysis.blue.saturation) /
-      3;
-    return {
-      warm: Math.min((warmAvg / 1.6) * 100, 100),
-      cool: Math.min((coolAvg / 1.6) * 100, 100),
-    };
-  }
-
-  // Get localized film content, with fallback to original data
-  function getLocalizedBias(film: FilmStock): string {
-    const localized = getLocalizedFilmContent(film.id, $language);
-    return localized?.overall_bias || film.vectorscope_analysis.overall_bias;
-  }
-
-  function getLocalizedDescription(film: FilmStock): string {
-    const localized = getLocalizedFilmContent(film.id, $language);
-    return localized?.description || film.description;
-  }
-
-  function getLocalizedColorNotes(film: FilmStock): string {
-    const localized = getLocalizedFilmContent(film.id, $language);
-    return localized?.color_palette_notes || film.color_palette_notes;
-  }
-
-  function getLocalizedBestFor(film: FilmStock): string[] {
-    const localized = getLocalizedFilmContent(film.id, $language);
-    return localized?.best_for || film.best_for;
-  }
+  const colors = ["#ef4444", "#f59e0b", "#8b5cf6"];
 </script>
 
 <div class="analysis-container">
-  <div class="analysis-header">
+  <header class="analysis-header">
     <div class="header-icon" aria-hidden="true">
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path d="M12 2L2 7l10 5 10-5-10-5z" />
-        <path d="M2 17l10 5 10-5" />
-        <path d="M2 12l10 5 10-5" />
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
       </svg>
     </div>
-    <div class="header-text">
-      <h3>{$t.smartAnalysis}</h3>
-      <span class="header-badge">{$t.colorScience}</span>
-    </div>
-  </div>
-
+    <div class="header-text"><h2>{$t.smartAnalysis}</h2><span class="header-badge">{$t.colorScience}</span></div>
+  </header>
   {#if selectedFilms.length === 0}
     <div class="empty-state">
       <div class="empty-icon" aria-hidden="true">
-        <svg
-          width="32"
-          height="32"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 8v4M12 16h.01" />
-        </svg>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" /></svg>
       </div>
       <p>{$t.selectFilmPrompt}</p>
     </div>
   {:else}
-    <div class="films-analysis">
-      {#each selectedFilms as film, i}
-        <div class="film-analysis" style="--film-color: {filmColors[i]}">
-          <div class="film-header">
-            <span
-              class="film-dot"
-              style="background: {filmColors[i]}"
-              aria-hidden="true"
-            ></span>
-            <h4>{film.name}</h4>
-          </div>
-
-          <div class="bias-badge">
-            <span class="bias-icon" aria-hidden="true"
-              >{getBiasIcon(film.vectorscope_analysis.overall_bias)}</span
-            >
-            <span class="bias-text">{getLocalizedBias(film)}</span>
-          </div>
-
-          <p class="film-description">{getLocalizedDescription(film)}</p>
-
-          <div class="color-bars">
-            <div class="bar-group">
-              <div class="bar-label">
-                <span>{$t.warmTones}</span>
-                <span class="bar-value"
-                  >{getStrengthBars(film).warm.toFixed(0)}%</span
-                >
-              </div>
-              <div class="bar-track warm">
-                <div
-                  class="bar-fill"
-                  style="width: {getStrengthBars(film).warm}%"
-                ></div>
-              </div>
-            </div>
-            <div class="bar-group">
-              <div class="bar-label">
-                <span>{$t.coolTones}</span>
-                <span class="bar-value"
-                  >{getStrengthBars(film).cool.toFixed(0)}%</span
-                >
-              </div>
-              <div class="bar-track cool">
-                <div
-                  class="bar-fill"
-                  style="width: {getStrengthBars(film).cool}%"
-                ></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="palette-notes">
-            <h5>{$t.colorNotes}</h5>
-            <p>{getLocalizedColorNotes(film)}</p>
-          </div>
-
-          <div class="best-for">
-            <h5>{$t.bestFor}</h5>
-            <div class="tags">
-              {#each getLocalizedBestFor(film) as use}
-                <span class="tag">{use}</span>
-              {/each}
-            </div>
-          </div>
+    {#if selectedFilms.length > 1}
+      <div class="comparison-summary">
+        <div class="summary-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10" /><path d="M12 20V4" /><path d="M6 20v-6" />
+          </svg>
+          <span>{$t.reportedDeltaTitle} (Comparison)</span>
         </div>
+        <div class="summary-chips">
+          {#each selectedFilms as film, idx}
+            {@const metric = film.rendition?.overallSaturationDelta}
+            <div class="summary-chip">
+              <span class="chip-color-dot" style="background: {colors[idx]}"></span>
+              <span class="chip-name">{film.name}:</span>
+              {#if metric}
+                <span class="chip-val" class:positive={metric.value > 0 && metric.unit === 'percent-delta'} class:negative={metric.value < 0}>
+                  {formatMeasurement(metric)}
+                </span>
+              {:else}
+                <span class="chip-val muted">No delta</span>
+              {/if}
+            </div>
+          {/each}
+        </div>
+      </div>
+    {/if}
+
+    <div class="records">
+      {#each selectedFilms as film, i}
+        {@const evidence = evidenceByFilmId.get(film.id)}
+        <article class="record" style={`--film-color: ${colors[i]}`}>
+          <header class="record-header"><div><span class="index">0{i + 1}</span><h3>{film.name}</h3></div><span class={`badge badge-${film.verificationStatus}`}>{film.verificationStatus}</span></header>
+          <p class="description">{film.description}</p>
+
+          <!-- Reported Saturation Delta Card -->
+          <section class="delta-card">
+            <div class="delta-card-header">
+              <div class="delta-card-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 20V10" /><path d="M12 20V4" /><path d="M6 20v-6" />
+                </svg>
+                <span>{$t.reportedDeltaTitle}</span>
+              </div>
+              {#if film.rendition?.overallSaturationDelta}
+                {@const metric = film.rendition.overallSaturationDelta}
+                <span
+                  class="delta-value-badge"
+                  class:positive={metric.value > 0 && metric.unit === "percent-delta"}
+                  class:negative={metric.value < 0}
+                >
+                  {formatMeasurement(metric)}
+                </span>
+              {/if}
+            </div>
+
+            {#if film.rendition?.overallSaturationDelta}
+              {@const metric = film.rendition.overallSaturationDelta}
+              <!-- Diverging visual scale meter -->
+              <div class="delta-meter" aria-hidden="true">
+                <div class="delta-meter-track">
+                  <div class="delta-meter-center"></div>
+                  {#if metric.unit === "percent-difference-magnitude"}
+                    <div
+                      class="delta-meter-fill unresolved"
+                      style="left: calc(50% - {Math.min(45, Math.abs(metric.value) * 1.8)}%); width: {Math.min(90, Math.abs(metric.value) * 3.6)}%;"
+                    ></div>
+                  {:else if metric.value < 0}
+                    <div
+                      class="delta-meter-fill negative"
+                      style="right: 50%; width: {Math.min(48, Math.abs(metric.value) * 2)}%;"
+                    ></div>
+                  {:else}
+                    <div
+                      class="delta-meter-fill positive"
+                      style="left: 50%; width: {Math.min(48, Math.abs(metric.value) * 2)}%;"
+                    ></div>
+                  {/if}
+                </div>
+                <div class="delta-meter-labels">
+                  <span>-25% desaturated</span>
+                  <span class="center-label">0% baseline</span>
+                  <span>+15% saturated</span>
+                </div>
+              </div>
+
+              <div class="delta-summary-row">
+                <p class="delta-reading">
+                  {#if metric.unit === "percent-difference-magnitude"}
+                    <strong>|{metric.value}%| delta</strong> relative to digital target (polarity not stated in narration)
+                  {:else if metric.value < 0}
+                    <strong>{Math.abs(metric.value)}% less saturated</strong> than digital target baseline
+                  {:else}
+                    <strong>{metric.value}% more saturated</strong> than digital target baseline
+                  {/if}
+                </p>
+                {#if typeof metric.timestampSeconds === "number"}
+                  <a
+                    class="delta-timestamp-link"
+                    href={`${sourceById.get(metric.sourceId)?.url}&t=${metric.timestampSeconds}s`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    <span>Source video {Math.floor(metric.timestampSeconds / 60)}:{String(metric.timestampSeconds % 60).padStart(2, "0")} ↗</span>
+                  </a>
+                {/if}
+              </div>
+              <p class="fine-print">
+                <b>Method:</b> {metric.method} · <b>Uncertainty:</b> {metric.uncertainty === null ? metric.uncertaintyNote : `±${metric.uncertainty}%`}
+              </p>
+            {:else if film.rendition?.saturationByHue}
+              <div class="delta-notice-inline">
+                <p>No overall saturation aggregate reported in source video. 6-axis hue approximations available in Assumption chart.</p>
+              </div>
+            {:else}
+              <div class="delta-notice-inline">
+                <p>No reported saturation delta published for this film stock.</p>
+              </div>
+            {/if}
+          </section>
+
+          <div class="spec-section-header">
+            <h4>Manufacturer Specifications</h4>
+          </div>
+          <dl class="spec-grid">
+            <div><dt>Speed</dt><dd>{film.speed.label}</dd></div><div><dt>Process</dt><dd>{film.process}</dd></div>
+            <div><dt>Lifecycle</dt><dd>{film.lifecycle}</dd></div><div><dt>Formats</dt><dd>{film.formats.join(", ")}</dd></div>
+            <div><dt>Generation</dt><dd>{film.generation ?? "not established"}</dd></div><div><dt>Emulsion family</dt><dd>{film.emulsionFamilyId}</dd></div>
+          </dl>
+
+          {#if film.bestFor && film.bestFor.length}
+            <section class="block applications-block">
+              <h4>Recommended Applications</h4>
+              <div class="tag-list">
+                {#each film.bestFor as tag}
+                  <span class="app-tag">{tag}</span>
+                {/each}
+              </div>
+              <p class="fine-print">Manufacturer marketing and community guidance; not experimental color measurements.</p>
+            </section>
+          {/if}
+
+          {#if film.rendition}
+            <section class="block rendition-block">
+              <h4>Empirical Rendition Study (PARVEC Part 1)</h4><p>{film.rendition.summary}</p>
+              {#if film.rendition.saturationByHue}
+                <div class="metric"><strong>Six-axis overlay</strong><span>Source-linked saturation ratios; uncertainty is recorded per channel.</span></div>
+              {:else if film.rendition.approximateOverlay}
+                <div class="metric approximate-metric"><strong>{film.rendition.approximateOverlay.label}</strong><span>{film.rendition.approximateOverlay.warning}</span></div>
+              {/if}
+              {#if film.rendition.hueObservations.length}
+                <dl class="observations">{#each film.rendition.hueObservations as observation}<div><dt>{observation.family}</dt><dd>{observation.observation}</dd></div>{/each}</dl>
+              {/if}
+              <details><summary>Method and limitations</summary><p>{film.rendition.methodology}</p><ul>{#each film.rendition.limitations as limitation}<li>{limitation}</li>{/each}</ul></details>
+            </section>
+          {:else}
+            <section class="block withheld"><b>Specification record only.</b> No defensible rendition study is attached, so no numeric color result is shown.</section>
+          {/if}
+
+          {#if evidence}
+            <section class="block evidence">
+              <div class="evidence-heading"><h4>PARVEC analysis frame</h4><span>{evidence.timestampLabel}</span></div>
+              {#if evidence.rightsStatus === "cleared" && evidence.publicPath}
+                <img src={evidence.publicPath} alt={`${film.name} vectorscope analysis frame from PARVEC at ${evidence.timestampLabel}`} loading="lazy" />
+              {:else}
+                <div class="rights-gate"><span>Frame archived · rights review {evidence.rightsStatus === "pending-review" ? "pending" : "requires link-only use"}</span><a href={evidence.deepLink} target="_blank" rel="noopener noreferrer">Open timestamped source ↗</a></div>
+              {/if}
+              <p class="fine-print">Captured {evidence.capturedAt} · {evidence.cropDimensions.width}×{evidence.cropDimensions.height} JPEG · SHA-256 {evidence.cropSha256.slice(0, 12)}…</p>
+            </section>
+          {/if}
+
+          <section class="block sources"><h4>Specification sources</h4><ul>
+            {#each film.specificationSourceIds as sourceId}
+              {@const source = sourceById.get(sourceId)}
+              {#if source}<li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a><span>{source.official ? "first-party" : "research source"}</span></li>{/if}
+            {/each}
+          </ul></section>
+        </article>
       {/each}
     </div>
   {/if}
 </div>
 
 <style>
-  .analysis-container {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
+  .analysis-container { height: 100%; display: flex; flex-direction: column; }
+  .analysis-header { display: flex; align-items: center; gap: .75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.25rem; }
+  .header-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: linear-gradient(135deg, rgba(139, 92, 246, .2), rgba(6, 182, 212, .2)); border-radius: 10px; color: var(--accent-primary); }
+  .header-text h2 { font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 .125rem; }
+  .header-badge { font-size: .7rem; color: var(--accent-primary); background: rgba(139, 92, 246, .15); padding: .125rem .5rem; border-radius: 9999px; }
+  .badge, dt, .fine-print { font-family: 'JetBrains Mono', monospace; }
 
-  .analysis-header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .header-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: linear-gradient(
-      135deg,
-      rgba(139, 92, 246, 0.2),
-      rgba(6, 182, 212, 0.2)
-    );
-    border-radius: 10px;
-    color: var(--accent-primary);
-  }
-
-  .header-text h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 0.125rem;
-  }
-
-  .header-badge {
-    font-size: 0.7rem;
-    color: var(--accent-primary);
-    background: rgba(139, 92, 246, 0.15);
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
-  }
-
-  .empty-state {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: var(--text-muted);
-    padding: 2rem;
-  }
-
-  .empty-icon {
-    margin-bottom: 1rem;
-    opacity: 0.5;
-  }
-
-  .empty-state p {
-    font-size: 0.875rem;
-    max-width: 200px;
-    line-height: 1.5;
-  }
-
-  .films-analysis {
-    flex: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .film-analysis {
-    padding: 1rem;
-    background: var(--bg-secondary);
-    border-radius: 12px;
+  /* Comparison summary strip */
+  .comparison-summary {
+    background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-left: 3px solid var(--film-color);
-  }
-
-  .film-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .film-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-
-  .film-header h4 {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-
-  .bias-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.375rem 0.75rem;
-    background: var(--bg-elevated);
     border-radius: 8px;
-    margin-bottom: 0.75rem;
-  }
-
-  .bias-icon {
-    font-size: 0.875rem;
-  }
-
-  .bias-text {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-  }
-
-  .film-description {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: 1rem;
-  }
-
-  .color-bars {
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.85rem;
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
-    margin-bottom: 1rem;
+    gap: 0.4rem;
   }
-
-  .bar-group {
+  .summary-title {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .bar-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.7rem;
-    color: var(--text-muted);
-  }
-
-  .bar-value {
-    font-family: "JetBrains Mono", monospace;
-    color: var(--text-secondary);
-  }
-
-  .bar-track {
-    height: 6px;
-    background: var(--bg-elevated);
-    border-radius: 9999px;
-    overflow: hidden;
-  }
-
-  .bar-track.warm .bar-fill {
-    background: linear-gradient(90deg, #f59e0b, #ef4444);
-  }
-
-  .bar-track.cool .bar-fill {
-    background: linear-gradient(90deg, #06b6d4, #3b82f6);
-  }
-
-  .bar-fill {
-    height: 100%;
-    border-radius: 9999px;
-    transition: width 0.4s ease;
-  }
-
-  .palette-notes,
-  .best-for {
-    margin-top: 0.75rem;
-  }
-
-  .palette-notes h5,
-  .best-for h5 {
-    font-size: 0.7rem;
-    font-weight: 600;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.65rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.07em;
     color: var(--text-muted);
-    margin-bottom: 0.375rem;
+    font-weight: 600;
   }
-
-  .palette-notes p {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-  }
-
-  .tags {
+  .summary-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.375rem;
+    gap: 0.4rem;
   }
-
-  .tag {
-    font-size: 0.7rem;
-    padding: 0.25rem 0.5rem;
-    background: rgba(139, 92, 246, 0.1);
-    color: var(--accent-primary);
+  .summary-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
     border-radius: 6px;
-    font-weight: 500;
+    padding: 0.2rem 0.45rem;
+    font-size: 0.7rem;
+  }
+  .chip-color-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .chip-name {
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+  }
+  .chip-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 0.7rem;
+  }
+  .chip-val.positive { color: #f59e0b; }
+  .chip-val.negative { color: #06b6d4; }
+  .chip-val.muted { color: var(--text-muted); font-weight: normal; font-size: 0.65rem; }
+
+  .records { overflow-y: auto; display: grid; gap: 1rem; padding-right: .25rem; }
+  .record { border: 1px solid var(--border-subtle); border-left: 3px solid var(--film-color); border-radius: 8px; background: var(--bg-secondary); padding: 1rem; min-width: 0; }
+  .record-header, .record-header > div, .evidence-heading { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+  .record-header h3 { font-size: .9rem; font-weight: 600; }
+  .index { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--film-color); }
+  .badge { font-size: .55rem; text-transform: uppercase; letter-spacing: .07em; border: 1px solid currentColor; padding: .2rem .35rem; color: var(--text-muted); }
+  .badge-estimated, .badge-conflicting { color: var(--accent-warning); } .badge-verified, .badge-reported { color: var(--accent-success); }
+  .measurement-source { font-size: .72rem; }
+  .description { color: var(--text-secondary); line-height: 1.55; font-size: .8rem; margin: .8rem 0; }
+
+  /* Reported Delta Card */
+  .delta-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin: 0.75rem 0;
+    border-left: 3px solid var(--film-color);
+  }
+  .delta-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .delta-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .delta-value-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--film-color);
+  }
+  .delta-value-badge.positive {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+  .delta-value-badge.negative {
+    color: #06b6d4;
+    background: rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.3);
   }
 
-  /* Mobile enhancements */
-  @media (max-width: 768px) {
-    .analysis-container {
-      padding-bottom: 1rem;
-    }
-
-    .films-analysis {
-      gap: 1rem;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .film-analysis {
-      padding: 1.25rem;
-      border-radius: 14px;
-    }
-
-    .film-header h4 {
-      font-size: 1rem;
-    }
-
-    .bias-badge {
-      padding: 0.5rem 0.875rem;
-    }
-
-    .bias-icon {
-      font-size: 1rem;
-    }
-
-    .bias-text {
-      font-size: 0.8rem;
-    }
-
-    .film-description {
-      font-size: 0.875rem;
-    }
-
-    .bar-track {
-      height: 8px;
-    }
-
-    .bar-label {
-      font-size: 0.75rem;
-    }
-
-    .palette-notes p {
-      font-size: 0.8rem;
-    }
-
-    .tag {
-      font-size: 0.75rem;
-      padding: 0.375rem 0.625rem;
-    }
-
-    .empty-state p {
-      font-size: 0.95rem;
-      max-width: 260px;
-    }
-
-    .empty-icon svg {
-      width: 40px;
-      height: 40px;
-    }
+  .delta-meter {
+    margin: 0.55rem 0 0.35rem;
   }
+  .delta-meter-track {
+    position: relative;
+    height: 7px;
+    background: var(--bg-elevated);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+  .delta-meter-center {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--text-muted);
+    opacity: 0.6;
+    z-index: 2;
+  }
+  .delta-meter-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 3px;
+    z-index: 1;
+    transition: width 0.3s ease;
+  }
+  .delta-meter-fill.negative {
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  }
+  .delta-meter-fill.positive {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+  }
+  .delta-meter-fill.unresolved {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  }
+  .delta-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.52rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 0.2rem;
+  }
+  .center-label {
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  .delta-summary-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+  }
+  .delta-reading {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin: 0;
+  }
+  .delta-reading strong {
+    color: var(--text-primary);
+  }
+  .delta-timestamp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.65rem;
+    color: var(--accent-primary);
+    font-family: 'JetBrains Mono', monospace;
+    text-decoration: none;
+    padding: 0.2rem 0.45rem;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 4px;
+    width: fit-content;
+    transition: background 0.2s ease;
+  }
+  .delta-timestamp-link:hover {
+    background: rgba(139, 92, 246, 0.16);
+    text-decoration: underline;
+  }
+  .delta-notice-inline {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0.2rem 0;
+  }
+  .delta-notice-inline p {
+    margin: 0;
+  }
+
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-subtle); }
+  .spec-grid div { padding: .55rem; border-bottom: 1px solid var(--border-subtle); } .spec-grid div:nth-child(odd) { border-right: 1px solid var(--border-subtle); }
+  dt { color: var(--text-muted); font-size: .52rem; letter-spacing: .07em; text-transform: uppercase; }
+  dd { font-size: .7rem; overflow-wrap: anywhere; margin-top: .1rem; }
+  .block { border-top: 1px solid var(--border-subtle); margin-top: 1rem; padding-top: .85rem; }
+  .block h4 { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .45rem; }
+  .block p, .block li { color: var(--text-secondary); font-size: .72rem; line-height: 1.55; }
+  .metric { display: flex; flex-direction: column; gap: .1rem; margin: .7rem 0; padding: .7rem; background: var(--bg-card); border-left: 2px solid var(--film-color); }
+  .approximate-metric { border-left-style: dashed; }
+  .metric strong { color: var(--film-color); font-family: 'JetBrains Mono', monospace; font-size: 1rem; overflow-wrap: anywhere; } .metric span { color: var(--text-muted); font-size: .62rem; }
+  .withheld { border: 1px dashed var(--border-medium); padding: .7rem; color: var(--text-secondary); font-size: .7rem; }
+  .observations div { margin-top: .6rem; } details { margin-top: .8rem; } summary { cursor: pointer; color: var(--accent-primary); font-size: .7rem; } details p, details ul { margin-top: .5rem; } details ul { padding-left: 1rem; }
+  .evidence-heading span { font-family: 'JetBrains Mono', monospace; color: var(--film-color); font-size: .75rem; }
+  .evidence img { width: 100%; height: auto; margin-top: .5rem; }
+  .rights-gate { background: repeating-linear-gradient(-45deg, transparent 0 8px, var(--border-subtle) 8px 9px); border: 1px dashed var(--border-medium); padding: .8rem; display: grid; gap: .45rem; font-size: .7rem; }
+  a { color: var(--accent-primary); }
+  .spec-section-header { margin-top: 0.85rem; margin-bottom: 0.45rem; }
+  .spec-section-header h4 { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+  .app-tag { font-size: 0.65rem; padding: 0.2rem 0.45rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-primary); }
+  .fine-print { color: var(--text-muted) !important; font-size: .56rem !important; overflow-wrap: anywhere; margin-top: .5rem; }
+  .sources ul { list-style: none; display: grid; gap: .5rem; } .sources li { display: flex; flex-direction: column; } .sources li span { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: .52rem; }
+  .empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--text-muted); padding: 2rem; }
+  .empty-icon { margin-bottom: 1rem; opacity: .5; }
+  .empty-state p { max-width: 220px; font-size: .875rem; line-height: 1.5; }
 </style>

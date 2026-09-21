@@ -108,20 +108,28 @@ export interface Translations {
     a11ySearchResults: string;
     a11yRadarChartDescription: string;
     a11yOpenExternalLink: string;
+
+    // Chart Views
+    viewVectorscope: string;
+    viewVectorscopeDesc: string;
+    viewAssumption: string;
+    viewAssumptionDesc: string;
+    digitalTargetBaseline: string;
+    reportedDeltaTitle: string;
 }
 
 export const translations: Record<Language, Translations> = {
     en: {
         // Header
         appTitle: "Film Color Reference",
-        appSubtitle: "Quickly compare color response of different film stocks",
+        appSubtitle: "Film specifications and source-linked color research",
         searchPlaceholder: "Search films...",
         about: "About",
 
         // Attribution Banner
-        attributionText: "All the details and research displayed on this page are based on",
+        attributionText: "Inspired by",
         attributionLink: "Parvec's YouTube video",
-        attributionAuthor: "put together by me (Ronny) for ease of reference.",
+        attributionAuthor: "compiled by Ronny, with manufacturer references and an evidence audit.",
 
         // Film Selector
         selectFilms: "SELECT FILMS",
@@ -160,19 +168,19 @@ export const translations: Record<Language, Translations> = {
         whyBuiltTitle: "Why I Built This Page",
         whyBuiltP1: "As an avid film photographer, I've always wanted a resource like this to help me make informed decisions about which film to shoot. I have always been fascinated by how different film stocks render colors and shape the feeling a photograph has. Each film has its own personality... Kodak Gold's warm tones, Portra's flattering skin tones, CineStill's halation. Understanding why each film looks the way it does without concrete data made me scratch my head.",
         whyBuiltP2: "Then the youtube gods served me <LINK> and from the moment I watched it I knew I needed to save his findings somewhere so that I can refer to them easily. It was a revelation — finally, a technical explanation for the \"magic\" of film color science.",
-        whyBuiltP3: "I built this tool to have all that knowledge at my fingertips. When I'm deciding which film to shoot, I can now visualize exactly how each film will handle different colors and make informed choices based on actual data.",
+        whyBuiltP3: "I built this tool to keep film specifications and research observations together. A film's final colors depend on exposure, development and scanning; these references describe evidence and limitations, not an exact prediction of every photograph.",
         howItWorksTitle: "How It Works",
-        howItWorksIntro: "The radar chart displays six primary color channels from vectorscope analysis:",
+        howItWorksIntro: "The comparison shows only source-supported measurements and keeps three evidence layers distinct:",
         howItWorksRedDesc: "How the film handles red tones",
         howItWorksYellowDesc: "Warmth and golden tones",
         howItWorksGreenDesc: "Vegetation and nature rendering",
         howItWorksCyanDesc: "Cool shadows and aquatic tones",
         howItWorksBlueDesc: "Sky and twilight rendering",
         howItWorksMagentaDesc: "Sunset and skin undertones",
-        howItWorksOutro: "Values above 1.0 mean the film saturates that color more than neutral, while values below 1.0 mean the film desaturates that color.",
+        howItWorksOutro: "Reported figures are not independently reproduced measurements. Unknown uncertainty stays unknown, unresolved signs are explicit, and unsupported per-hue profiles are withheld. Screenshots are not colorimetric truth.",
         creditsTitle: "Credits & Resources",
         researchData: "Research & Data",
-        researchDataDesc: "All vectorscope analysis data is derived from Parvec's YouTube video Every 35mm Film Color Science Explained.",
+        researchDataDesc: "PARVEC rendition observations are attributed to the exact video timestamp; manufacturer specifications are stored separately with first-party sources.",
         development: "Development",
         developmentDesc: "Built by Ronny as a personal reference tool and learning project.",
         filmKnowledge: "Film Knowledge",
@@ -202,7 +210,7 @@ export const translations: Record<Language, Translations> = {
         a11ySkipToContent: "Skip to main content",
         a11yMainNavigation: "Main navigation",
         a11yFilmSelection: "Film selection panel",
-        a11yColorChart: "Color response radar chart",
+        a11yColorChart: "Evidence-backed saturation comparison",
         a11yAnalysisResults: "Film analysis results",
         a11yChangeLanguage: "Change language",
         a11ySwitchToDarkMode: "Switch to dark mode",
@@ -217,23 +225,31 @@ export const translations: Record<Language, Translations> = {
         a11yReferenceDisabled: "Reference baseline disabled",
         a11yToggleReference: "Toggle reference baseline",
         a11ySearchResults: "films found",
-        a11yRadarChartDescription: "Radar chart comparing color saturation levels across 6 color channels: Red, Yellow, Green, Cyan, Blue, and Magenta",
+        a11yRadarChartDescription: "Multi-mode chart displaying author-reported saturation differences, polar vectorscope geometry, and approximate color rendition profiles for selected film stocks",
         a11yOpenExternalLink: "Opens in new tab",
         techStack: "",
-        startComparing: ""
+        startComparing: "",
+
+        // Chart Views
+        viewVectorscope: "Vectorscope (Polar)",
+        viewVectorscopeDesc: "Circular chromaticity scope tracking hue rotation and chroma radius",
+        viewAssumption: "Assumption",
+        viewAssumptionDesc: "Assumed 6-axis shape based on visual video approximation",
+        digitalTargetBaseline: "Digital Target Baseline (SpyderCHECKR 24)",
+        reportedDeltaTitle: "Reported Saturation Delta"
     },
 
     es: {
         // Header
         appTitle: "Rollos color de referencia",
-        appSubtitle: "Rapidamente compara la respuesta de color de los diferentes rollos",
+        appSubtitle: "Especificaciones de películas y estudios de color con fuentes",
         searchPlaceholder: "Buscar rollos...",
         about: "Acerca de",
 
         // Attribution Banner
-        attributionText: "Todos los detalles e investigación mostrados en esta página están basados en",
+        attributionText: "Inspirado en",
         attributionLink: "el video de YouTube de Parvec",
-        attributionAuthor: "recopilado por mi (Ronny) para facilitar la referencia.",
+        attributionAuthor: "recopilado por Ronny, con referencias de fabricantes y una revisión de las pruebas.",
 
         // Film Selector
         selectFilms: "SELECCIONAR ROLLOS",
@@ -272,19 +288,19 @@ export const translations: Record<Language, Translations> = {
         whyBuiltTitle: "Por Qué Construí Esta página",
         whyBuiltP1: "Como ávido fotógrafo analógico, siempre he deseado contar con un recurso como este que me ayudara a tomar decisiones informadas sobre qué rollo utilizar. Siempre me ha fascinado cómo los diferentes tipos de rollos fotográficos reproducen los colores y dan forma al sentimiento que transmite una fotografía. Cada rollo tiene su propia personalidad... Los tonos cálidos de Kodak Gold, los tonos de piel favorecedores de Portra, el halo de CineStill. Entender por qué cada rollo tiene el aspecto que tiene sin datos concretos me hacía devanarme los sesos.",
         whyBuiltP2: "Entonces, los dioses de YouTube me regalaron <LINK> y, desde el momento en que lo vi, supe que tenía que guardar sus hallazgos en algún sitio para poder consultarlos fácilmente. Fue una revelación: por fin, una explicación técnica de la «magia» de la ciencia del color en los rollos.",
-        whyBuiltP3: "Creé esta herramienta para tener todo ese conocimiento al alcance de la mano. Ahora, cuando tengo que decidir qué rollo utilizar, puedo visualizar exactamente cómo cada uno de ellos gestionará los diferentes colores y tomar decisiones informadas basadas en datos reales.",
+        whyBuiltP3: "Esta herramienta reúne especificaciones y observaciones de estudios. El color final depende de la exposición, el revelado y el escaneado; las referencias no predicen exactamente cada fotografía.",
         howItWorksTitle: "Cómo Funciona",
-        howItWorksIntro: "El gráfico de radar muestra seis canales de color primarios del análisis de vectorscopio:",
+        howItWorksIntro: "La comparación muestra solo mediciones respaldadas por fuentes y separa tres capas de evidencia:",
         howItWorksRedDesc: "Cómo el rollo maneja los tonos rojos",
         howItWorksYellowDesc: "Calidez y tonos dorados",
         howItWorksGreenDesc: "Vegetación y renderizado de naturaleza",
         howItWorksCyanDesc: "Sombras frías y tonos acuáticos",
         howItWorksBlueDesc: "Cielo y renderizado de la penumbra",
         howItWorksMagentaDesc: "Atardeceres y subtonos de piel",
-        howItWorksOutro: "Valores por encima de 1.0 significan que el rollo satura más ese color que lo neutral, mientras que valores por debajo de 1.0 significan que el rollo desatura ese color.",
+        howItWorksOutro: "Las cifras citadas no son mediciones reproducidas de forma independiente. La incertidumbre desconocida y los signos sin resolver se indican; los perfiles por tono sin respaldo no se muestran.",
         creditsTitle: "Créditos y Recursos",
         researchData: "Investigación y Datos",
-        researchDataDesc: "Todos los datos de análisis de vectorscopio provienen del video de YouTube de Parvec El Color de Cada Película de 35 mm Explicado.",
+        researchDataDesc: "Las observaciones de PARVEC citan el momento exacto del video; las especificaciones del fabricante se almacenan aparte con fuentes de primera mano.",
         development: "Desarrollo",
         developmentDesc: "Construido por Ronny como herramienta de referencia personal.",
         filmKnowledge: "Aprendizaje",
@@ -314,7 +330,7 @@ export const translations: Record<Language, Translations> = {
         a11ySkipToContent: "Saltar al contenido principal",
         a11yMainNavigation: "Navegación principal",
         a11yFilmSelection: "Panel de selección de rollos",
-        a11yColorChart: "Gráfico radar de respuesta de color",
+        a11yColorChart: "Comparación de saturación respaldada por evidencia",
         a11yAnalysisResults: "Resultados del análisis de rollo",
         a11yChangeLanguage: "Cambiar idioma",
         a11ySwitchToDarkMode: "Cambiar a modo oscuro",
@@ -329,23 +345,31 @@ export const translations: Record<Language, Translations> = {
         a11yReferenceDisabled: "Línea base de referencia deshabilitada",
         a11yToggleReference: "Alternar línea base de referencia",
         a11ySearchResults: "Rollos encontrados",
-        a11yRadarChartDescription: "Gráfico radar comparando niveles de saturación de color en 6 canales: Rojo, Amarillo, Verde, Cian, Azul y Magenta",
+        a11yRadarChartDescription: "Gráfico multimodo que muestra diferencias de saturación informadas por los autores, geometría de vectorscopio polar y perfiles aproximados para los rollos seleccionados",
         a11yOpenExternalLink: "Abre en nueva pestaña",
         techStack: "",
-        startComparing: ""
+        startComparing: "",
+
+        // Chart Views
+        viewVectorscope: "Vectorscopio (Polar)",
+        viewVectorscopeDesc: "Alcance cromático circular que rastrea la rotación del tono y el radio de croma",
+        viewAssumption: "Suposición",
+        viewAssumptionDesc: "Forma supuesta de 6 ejes basada en aproximación visual",
+        digitalTargetBaseline: "Línea Base Digital (SpyderCHECKR 24)",
+        reportedDeltaTitle: "Diferencia de Saturación Reportada"
     },
 
     fr: {
         // Header
         appTitle: "Référence des couleurs des films",
-        appSubtitle: "Comparez rapidement la réponse chromatique de différents types de pellicules",
+        appSubtitle: "Spécifications des films et recherches colorimétriques sourcées",
         searchPlaceholder: "Rechercher des films...",
         about: "À propos",
 
         // Attribution Banner
-        attributionText: "Toutes les informations et recherches présentées sur cette page sont basées sur",
+        attributionText: "Inspiré de",
         attributionLink: "la vidéo YouTube de Parvec",
-        attributionAuthor: "que j'ai (Ronny) compilée pour faciliter la consultation.",
+        attributionAuthor: "compilé par Ronny, avec des références fabricants et un audit des preuves.",
 
         // Film Selector
         selectFilms: "SÉLECTIONNER LES FILMS",
@@ -384,19 +408,19 @@ export const translations: Record<Language, Translations> = {
         whyBuiltTitle: "Pourquoi j'ai créé cette page",
         whyBuiltP1: "En tant que passionné de photographie analogique, j'ai toujours rêvé d'avoir une ressource comme celle-ci pour m'aider à choisir le film le plus adapté à mes projets. J'ai toujours été fasciné par la façon dont les différents types de pellicule rendent les couleurs et façonnent l'atmosphère d'une photographie. Chaque film a sa propre personnalité... Les tons chauds du Kodak Gold, les teints flatteurs du Portra, les halos du CineStill. Sans données concrètes, je ne comprenais pas pourquoi chaque film avait un rendu différent, ce qui me laissait perplexe.",
         whyBuiltP2: "Puis les dieux de YouTube m'ont offert <LINK> et dès que je l'ai regardée, j'ai su que je devais enregistrer ses conclusions quelque part afin de pouvoir m'y référer facilement. Ce fut une révélation : enfin une explication technique de la « magie » de la science des couleurs des pellicules.",
-        whyBuiltP3: "J'ai créé cet outil pour avoir toutes ces connaissances à portée de main. Lorsque je choisis le film à utiliser, je peux désormais visualiser exactement comment chaque film traitera les différentes couleurs et faire des choix éclairés basés sur des données réelles.",
+        whyBuiltP3: "Cet outil rassemble les spécifications et les observations de recherche. Le rendu dépend de l'exposition, du développement et de la numérisation ; ces références ne prédisent pas exactement chaque photographie.",
         howItWorksTitle: "Comment Ça Marche",
-        howItWorksIntro: "Le graphique radar affiche six canaux de couleurs primaires de l'analyse vectorscope:",
+        howItWorksIntro: "La comparaison ne montre que les mesures étayées par des sources et sépare trois niveaux de preuve :",
         howItWorksRedDesc: "Comment la pellicule gère les tons rouges",
         howItWorksYellowDesc: "Chaleur et tons dorés",
         howItWorksGreenDesc: "Végétation et rendu nature",
         howItWorksCyanDesc: "Ombres froides et tons aquatiques",
         howItWorksBlueDesc: "Ciel et rendu crépusculaire",
         howItWorksMagentaDesc: "Couchers de soleil et sous-tons de peau",
-        howItWorksOutro: "Les valeurs supérieures à 1.0 signifient que la pellicule sature davantage cette couleur par rapport au neutre, tandis que les valeurs inférieures à 1.0 signifient qu'elle désature cette couleur.",
+        howItWorksOutro: "Les chiffres cités ne sont pas des mesures reproduites indépendamment. Les incertitudes inconnues et les signes non résolus sont signalés ; les profils par teinte sans preuve ne sont pas affichés.",
         creditsTitle: "Crédits et Ressources",
         researchData: "Recherche et Données",
-        researchDataDesc: "Toutes les données d'analyse du vecteurscope sont tirées de la vidéo YouTube de Parvec intitulée « Every 35mm Film Color Science Explained » (Tout savoir sur la science des couleurs du film 35 mm).",
+        researchDataDesc: "Les observations de PARVEC citent l'horodatage exact ; les spécifications constructeur sont conservées séparément avec des sources officielles.",
         development: "Développement",
         developmentDesc: "Créé par Ronny comme outil de référence personnel.",
         filmKnowledge: "Connaissances pellicules",
@@ -424,7 +448,7 @@ export const translations: Record<Language, Translations> = {
         a11ySkipToContent: "Aller au contenu principal",
         a11yMainNavigation: "Navigation principale",
         a11yFilmSelection: "Panneau de sélection des pellicules",
-        a11yColorChart: "Graphique radar de réponse couleur",
+        a11yColorChart: "Comparaison de saturation fondée sur des preuves",
         a11yAnalysisResults: "Résultats d'analyse de pellicule",
         a11yChangeLanguage: "Changer de langue",
         a11ySwitchToDarkMode: "Passer en mode sombre",
@@ -439,9 +463,17 @@ export const translations: Record<Language, Translations> = {
         a11yReferenceDisabled: "Référence de base désactivée",
         a11yToggleReference: "Basculer la référence de base",
         a11ySearchResults: "pellicules trouvées",
-        a11yRadarChartDescription: "Graphique radar comparant les niveaux de saturation des couleurs sur 6 canaux: Rouge, Jaune, Vert, Cyan, Bleu et Magenta",
+        a11yRadarChartDescription: "Graphique multimode affichant les différences de saturation rapportées par les auteurs, la géométrie du vectorscope polaire et les profils approximatifs pour les films sélectionnés",
         a11yOpenExternalLink: "Ouvre dans un nouvel onglet",
         techStack: "",
-        startComparing: ""
+        startComparing: "",
+
+        // Chart Views
+        viewVectorscope: "Vectorscope (Polaire)",
+        viewVectorscopeDesc: "Scope de chromaticité circulaire suivant la rotation de teinte et le rayon de chroma",
+        viewAssumption: "Hypothèse",
+        viewAssumptionDesc: "Forme supposée à 6 axes basée sur une approximation visuelle",
+        digitalTargetBaseline: "Ligne de Base Numérique (SpyderCHECKR 24)",
+        reportedDeltaTitle: "Écart de Saturation Rapporté"
     }
 };
