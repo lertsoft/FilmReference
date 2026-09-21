@@ -275,8 +275,6 @@
               <h4>Empirical Rendition Study (PARVEC Part 1)</h4><p>{film.rendition.summary}</p>
               {#if film.rendition.saturationByHue}
                 <div class="metric"><strong>Six-axis overlay</strong><span>Source-linked saturation ratios; uncertainty is recorded per channel.</span></div>
-              {:else if film.rendition.approximateOverlay}
-                <div class="metric approximate-metric"><strong>{film.rendition.approximateOverlay.label}</strong><span>{film.rendition.approximateOverlay.warning}</span></div>
               {/if}
               {#if film.rendition.hueObservations.length}
                 <dl class="observations">{#each film.rendition.hueObservations as observation}<div><dt>{observation.family}</dt><dd>{observation.observation}</dd></div>{/each}</dl>

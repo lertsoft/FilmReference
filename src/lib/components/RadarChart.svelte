@@ -49,15 +49,19 @@
     const profile = getAssumptionProfile(film.id);
     if (profile) return colorKeys.map((key) => profile.values[key]);
     const measuredProfile = film.rendition?.saturationByHue;
-    if (measuredProfile) return colorKeys.map((key) => measuredProfile[key].value);
+    if (measuredProfile)
+      return colorKeys.map((key) => measuredProfile[key].value);
     const approximateProfile = film.rendition?.approximateOverlay;
-    if (approximateProfile) return colorKeys.map((key) => approximateProfile.values[key]);
+    if (approximateProfile)
+      return colorKeys.map((key) => approximateProfile.values[key]);
     return null;
   }
 
   function getComputedColor(varName: string): string {
     return typeof window !== "undefined"
-      ? getComputedStyle(document.documentElement).getPropertyValue(varName).trim()
+      ? getComputedStyle(document.documentElement)
+          .getPropertyValue(varName)
+          .trim()
       : "";
   }
 
@@ -81,7 +85,10 @@
     const centerY = height / 2;
     const maxRadius = Math.min(width, height) / 2 - 60;
     const levels = 5;
-    const maximum = Math.max(2, ...selectedFilms.flatMap((film) => getFilmData(film) ?? []));
+    const maximum = Math.max(
+      2,
+      ...selectedFilms.flatMap((film) => getFilmData(film) ?? []),
+    );
     const angleStep = (Math.PI * 2) / 6;
 
     // Get theme-aware colors
@@ -259,7 +266,11 @@
 
 <div class="multi-chart-root">
   <!-- View Mode Switcher -->
-  <div class="view-switch-tabs" role="tablist" aria-label="Color analysis view mode">
+  <div
+    class="view-switch-tabs"
+    role="tablist"
+    aria-label="Color analysis view mode"
+  >
     <button
       class="view-tab-btn"
       class:active={activeView === "vectorscope"}
@@ -269,8 +280,20 @@
       id="tab-vectorscope"
       aria-controls="panel-vectorscope"
     >
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="10" /><line x1="12" y1="2" x2="12" y2="22" /><line x1="2" y1="12" x2="22" y2="12" />
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="12" cy="12" r="10" /><line
+          x1="12"
+          y1="2"
+          x2="12"
+          y2="22"
+        /><line x1="2" y1="12" x2="22" y2="12" />
       </svg>
       <span>{$t.viewVectorscope}</span>
     </button>
@@ -287,8 +310,17 @@
       id="tab-assumption"
       aria-controls="panel-assumption"
     >
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" />
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline
+          points="2 17 12 22 22 17"
+        /><polyline points="2 12 12 17 22 12" />
       </svg>
       <span>{$t.viewAssumption}</span>
     </button>
@@ -311,77 +343,88 @@
     class="chart-container"
     class:hidden-panel={activeView !== "assumption"}
   >
-      {#if selectedFilms.length > 0}
-        {@const hasVideo = selectedFilms.some((f) => getAssumptionProfile(f.id)?.basis === "video-transcription")}
-        {@const hasHeuristic = selectedFilms.some((f) => getAssumptionProfile(f.id)?.basis === "datasheet-heuristic")}
-        <div class="data-notice approximate">
-          {#if hasVideo && !hasHeuristic}
-            <strong>Assumption (Tested Video Transcription)</strong>
-            <p>
-              Shapes preserve the original video-based visual transcription from the PARVEC study. They are not calibrated laboratory measurements and are excluded from calculations.
-            </p>
-          {:else if hasHeuristic && !hasVideo}
-            <strong>Assumption (Datasheet & Emulsion Heuristic)</strong>
-            <p>
-              6-axis relative saturation curves modeled from manufacturer technical specifications, spectral sensitivity curves, and photographic consensus.
-            </p>
-          {:else}
-            <strong>Assumption (Comparative 6-Axis Profile)</strong>
-            <p>
-              Displaying tested video transcriptions alongside datasheet-informed characteristic profiles for direct visual comparison.
-            </p>
-          {/if}
-          <a href="/research#methodology">How to read this chart</a>
+    {#if selectedFilms.length > 0}
+      {@const hasVideo = selectedFilms.some(
+        (f) => getAssumptionProfile(f.id)?.basis === "video-transcription",
+      )}
+      {@const hasHeuristic = selectedFilms.some(
+        (f) => getAssumptionProfile(f.id)?.basis === "datasheet-heuristic",
+      )}
+      <div class="data-notice approximate">
+        {#if hasVideo && !hasHeuristic}
+          <strong>Assumption based on Parvec video</strong>
+          <p>
+            Shapes preserve the tested color response from the PARVEC empirical
+            vectorscope study.
+          </p>
+        {:else if hasHeuristic && !hasVideo}
+          <strong>Assumption based on Datasheet & Emulsion Heuristic</strong>
+          <p>
+            6-axis relative saturation curves modeled from manufacturer
+            technical specifications, spectral sensitivity curves, and
+            photographic consensus.
+          </p>
+        {:else}
+          <strong>Comparative 6-Axis Profile Assumption</strong>
+          <p>
+            Displaying tested video transcriptions alongside datasheet-informed
+            characteristic profiles for direct visual comparison.
+          </p>
+        {/if}
+        <a href="/research#methodology">How to read this chart</a>
+      </div>
+    {/if}
+
+    <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
+    <canvas
+      bind:this={canvas}
+      role="img"
+      aria-label={$t.a11yRadarChartDescription}
+    >
+      <p>{$t.a11yRadarChartDescription}</p>
+      <ul>
+        {#each selectedFilms as film}
+          <li>{film.name}: {film.description}</li>
+        {/each}
+      </ul>
+    </canvas>
+
+    <div class="legend">
+      {#if showReference}
+        <div class="legend-item">
+          <span class="legend-color reference"></span>
+          <span class="legend-text">{$t.reference}</span>
         </div>
       {/if}
-
-      <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
-      <canvas
-        bind:this={canvas}
-        role="img"
-        aria-label={$t.a11yRadarChartDescription}
-      >
-        <p>{$t.a11yRadarChartDescription}</p>
-        <ul>
-          {#each selectedFilms as film}
-            <li>{film.name}: {film.description}</li>
-          {/each}
-        </ul>
-      </canvas>
-
-      <div class="legend">
-        {#if showReference}
-          <div class="legend-item">
-            <span class="legend-color reference"></span>
-            <span class="legend-text">{$t.reference}</span>
-          </div>
-        {/if}
-        {#each selectedFilms as film, i}
-          {@const profile = getAssumptionProfile(film.id)}
-          <div class="legend-item">
-            <span class="legend-color" style="background: {colors[i].stroke}"></span>
-            <span class="legend-text">
-              {#if profile}
-                {film.name} · {profile.basis === "video-transcription" ? "video transcription" : "datasheet heuristic"}
-              {:else if film.rendition?.approximateOverlay}
-                {film.name} · assumption overlay
-              {:else}
-                {film.name}
-              {/if}
-            </span>
-          </div>
-        {/each}
-      </div>
-
-      <div class="chart-info">
-        <span class="info-label">R</span>={$t.red},
-        <span class="info-label">Y</span>={$t.yellow},
-        <span class="info-label">G</span>={$t.green},
-        <span class="info-label">C</span>={$t.cyan},
-        <span class="info-label">B</span>={$t.blue},
-        <span class="info-label">M</span>={$t.magenta}
-      </div>
+      {#each selectedFilms as film, i}
+        {@const profile = getAssumptionProfile(film.id)}
+        <div class="legend-item">
+          <span class="legend-color" style="background: {colors[i].stroke}"
+          ></span>
+          <span class="legend-text">
+            {#if profile}
+              {film.name} · {profile.basis === "video-transcription"
+                ? "video transcription"
+                : "datasheet heuristic"}
+            {:else if film.rendition?.approximateOverlay}
+              {film.name} · assumption overlay
+            {:else}
+              {film.name}
+            {/if}
+          </span>
+        </div>
+      {/each}
     </div>
+
+    <div class="chart-info">
+      <span class="info-label">R</span>={$t.red},
+      <span class="info-label">Y</span>={$t.yellow},
+      <span class="info-label">G</span>={$t.green},
+      <span class="info-label">C</span>={$t.cyan},
+      <span class="info-label">B</span>={$t.blue},
+      <span class="info-label">M</span>={$t.magenta}
+    </div>
+  </div>
 </div>
 
 <style>

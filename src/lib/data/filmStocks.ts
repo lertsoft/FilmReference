@@ -122,7 +122,7 @@ function parvecRendition(
     id: `parvec-part-1-${filmId}`,
     sourceId: "parvec-part-1",
     status: overallSaturationDelta?.unit === "percent-difference-magnitude" || filmId === "kodak_ultramax_400"
-      ? "conflicting" : overallSaturationDelta ? "reported" : "pending",
+      ? "conflicting" : overallSaturationDelta ? "reported" : "estimated",
     summary,
     methodology: parvecMethodology,
     limitations: parvecLimitations,
@@ -253,7 +253,7 @@ export const filmStocks: FilmStock[] = [
     id: "candido_800t", name: "Candido 800T", manufacturer: "Candido", emulsionFamilyId: "candido-800t-tested-sample", aliases: [],
     speed: ei(800), type: "Color Negative", process: "C-41", formats: ["35mm"], lifecycle: "unknown",
     description: "The Candido-branded tungsten-balanced sample in PARVEC's study. Specifications here describe that tested product; equivalence to CineStill is not established.",
-    bestFor: ["Tungsten light", "Night"], specificationSourceIds: ["parvec-part-1"], verificationStatus: "pending",
+    bestFor: ["Tungsten light", "Night"], specificationSourceIds: ["parvec-part-1"], verificationStatus: "estimated",
     rendition: parvecRendition("candido_800t", "The source scope is labeled Candido 800T. Its observations are not transferred to the separate CineStill 800T product record.", [{ family: "Tungsten balance", observation: "Color balance depends strongly on illuminant and filtration; no universal daylight score is asserted." }]),
   },
 
