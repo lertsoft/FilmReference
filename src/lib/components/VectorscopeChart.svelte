@@ -11,6 +11,9 @@
 
   let { selectedFilms, showReference }: Props = $props();
 
+  const verifiedFilms = $derived(selectedFilms.filter((f) => f.rendition?.approximateOverlay));
+  const unverifiedFilms = $derived(selectedFilms.filter((f) => !f.rendition?.approximateOverlay));
+
   let canvas: HTMLCanvasElement;
   let ctx: CanvasRenderingContext2D | null = null;
 
@@ -231,6 +234,35 @@
     <span class="polar-badge">Polar Reticle (0°–360°)</span>
   </header>
 
+  {#if selectedFilms.length > 0 && verifiedFilms.length === 0}
+    <div class="vectorscope-notice">
+      <div class="notice-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      </div>
+      <div class="notice-content">
+        <strong>Vectorscope Requires Verified Evidence</strong>
+        <p>
+          Vectorscope chromaticity plotting is strictly preserved for film stocks with empirical laboratory or calibrated video evidence (such as the 14 PARVEC study films).
+          None of the currently selected films have verified video vectorscope evidence.
+        </p>
+        <div class="notice-tips">
+          Tip: Switch to the <strong>Assumption</strong> tab above to view their 6-axis color profiles, or select a tested film (e.g. Kodak Gold 200, Portra 400, CineStill 50D).
+        </div>
+      </div>
+    </div>
+  {:else if verifiedFilms.length > 0 && unverifiedFilms.length > 0}
+    <div class="vectorscope-notice subtle">
+      <p>
+        Plotting verified vectorscope data for <strong>{verifiedFilms.map(f => f.name).join(", ")}</strong>.
+        {unverifiedFilms.map(f => f.name).join(", ")} {unverifiedFilms.length === 1 ? "is" : "are"} spec-only without video vectorscope evidence (switch to Assumption tab to view 6-axis profiles).
+      </p>
+    </div>
+  {/if}
+
   <div class="canvas-wrapper">
     <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
     <canvas
@@ -369,6 +401,43 @@
     height: 8px;
     border-radius: 50%;
     background: var(--tgt-color);
+  }
+
+  .vectorscope-notice {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: var(--text-primary);
+  }
+
+  .vectorscope-notice.subtle {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.76rem;
+  }
+
+  .vectorscope-notice p {
+    margin: 0.25rem 0 0;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .notice-tips {
+    margin-top: 0.4rem;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .notice-icon {
+    color: #f59e0b;
+    flex-shrink: 0;
+    margin-top: 2px;
   }
 
   .evidence-callouts {

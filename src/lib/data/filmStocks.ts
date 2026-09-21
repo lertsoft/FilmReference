@@ -304,6 +304,9 @@ for (const film of filmStocks) {
     film.lifecycle = "unknown";
     film.description = "Aerial negative film documented for AN-6 and compatible with C-41. Aerial exposure guidance is not a ground-photography ISO speed. The historical sheet does not establish current supply.";
   }
+  if (!film.image) {
+    film.image = `/films/${film.id}.png`;
+  }
 }
 
 export const filmById = new Map(filmStocks.map((film) => [film.id, film]));

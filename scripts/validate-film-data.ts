@@ -4,6 +4,8 @@ import { resolve } from "node:path";
 import { filmStocks, formatMeasurement } from "../src/lib/data/filmStocks";
 import { parvecEvidence } from "../src/lib/data/parvecEvidence";
 import { sourceById, sources } from "../src/lib/data/sources";
+import { assumptionProfiles } from "../src/lib/data/assumptionProfiles";
+import { filmDatasheets } from "../src/lib/data/datasheets";
 
 const projectRoot = resolve(import.meta.dir, "..");
 const errors: string[] = [];
@@ -46,6 +48,20 @@ for (const film of filmStocks) {
   if (!film.speed.label || !film.speed.standard) fail(`${film.id}: incomplete speed rating`);
   if (!film.specificationSourceIds.length) fail(`${film.id}: missing attributable specification source`);
   for (const sourceId of film.specificationSourceIds) if (!sourceById.has(sourceId)) fail(`${film.id}: unknown source ${sourceId}`);
+  if (!film.image) fail(`${film.id}: missing image path`);
+  else if (!existsSync(resolve(projectRoot, "static", film.image.replace(/^\//, "")))) {
+    fail(`${film.id}: image file not found at ${film.image}`);
+  }
+  const assumption = assumptionProfiles[film.id];
+  if (!assumption) fail(`${film.id}: missing assumption profile`);
+  else {
+    if (!sourceById.has(assumption.sourceId)) fail(`${film.id}: assumption profile unknown source ${assumption.sourceId}`);
+    for (const family of ["red", "yellow", "green", "cyan", "blue", "magenta"] as const) {
+      if (!Number.isFinite(assumption.values[family]) || assumption.values[family] <= 0) {
+        fail(`${film.id}: invalid assumption coordinate (${family})`);
+      }
+    }
+  }
   if (film.verificationStatus === "spec-only" && film.rendition) fail(`${film.id}: spec-only record must not carry rendition data`);
   if (!film.rendition) continue;
   if (!sourceById.has(film.rendition.sourceId)) fail(`${film.id}: unknown rendition source`);
@@ -68,6 +84,18 @@ for (const film of filmStocks) {
     for (const family of ["red", "yellow", "green", "cyan", "blue", "magenta"] as const) {
       if (!Number.isFinite(overlay.values[family]) || overlay.values[family] <= 0) fail(`${film.id}: invalid approximate overlay coordinate (${family})`);
     }
+  }
+}
+
+for (const [filmId, ds] of Object.entries(filmDatasheets)) {
+  if (!filmIds.has(filmId)) fail(`Datasheet references unknown film: ${filmId}`);
+  const pdfPath = resolve(projectRoot, "static", "datasheets", ds.filename);
+  if (!existsSync(pdfPath)) {
+    fail(`Datasheet file missing: ${ds.filename} for ${filmId}`);
+  } else {
+    const fileBytes = readFileSync(pdfPath);
+    if (fileBytes.length === 0) fail(`Datasheet file is empty: ${ds.filename}`);
+    if (fileBytes.subarray(0, 4).toString() !== "%PDF") fail(`Datasheet is not a valid PDF: ${ds.filename}`);
   }
 }
 
@@ -128,4 +156,5 @@ if (errors.length) {
 const measured = filmStocks.filter((film) => film.rendition?.overallSaturationDelta).length;
 const profiled = filmStocks.filter((film) => film.rendition?.saturationByHue).length;
 const specOnly = filmStocks.filter((film) => film.verificationStatus === "spec-only").length;
-console.log(`Film data valid: ${filmStocks.length} films, ${parvecEvidence.length} evidence records, ${measured} sourced overall results, ${profiled} measured six-axis profiles, ${approximateCount} approximate overlays, ${specOnly} spec-only records.`);
+const datasheetCount = Object.keys(filmDatasheets).length;
+console.log(`Film data valid: ${filmStocks.length} films, ${parvecEvidence.length} evidence records, ${measured} sourced overall results, ${profiled} measured six-axis profiles, ${approximateCount} approximate overlays, ${datasheetCount} validated datasheets, ${specOnly} spec-only records.`);

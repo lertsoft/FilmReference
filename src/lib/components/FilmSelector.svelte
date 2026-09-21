@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { FilmStock } from "$lib/data/filmStocks";
+  import { hasFilmDatasheet } from "$lib/data/datasheets";
   import { t } from "$lib/i18n";
 
   interface Props {
@@ -113,7 +114,15 @@
           {/if}
         </div>
         <div class="film-info">
-          <span class="film-name">{film.name}</span>
+          <div class="film-name-row">
+            <span class="film-name">{film.name}</span>
+            {#if film.rendition?.approximateOverlay}
+              <span class="scope-tag" title="Verified Vectorscope evidence available">Scope</span>
+            {/if}
+            {#if hasFilmDatasheet(film.id)}
+              <span class="spec-tag" title="Manufacturer Technical Data Sheet (TDS) available">Spec</span>
+            {/if}
+          </div>
           <span class="film-meta">{film.speed.label} • {film.manufacturer}</span>
         </div>
         <div
@@ -249,7 +258,8 @@
   .film-image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 2px;
     transition: transform 0.2s ease;
   }
 
@@ -270,6 +280,41 @@
   .film-info {
     flex: 1;
     min-width: 0;
+  }
+
+  .film-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .scope-tag {
+    font-size: 0.58rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    padding: 0.08rem 0.35rem;
+    background: rgba(6, 182, 212, 0.12);
+    color: var(--accent-secondary);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+    line-height: 1.1;
+  }
+
+  .spec-tag {
+    font-size: 0.58rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    padding: 0.08rem 0.35rem;
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+    line-height: 1.1;
   }
 
   .film-name {

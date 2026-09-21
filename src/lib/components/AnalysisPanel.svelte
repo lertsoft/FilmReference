@@ -3,6 +3,8 @@
   import { formatMeasurement } from "$lib/data/filmStocks";
   import { evidenceByFilmId } from "$lib/data/parvecEvidence";
   import { sourceById } from "$lib/data/sources";
+  import { getAssumptionProfile } from "$lib/data/assumptionProfiles";
+  import { getFilmDatasheet } from "$lib/data/datasheets";
   import { t } from "$lib/i18n";
 
   interface Props { selectedFilms: FilmStock[]; }
@@ -57,9 +59,106 @@
     <div class="records">
       {#each selectedFilms as film, i}
         {@const evidence = evidenceByFilmId.get(film.id)}
+        {@const assumption = getAssumptionProfile(film.id)}
         <article class="record" style={`--film-color: ${colors[i]}`}>
-          <header class="record-header"><div><span class="index">0{i + 1}</span><h3>{film.name}</h3></div><span class={`badge badge-${film.verificationStatus}`}>{film.verificationStatus}</span></header>
+          <header class="record-header">
+            <div class="record-header-left">
+              {#if film.image}
+                <img src={film.image} alt="" class="record-thumb" loading="lazy" />
+              {/if}
+              <div>
+                <span class="index">0{i + 1}</span>
+                <h3>{film.name}</h3>
+              </div>
+            </div>
+            <span class={`badge badge-${film.verificationStatus}`}>{film.verificationStatus}</span>
+          </header>
           <p class="description">{film.description}</p>
+
+          <!-- Assumption Profile Card -->
+          {#if assumption}
+            <section class="assumption-card">
+              <div class="assumption-card-header">
+                <div class="assumption-card-title">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                  <span>Assumption Profile</span>
+                </div>
+                <span class="assumption-basis-badge {assumption.basis}">
+                  {assumption.basis === "video-transcription" ? "Video Transcription" : "Datasheet Heuristic"}
+                </span>
+              </div>
+              <p class="assumption-notes-text">{assumption.notes}</p>
+              <div class="hue-mini-grid">
+                {#each [
+                  { label: "R", val: assumption.values.red, color: "#ef4444" },
+                  { label: "Y", val: assumption.values.yellow, color: "#eab308" },
+                  { label: "G", val: assumption.values.green, color: "#22c55e" },
+                  { label: "C", val: assumption.values.cyan, color: "#06b6d4" },
+                  { label: "B", val: assumption.values.blue, color: "#3b82f6" },
+                  { label: "M", val: assumption.values.magenta, color: "#d946ef" }
+                ] as h}
+                  <div class="hue-mini-cell">
+                    <span class="hue-dot" style="background: {h.color}"></span>
+                    <span class="hue-label">{h.label}</span>
+                    <span class="hue-value">{h.val.toFixed(1)}x</span>
+                  </div>
+                {/each}
+              </div>
+            </section>
+          {/if}
+
+          <!-- Technical Data Sheet Card -->
+          {#if getFilmDatasheet(film.id)}
+            {@const ds = getFilmDatasheet(film.id)!}
+            <section class="datasheet-card">
+              <div class="datasheet-card-header">
+                <div class="datasheet-card-title">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                  <span>Technical Data Sheet</span>
+                </div>
+                {#if ds.publicationCode}
+                  <span class="datasheet-code-badge">{ds.publicationCode}</span>
+                {/if}
+              </div>
+              <p class="datasheet-title-text">{ds.title}</p>
+              {#if ds.notes}
+                <p class="datasheet-notes-text">{ds.notes}</p>
+              {/if}
+              <div class="datasheet-action-row">
+                <a
+                  href={ds.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="datasheet-action-btn primary"
+                  download={ds.filename}
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Download PDF ({(ds.fileSizeBytes / 1024).toFixed(0)} KB)</span>
+                </a>
+                <a
+                  href={ds.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="datasheet-action-btn secondary"
+                >
+                  <span>View PDF ↗</span>
+                </a>
+              </div>
+            </section>
+          {/if}
 
           <!-- Reported Saturation Delta Card -->
           <section class="delta-card">
@@ -276,13 +375,94 @@
 
   .records { overflow-y: auto; display: grid; gap: 1rem; padding-right: .25rem; }
   .record { border: 1px solid var(--border-subtle); border-left: 3px solid var(--film-color); border-radius: 8px; background: var(--bg-secondary); padding: 1rem; min-width: 0; }
-  .record-header, .record-header > div, .evidence-heading { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+  .record-header { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+  .record-header-left { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+  .record-thumb { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; background: var(--bg-card); padding: 2px; border: 1px solid var(--border-subtle); flex-shrink: 0; }
   .record-header h3 { font-size: .9rem; font-weight: 600; }
   .index { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--film-color); }
   .badge { font-size: .55rem; text-transform: uppercase; letter-spacing: .07em; border: 1px solid currentColor; padding: .2rem .35rem; color: var(--text-muted); }
   .badge-estimated, .badge-conflicting { color: var(--accent-warning); } .badge-verified, .badge-reported { color: var(--accent-success); }
   .measurement-source { font-size: .72rem; }
   .description { color: var(--text-secondary); line-height: 1.55; font-size: .8rem; margin: .8rem 0; }
+
+  /* Assumption Profile Card */
+  .assumption-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin: 0.75rem 0;
+    border-left: 3px solid var(--film-color);
+  }
+  .assumption-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .assumption-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .assumption-basis-badge {
+    font-size: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+  }
+  .assumption-basis-badge.video-transcription {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+  .assumption-basis-badge.datasheet-heuristic {
+    background: rgba(6, 182, 212, 0.12);
+    color: #06b6d4;
+    border: 1px solid rgba(6, 182, 212, 0.25);
+  }
+  .assumption-notes-text {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin: 0.45rem 0 0.6rem;
+  }
+  .hue-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.35rem;
+  }
+  .hue-mini-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 5px;
+    padding: 0.3rem 0.2rem;
+  }
+  .hue-mini-cell .hue-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .hue-mini-cell .hue-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .hue-mini-cell .hue-value {
+    font-size: 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-primary);
+  }
 
   /* Reported Delta Card */
   .delta-card {
@@ -450,4 +630,90 @@
   .empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--text-muted); padding: 2rem; }
   .empty-icon { margin-bottom: 1rem; opacity: .5; }
   .empty-state p { max-width: 220px; font-size: .875rem; line-height: 1.5; }
+
+  /* Datasheet Card */
+  .datasheet-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin: 0.75rem 0;
+  }
+  .datasheet-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .datasheet-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #a78bfa;
+    font-weight: 600;
+  }
+  .datasheet-code-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    background: rgba(139, 92, 246, 0.15);
+    color: #c4b5fd;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+  }
+  .datasheet-title-text {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0.4rem 0 0.2rem;
+    line-height: 1.35;
+  }
+  .datasheet-notes-text {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin: 0.2rem 0 0.6rem;
+  }
+  .datasheet-action-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .datasheet-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .datasheet-action-btn.primary {
+    background: rgba(139, 92, 246, 0.18);
+    color: #c4b5fd;
+    border: 1px solid rgba(139, 92, 246, 0.35);
+  }
+  .datasheet-action-btn.primary:hover {
+    background: rgba(139, 92, 246, 0.3);
+    color: #ffffff;
+    border-color: rgba(139, 92, 246, 0.6);
+  }
+  .datasheet-action-btn.secondary {
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+  .datasheet-action-btn.secondary:hover {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-medium);
+  }
 </style>

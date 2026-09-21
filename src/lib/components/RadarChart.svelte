@@ -3,6 +3,7 @@
   import type { FilmStock } from "$lib/data/filmStocks";
   import { t } from "$lib/i18n";
   import VectorscopeChart from "./VectorscopeChart.svelte";
+  import { getAssumptionProfile } from "$lib/data/assumptionProfiles";
 
   interface Props {
     selectedFilms: FilmStock[];
@@ -45,6 +46,8 @@
   ] as const;
 
   function getFilmData(film: FilmStock): number[] | null {
+    const profile = getAssumptionProfile(film.id);
+    if (profile) return colorKeys.map((key) => profile.values[key]);
     const measuredProfile = film.rendition?.saturationByHue;
     if (measuredProfile) return colorKeys.map((key) => measuredProfile[key].value);
     const approximateProfile = film.rendition?.approximateOverlay;
@@ -308,19 +311,27 @@
     class="chart-container"
     class:hidden-panel={activeView !== "assumption"}
   >
-      {#if selectedFilms.some((film) => film.rendition?.approximateOverlay)}
+      {#if selectedFilms.length > 0}
+        {@const hasVideo = selectedFilms.some((f) => getAssumptionProfile(f.id)?.basis === "video-transcription")}
+        {@const hasHeuristic = selectedFilms.some((f) => getAssumptionProfile(f.id)?.basis === "datasheet-heuristic")}
         <div class="data-notice approximate">
-          <strong>Assumption (6-Axis Visual Approximation)</strong>
-          <p>
-            Shapes preserve the original video-based visual transcription. They are not calibrated measurements and are not used to calculate the reported percentages.
-          </p>
+          {#if hasVideo && !hasHeuristic}
+            <strong>Assumption (Tested Video Transcription)</strong>
+            <p>
+              Shapes preserve the original video-based visual transcription from the PARVEC study. They are not calibrated laboratory measurements and are excluded from calculations.
+            </p>
+          {:else if hasHeuristic && !hasVideo}
+            <strong>Assumption (Datasheet & Emulsion Heuristic)</strong>
+            <p>
+              6-axis relative saturation curves modeled from manufacturer technical specifications, spectral sensitivity curves, and photographic consensus.
+            </p>
+          {:else}
+            <strong>Assumption (Comparative 6-Axis Profile)</strong>
+            <p>
+              Displaying tested video transcriptions alongside datasheet-informed characteristic profiles for direct visual comparison.
+            </p>
+          {/if}
           <a href="/research#methodology">How to read this chart</a>
-        </div>
-      {:else if selectedFilms.length > 0 && !selectedFilms.some((film) => film.rendition?.saturationByHue)}
-        <div class="data-notice">
-          <strong>No overlay for this film</strong>
-          <p>No defensible per-hue shape is available for the selected product. The baseline is schematic, not a measured color target.</p>
-          <a href="/research#methodology">Calculation and color-reference audit</a>
         </div>
       {/if}
 
@@ -346,15 +357,16 @@
           </div>
         {/if}
         {#each selectedFilms as film, i}
+          {@const profile = getAssumptionProfile(film.id)}
           <div class="legend-item">
             <span class="legend-color" style="background: {colors[i].stroke}"></span>
             <span class="legend-text">
-              {#if film.rendition?.saturationByHue}
-                {film.name} · measured profile
+              {#if profile}
+                {film.name} · {profile.basis === "video-transcription" ? "video transcription" : "datasheet heuristic"}
               {:else if film.rendition?.approximateOverlay}
                 {film.name} · assumption overlay
               {:else}
-                {film.name}: no verified per-hue profile
+                {film.name}
               {/if}
             </span>
           </div>

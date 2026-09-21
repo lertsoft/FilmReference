@@ -64,7 +64,7 @@ export const sources: SourceReference[] = [
     id: "kodak-aerocolor-iv",
     title: "KODAK AEROCOLOR IV Negative Film 2460",
     author: "Eastman Kodak Company",
-    url: "https://www.kodak.com/content/pdfs/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
+    url: "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
     kind: "manufacturer-datasheet",
     official: true,
     accessedAt: "2026-08-13",
