@@ -15,6 +15,13 @@
   type ChartView = "vectorscope" | "assumption";
   let activeView: ChartView = $state("vectorscope");
 
+  function handleViewKey(event: KeyboardEvent) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    activeView = event.key === "Home" ? "vectorscope" : event.key === "End" ? "assumption" : activeView === "vectorscope" ? "assumption" : "vectorscope";
+    document.getElementById(`tab-${activeView}`)?.focus();
+  }
+
   let canvas: HTMLCanvasElement | null = $state(null);
   let ctx: CanvasRenderingContext2D | null = null;
 
@@ -75,8 +82,9 @@
 
     const dpr = window.devicePixelRatio || 1;
 
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.resetTransform();
     ctx.scale(dpr, dpr);
 
     const width = rect.width;
@@ -222,7 +230,7 @@
       "#3b82f6",
       "#d946ef",
     ];
-    return colorList[index] || "#a0a0ab";
+    return getComputedColor(`--film-${colorKeys[index]}`) || colorList[index] || "#a0a0ab";
   }
 
   onMount(() => {
@@ -276,6 +284,8 @@
       class:active={activeView === "vectorscope"}
       onclick={() => (activeView = "vectorscope")}
       role="tab"
+      tabindex={activeView === "vectorscope" ? 0 : -1}
+      onkeydown={handleViewKey}
       aria-selected={activeView === "vectorscope"}
       id="tab-vectorscope"
       aria-controls="panel-vectorscope"
@@ -306,6 +316,8 @@
         requestAnimationFrame(() => drawChart());
       }}
       role="tab"
+      tabindex={activeView === "assumption" ? 0 : -1}
+      onkeydown={handleViewKey}
       aria-selected={activeView === "assumption"}
       id="tab-assumption"
       aria-controls="panel-assumption"
@@ -354,8 +366,7 @@
         {#if hasVideo && !hasHeuristic}
           <strong>Assumption based on Parvec video</strong>
           <p>
-            Shapes preserve the tested color response from the PARVEC empirical
-            vectorscope study.
+            Approximate visual transcriptions from the PARVEC video. They are not calibrated measurements.
           </p>
         {:else if hasHeuristic && !hasVideo}
           <strong>Assumption based on Datasheet & Emulsion Heuristic</strong>
@@ -367,8 +378,7 @@
         {:else}
           <strong>Comparative 6-Axis Profile Assumption</strong>
           <p>
-            Displaying tested video transcriptions alongside datasheet-informed
-            characteristic profiles for direct visual comparison.
+            Comparing approximate video transcriptions with modeled profiles. Both retain their assumptions and are excluded from verified calculations.
           </p>
         {/if}
         <a href="/research#methodology">How to read this chart</a>
@@ -458,6 +468,7 @@
     gap: 0.45rem;
     font-size: 0.75rem;
     font-weight: 500;
+    min-height:44px;
     padding: 0.45rem 0.9rem;
     border-radius: 8px;
     background: transparent;
@@ -483,7 +494,7 @@
   .chart-container {
     position: relative;
     width: 100%;
-    min-height: 400px;
+    min-height:0;
     display: flex;
     flex-direction: column;
     align-items: center;

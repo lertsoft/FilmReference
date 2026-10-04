@@ -1,0 +1,1188 @@
+[
+  {
+    "filmId": "kodak_portra_160",
+    "sourceFile": "static/datasheets/kodak_portra_160.pdf",
+    "sourceSha256": "1f3430cd8e1b4ad370d8bbf8c648f6f5871a9911dfd5794613e9bbf3bbf9cb82",
+    "page": 4,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        349,
+        350,
+        552,
+        504
+      ],
+      "x10": 421.814,
+      "x100": 494.677,
+      "y10": 436.926
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          487.61,
+          399.71299999999997
+        ],
+        "publishedEndpointCyclesPerMm": 79.985223,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 1,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          487.61,
+          396.936
+        ],
+        "publishedEndpointCyclesPerMm": 79.985223,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 2,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          487.61,
+          423.181
+        ],
+        "publishedEndpointCyclesPerMm": 79.985223,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_portra_400",
+    "sourceFile": "static/datasheets/kodak_portra_400.pdf",
+    "sourceSha256": "70b15171673c5d01505f58ace448995ad72acbe5e401d1966563a61ac0712838",
+    "page": 4,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        348,
+        345,
+        552,
+        512
+      ],
+      "x10": 421.598,
+      "x100": 494.715,
+      "y10": 439.212
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          487.67038320000006,
+          391.1986134
+        ],
+        "publishedEndpointCyclesPerMm": 80.103745,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 1,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          487.67038320000006,
+          396.84399600000006
+        ],
+        "publishedEndpointCyclesPerMm": 80.103745,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 2,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          487.67038320000006,
+          415.50575670000006
+        ],
+        "publishedEndpointCyclesPerMm": 80.103745,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_portra_800",
+    "sourceFile": "static/datasheets/kodak_portra_800.pdf",
+    "sourceSha256": "13581198dffa01c5a2a38ab87d96a73cf2e2755b6514d55c65206fe621a60b5a",
+    "page": 5,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        71,
+        345,
+        275,
+        500
+      ],
+      "x10": 144.481,
+      "x100": 217.337,
+      "y10": 432.176
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          210.265,
+          387.38599999999997
+        ],
+        "publishedEndpointCyclesPerMm": 79.970868,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 1,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          210.265,
+          396.953
+        ],
+        "publishedEndpointCyclesPerMm": 79.970868,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 2,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          210.265,
+          421.498
+        ],
+        "publishedEndpointCyclesPerMm": 79.970868,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_ektar_100",
+    "sourceFile": "static/datasheets/kodak_ektar_100.pdf",
+    "sourceSha256": "38a41d47ad006cd563793033f83c8f9ef6cdd3c8300695c31facfc71d368f8db",
+    "page": 4,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        347,
+        358,
+        551,
+        512
+      ],
+      "x10": 420.478,
+      "x100": 493.326,
+      "y10": 444.748
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          486.306,
+          405.42199999999997
+        ],
+        "publishedEndpointCyclesPerMm": 80.100452,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 1,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          486.306,
+          416.26
+        ],
+        "publishedEndpointCyclesPerMm": 80.100452,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 2,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          486.306,
+          433.488
+        ],
+        "publishedEndpointCyclesPerMm": 80.100452,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_ektachrome_e100",
+    "sourceFile": "static/datasheets/kodak_ektachrome_e100.pdf",
+    "sourceSha256": "d6e6fa1497c4fc16010997b1a8510d9df3b4692e34c48599c8a4338d5768fab6",
+    "page": 3,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        357,
+        126,
+        561,
+        280
+      ],
+      "x10": 430.53,
+      "x100": 503.369,
+      "y10": 213.262
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          496.928,
+          183.27599999999995
+        ],
+        "publishedEndpointCyclesPerMm": 81.57782,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 1,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          496.928,
+          196.10000000000002
+        ],
+        "publishedEndpointCyclesPerMm": 81.57782,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 2,
+        "cyclesPerMm": 74.246219,
+        "intersectionPdfPoints": [
+          493.949049,
+          213.262
+        ],
+        "publishedEndpointPdfPoints": [
+          496.928,
+          219.94700000000012
+        ],
+        "publishedEndpointCyclesPerMm": 81.57782,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": [
+      74.246219,
+      74.246219
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_aerocolor_iv_2460",
+    "sourceFile": "static/datasheets/kodak_aerocolor_iv_2460.pdf",
+    "sourceSha256": "de0bbc31dcde97f53f8a736e1e5e7becf8ead15911613936410ed2d3a5287adf",
+    "page": 5,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        359,
+        77,
+        563,
+        231
+      ],
+      "x10": 432.413,
+      "x100": 505.265,
+      "y10": 164.152
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          504.243,
+          151.45399999999995
+        ],
+        "publishedEndpointCyclesPerMm": 96.821445,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 1,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          504.243,
+          144.37099999999987
+        ],
+        "publishedEndpointCyclesPerMm": 96.821445,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 2,
+        "cyclesPerMm": 89.390227,
+        "intersectionPdfPoints": [
+          501.716382,
+          164.152
+        ],
+        "publishedEndpointPdfPoints": [
+          504.243,
+          166.87199999999996
+        ],
+        "publishedEndpointCyclesPerMm": 96.821445,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": [
+      89.390227,
+      89.390227
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_verita_200d",
+    "sourceFile": "static/datasheets/kodak_verita_200d.pdf",
+    "sourceSha256": "aa5bfd899003cf4a0ae5a86a33325e0eac2ed16b9fca61c8894532de1458bae2",
+    "page": 3,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        68,
+        229,
+        270,
+        366
+      ],
+      "x10": 169.1145712,
+      "x100": 269.684596,
+      "y10": 320.138
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          259.8544432,
+          308.5489339044
+        ],
+        "publishedEndpointCyclesPerMm": 79.846455,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 1,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          259.8544432,
+          307.5412464552
+        ],
+        "publishedEndpointCyclesPerMm": 79.846455,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveIndex": 2,
+        "cyclesPerMm": 72.888202,
+        "intersectionPdfPoints": [
+          255.872031,
+          320.138
+        ],
+        "publishedEndpointPdfPoints": [
+          259.8544432,
+          324.6741315844
+        ],
+        "publishedEndpointCyclesPerMm": 79.846455,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": [
+      72.888202,
+      72.888202
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujicolor_superia_xtra_400",
+    "sourceFile": "static/datasheets/fujicolor_superia_xtra_400.pdf",
+    "sourceSha256": "7e77f9c3bd3001e40f8cafea55c73cdfda09fd1980b55b73862d6da87f6a11b2",
+    "page": 6,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "CN-16; daylight",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        93,
+        389,
+        271,
+        538
+      ],
+      "x10": 171.924,
+      "x100": 246.621,
+      "targetY": 426.203
+    },
+    "thresholdPercent": 50,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": 57.675251,
+        "intersectionPdfPoints": [
+          228.767632,
+          426.203
+        ],
+        "publishedEndpointPdfPoints": [
+          247.423,
+          453.099012
+        ],
+        "publishedEndpointCyclesPerMm": 102.503031,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": true,
+    "cyclesPerMmRange": [
+      57.675251,
+      57.675251
+    ],
+    "visibleCrossingsCyclesPerMmRange": [
+      57.675251,
+      57.675251
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujicolor_superia_xtra_400",
+    "sourceFile": "static/datasheets/fujicolor_superia_xtra_400.pdf",
+    "sourceSha256": "7e77f9c3bd3001e40f8cafea55c73cdfda09fd1980b55b73862d6da87f6a11b2",
+    "page": 6,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "CN-16; daylight",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        93,
+        389,
+        271,
+        538
+      ],
+      "x10": 171.924,
+      "x100": 246.621,
+      "targetY": 480.609
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          247.423,
+          453.099012
+        ],
+        "publishedEndpointCyclesPerMm": 102.503031,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujicolor_pro_400h",
+    "sourceFile": "static/datasheets/fujicolor_pro_400h.pdf",
+    "sourceSha256": "9a2ca2d506cf57c7747ae5b9557d34a6102a76c009b2bb4eaedde829615205d6",
+    "page": 8,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "C-41; daylight",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        85,
+        374,
+        285,
+        540
+      ],
+      "x10": 173.958,
+      "x100": 256.037,
+      "targetY": 415.818
+    },
+    "thresholdPercent": 50,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": 52.201624,
+        "intersectionPdfPoints": [
+          232.864786,
+          415.818
+        ],
+        "publishedEndpointPdfPoints": [
+          257.567,
+          448.153
+        ],
+        "publishedEndpointCyclesPerMm": 104.385597,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": true,
+    "cyclesPerMmRange": [
+      52.201624,
+      52.201624
+    ],
+    "visibleCrossingsCyclesPerMmRange": [
+      52.201624,
+      52.201624
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujicolor_pro_400h",
+    "sourceFile": "static/datasheets/fujicolor_pro_400h.pdf",
+    "sourceSha256": "9a2ca2d506cf57c7747ae5b9557d34a6102a76c009b2bb4eaedde829615205d6",
+    "page": 8,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "C-41; daylight",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        85,
+        374,
+        285,
+        540
+      ],
+      "x10": 173.958,
+      "x100": 256.037,
+      "targetY": 477.223
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          257.567,
+          448.153
+        ],
+        "publishedEndpointCyclesPerMm": 104.385597,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujichrome_velvia_100",
+    "sourceFile": "static/datasheets/fujichrome_velvia_100.pdf",
+    "sourceSha256": "4c57a27b978311ca2ef819f2bf2d74c757639d27f9f0bd94e5f49c4b1c3d5902",
+    "page": 8,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "E-6/CR-56; daylight",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        85,
+        448,
+        282,
+        596
+      ],
+      "x10": 170.912,
+      "x100": 255.196,
+      "targetY": 485.978
+    },
+    "thresholdPercent": 50,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": 45.316093,
+        "intersectionPdfPoints": [
+          226.223583,
+          485.978
+        ],
+        "publishedEndpointPdfPoints": [
+          255.124,
+          508.473
+        ],
+        "publishedEndpointCyclesPerMm": 99.803494,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": true,
+    "cyclesPerMmRange": [
+      45.316093,
+      45.316093
+    ],
+    "visibleCrossingsCyclesPerMmRange": [
+      45.316093,
+      45.316093
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujichrome_velvia_100",
+    "sourceFile": "static/datasheets/fujichrome_velvia_100.pdf",
+    "sourceSha256": "4c57a27b978311ca2ef819f2bf2d74c757639d27f9f0bd94e5f49c4b1c3d5902",
+    "page": 8,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "E-6/CR-56; daylight",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        85,
+        448,
+        282,
+        596
+      ],
+      "x10": 170.912,
+      "x100": 255.196,
+      "targetY": 541.115
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          255.124,
+          508.473
+        ],
+        "publishedEndpointCyclesPerMm": 99.803494,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_tmax_100",
+    "sourceFile": "research/film-resolution/documents/kodak-tmax-100-sheet.pdf",
+    "sourceSha256": "00518d7d1e296d6065f6e41ea3db999e5d8714679fb3d2b76d9a49eb207113be",
+    "page": 8,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "D-76, small tank, 20 C; tungsten",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        71,
+        260,
+        274,
+        414
+      ],
+      "x10": 142.875,
+      "x100": 216.103,
+      "targetY": 299.556
+    },
+    "thresholdPercent": 50,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": 124.173881,
+        "intersectionPdfPoints": [
+          222.988648,
+          299.556
+        ],
+        "publishedEndpointPdfPoints": [
+          229.057,
+          307.078
+        ],
+        "publishedEndpointCyclesPerMm": 150.279433,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": true,
+    "cyclesPerMmRange": [
+      124.173881,
+      124.173881
+    ],
+    "visibleCrossingsCyclesPerMmRange": [
+      124.173881,
+      124.173881
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_tmax_100",
+    "sourceFile": "research/film-resolution/documents/kodak-tmax-100-sheet.pdf",
+    "sourceSha256": "00518d7d1e296d6065f6e41ea3db999e5d8714679fb3d2b76d9a49eb207113be",
+    "page": 8,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "D-76, small tank, 20 C; tungsten",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        71,
+        260,
+        274,
+        414
+      ],
+      "x10": 142.875,
+      "x100": 216.103,
+      "targetY": 346.248
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          229.057,
+          307.078
+        ],
+        "publishedEndpointCyclesPerMm": 150.279433,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_tmax_400",
+    "sourceFile": "research/film-resolution/documents/kodak-tmax-400-sheet.pdf",
+    "sourceSha256": "9bd252fdcf37019dc4fb73f40f4d316b28b814190a333b28e7d6c339689c9171",
+    "page": 7,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "D-76, small tank, 20 C; tungsten",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        360,
+        249,
+        565,
+        402
+      ],
+      "x10": 433.836,
+      "x100": 506.707,
+      "targetY": 288.612
+    },
+    "thresholdPercent": 50,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          499.653,
+          287.493
+        ],
+        "publishedEndpointCyclesPerMm": 80.020047,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_tmax_400",
+    "sourceFile": "research/film-resolution/documents/kodak-tmax-400-sheet.pdf",
+    "sourceSha256": "9bd252fdcf37019dc4fb73f40f4d316b28b814190a333b28e7d6c339689c9171",
+    "page": 7,
+    "derivation": "graph-digitized-vector",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "D-76, small tank, 20 C; tungsten",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        360,
+        249,
+        565,
+        402
+      ],
+      "x10": 433.836,
+      "x100": 506.707,
+      "targetY": 335.083
+    },
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "intersectionPdfPoints": null,
+        "publishedEndpointPdfPoints": [
+          499.653,
+          287.493
+        ],
+        "publishedEndpointCyclesPerMm": 80.020047,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujicolor_c200",
+    "sourceFile": "static/datasheets/fujicolor_c200.pdf",
+    "sourceSha256": "fe9a94fb0adc8817e77156517ab8cfe60fe7ce1f6275cc223686db664d6f2629",
+    "page": 6,
+    "derivation": "graph-digitized-raster-single-curve",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "CN-16; daylight",
+    "embeddedImageIndex": 5,
+    "imageSize": [
+      1726,
+      1456
+    ],
+    "embeddedImageSha256": "2f18e0b134c117cf5d175d05aa231d3db94d3d22f998711b89afc89ad26cb184",
+    "calibrationPixels": {
+      "x10": 842.5,
+      "x100": 1464.5,
+      "y50": 342.5,
+      "y10": 795.5,
+      "searchBounds": [
+        1190,
+        1430
+      ]
+    },
+    "probes": [
+      {
+        "y": 338,
+        "minX": 1305,
+        "maxX": 1318,
+        "centerX": 1311.5
+      },
+      {
+        "y": 348,
+        "minX": 1315,
+        "maxX": 1328,
+        "centerX": 1321.5
+      }
+    ],
+    "interpolatedX": 1316.5,
+    "thresholdPercent": 50,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": 57.817309,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": true,
+    "cyclesPerMmRange": [
+      57.817309,
+      57.817309
+    ],
+    "visibleCrossingsCyclesPerMmRange": [
+      57.817309,
+      57.817309
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujicolor_c200",
+    "sourceFile": "static/datasheets/fujicolor_c200.pdf",
+    "sourceSha256": "fe9a94fb0adc8817e77156517ab8cfe60fe7ce1f6275cc223686db664d6f2629",
+    "page": 6,
+    "derivation": "visually-reviewed-raster-endpoint",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "CN-16; daylight",
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujichrome_provia_100f",
+    "sourceFile": "static/datasheets/fujichrome_provia_100f.pdf",
+    "sourceSha256": "e28d54e76e8fcdf44c8ffacc930b5b8f2ea54a7cdaeedfcc91790e68eb599de8",
+    "page": 6,
+    "derivation": "graph-digitized-raster-single-curve",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "E-6/CR-56; daylight",
+    "embeddedImageIndex": 4,
+    "imageSize": [
+      941,
+      767
+    ],
+    "embeddedImageSha256": "1851a18eba2581296f09042c1f8a072c0d443605347f7cda5ef3c904bd3bef3c",
+    "calibrationPixels": {
+      "x10": 462.5,
+      "x100": 789.5,
+      "y50": 189.5,
+      "y10": 418,
+      "searchBounds": [
+        610,
+        680
+      ]
+    },
+    "probes": [
+      {
+        "y": 184,
+        "minX": 655,
+        "maxX": 659,
+        "centerX": 657.0
+      },
+      {
+        "y": 194,
+        "minX": 662,
+        "maxX": 666,
+        "centerX": 664.0
+      }
+    ],
+    "interpolatedX": 660.5,
+    "thresholdPercent": 50,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": 40.31852,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": true,
+    "cyclesPerMmRange": [
+      40.31852,
+      40.31852
+    ],
+    "visibleCrossingsCyclesPerMmRange": [
+      40.31852,
+      40.31852
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujichrome_provia_100f",
+    "sourceFile": "static/datasheets/fujichrome_provia_100f.pdf",
+    "sourceSha256": "e28d54e76e8fcdf44c8ffacc930b5b8f2ea54a7cdaeedfcc91790e68eb599de8",
+    "page": 6,
+    "derivation": "visually-reviewed-raster-endpoint",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "E-6/CR-56; daylight",
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujichrome_velvia_50",
+    "sourceFile": "static/datasheets/fujichrome_velvia_50.pdf",
+    "sourceSha256": "668844e4cf81d5d234645c90d0b3217ed81c3be925a063b4752f7a71c3954d4c",
+    "page": 8,
+    "derivation": "graph-digitized-raster-single-curve",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "E-6/CR-56; daylight",
+    "embeddedImageIndex": 0,
+    "imageSize": [
+      1762,
+      1476
+    ],
+    "embeddedImageSha256": "1cc1922b739594a80d2687df87095d92936101c84b35fa808726fd21d5a8a18d",
+    "calibrationPixels": {
+      "x10": 872.5,
+      "x100": 1535.5,
+      "y50": 368,
+      "y10": 832,
+      "searchBounds": [
+        1240,
+        1400
+      ]
+    },
+    "probes": [
+      {
+        "y": 363,
+        "minX": 1307,
+        "maxX": 1316,
+        "centerX": 1311.5
+      },
+      {
+        "y": 373,
+        "minX": 1315,
+        "maxX": 1323,
+        "centerX": 1319.0
+      }
+    ],
+    "interpolatedX": 1315.25,
+    "thresholdPercent": 50,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": 46.536947,
+        "status": "crossing-visible"
+      }
+    ],
+    "completeAcrossPublishedCurves": true,
+    "cyclesPerMmRange": [
+      46.536947,
+      46.536947
+    ],
+    "visibleCrossingsCyclesPerMmRange": [
+      46.536947,
+      46.536947
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "fujichrome_velvia_50",
+    "sourceFile": "static/datasheets/fujichrome_velvia_50.pdf",
+    "sourceSha256": "668844e4cf81d5d234645c90d0b3217ed81c3be925a063b4752f7a71c3954d4c",
+    "page": 8,
+    "derivation": "visually-reviewed-raster-endpoint",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "processingConditions": "E-6/CR-56; daylight",
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveIndex": 0,
+        "cyclesPerMm": null,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": null,
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  },
+  {
+    "filmId": "kodak_ektachrome_100d",
+    "sourceFile": "static/datasheets/kodak_ektachrome_100d.pdf",
+    "sourceSha256": "3662edeefc00be8a0233df493e424452e7aea2d8cd672354808b64d46fa76dd6",
+    "page": 2,
+    "derivation": "graph-digitized-raster-single-layer",
+    "unit": "cycles/mm",
+    "uncertainty": null,
+    "extrapolated": false,
+    "embeddedImageIndex": 0,
+    "embeddedImageSha256": "08c589fb2dea9c01bc6f073a2c4c86b373a6aa71e0cb93060b1688a14f2e7599",
+    "calibrationPixels": {
+      "x10": 351,
+      "x100": 544,
+      "y10": 367,
+      "searchBounds": [
+        490,
+        535
+      ]
+    },
+    "probes": [
+      {
+        "y": 362,
+        "centerX": 514.5
+      },
+      {
+        "y": 372,
+        "centerX": 518.5
+      }
+    ],
+    "thresholdPercent": 10,
+    "curveReadings": [
+      {
+        "curveLabel": "red plotted line",
+        "cyclesPerMm": 72.029923,
+        "status": "crossing-visible"
+      },
+      {
+        "curveLabel": "green plotted line",
+        "cyclesPerMm": null,
+        "status": "published-curve-stops-above-threshold"
+      },
+      {
+        "curveLabel": "blue plotted line",
+        "cyclesPerMm": null,
+        "status": "published-curve-stops-above-threshold"
+      }
+    ],
+    "completeAcrossPublishedCurves": false,
+    "cyclesPerMmRange": null,
+    "visibleCrossingsCyclesPerMmRange": [
+      72.029923,
+      72.029923
+    ],
+    "rangeMeaning": "Single published curve or layer envelope; not statistical uncertainty. Partial crossings are not an all-layer envelope."
+  }
+]

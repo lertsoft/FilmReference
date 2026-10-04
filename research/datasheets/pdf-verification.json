@@ -1,0 +1,321 @@
+{
+  "checkedAt": "2026-10-03T00:04:13.076806+00:00",
+  "documents": [
+    {
+      "path": "research/film-resolution/documents/adox-cms20-current-sheet.pdf",
+      "sha256": "061d6112e9ab64b40724e772284764f67c52ab46e2a7b4dcad661fa2325a8a95",
+      "pageCount": 6,
+      "normalizedTextSha256": "4bc659e3419840e5e360636781d6f2e17e6214adbc916383391417082c542c32",
+      "identityExcerpt": "The CMS 20 II PRO is an orthopan- cromatic and ultra-high resolution fi lm based on silver halide material. The \u201eAHU\u201c halo protection layer between the emulsion and the base guarantees the sharpness of the image. Because of the tiny technologically produced silver grains, this fi lm is the highest resolution, sharpest fi ne-grain fi lm in the world. However it is also one of the hardest and less sensitive emulsi- ons of its kind. The spectral sensitization of the CMS 20 II PRO differs slightly from that of other low-sensitivity fi lms. In the production, special emphasis was placed on good tone separation. The CMS 20 II PRO excellently differentiates between blue and red. Its sensitivity spectrum ranges from 400 nm to just below 650 nm. The fi lm is based on a completely clear carrier and the antihalation layer dissol- ves completely during development. This makes it possible to process "
+    },
+    {
+      "path": "research/film-resolution/documents/kodak-tmax-100-sheet.pdf",
+      "sha256": "00518d7d1e296d6065f6e41ea3db999e5d8714679fb3d2b76d9a49eb207113be",
+      "pageCount": 9,
+      "normalizedTextSha256": "5b07339934f7f71751fbf61beb8930e2f040c4a5007eea2b7c49f3c98451277f",
+      "identityExcerpt": "\u00a9 2018 Kodak Alaris Inc. June 2018 \u2022 F-4016TECHNICAL DATA / BLACK-AND-WHITE FILM KODAK PROFESSIONAL T-MAX 100 Film KODAK PROFESSIONAL T-MAX 100 Film \u2044 100TMX is a continuous-tone panchromatic black-and-white negative film for general outdoor and indoor photography. It is especially useful for detailed subjects when you need maximum image quality. It is also excellent for copying black-and-white photographs, for making black-and-white copies from color transparencies, and for photomicrography. This film features medium speed (ISO 100/21\u00b0 in most developers), extremely high sharpness, extremely fine grain, and very high resolving power. It allows a very high degree of enlargement. DARKROOM RECOMMENDATIONS Do not use a safelight. Handle unprocessed film in total darkness. Do not develop these films by inspection. STORAGE AND HANDLING Store unexposed film at 75\u00b0F (24\u00b0C), or lower, in the ori"
+    },
+    {
+      "path": "research/film-resolution/documents/kodak-tmax-400-sheet.pdf",
+      "sha256": "9bd252fdcf37019dc4fb73f40f4d316b28b814190a333b28e7d6c339689c9171",
+      "pageCount": 9,
+      "normalizedTextSha256": "981c463cb7fab6eadc0bdf1faae311defcece1f08b08ab8c4e1730dd23d515b1",
+      "identityExcerpt": "\u00a9 2016 Kodak Alaris Inc. February 2016 \u2022 F-4043TECHNICAL DATA / BLACK-AND-WHITE FILM KODAK PROFESSIONAL T-MAX 400 Film KODAK PROFESSIONAL T-MAX 400 Film \u2044 400TMY is a continuous-tone panchromatic black-and-white negative film especially useful for photographing dimly lighted subjects or fast action, for extending flash distance range, and for photographing subjects that require good depth of field and fast shutter speeds with maximum image quality for the film speed. It is also useful for scientific and biomedical work, especially when fluorescence photography is required. It has high speed (ISO 400/27\u00b0 in most developers), very high sharpness, very fine grain, and very high resolving power; it allows a high degree of enlargement. SIZES AVAILABLE Catalog numbers and packaging may differ from country to country. See your dealer who supplies KODAK PROFESSIONAL Products. DARKROOM RECOMMENDA"
+    },
+    {
+      "path": "static/datasheets/fujichrome_provia_100f.pdf",
+      "sha256": "e28d54e76e8fcdf44c8ffacc930b5b8f2ea54a7cdaeedfcc91790e68eb599de8",
+      "pageCount": 6,
+      "normalizedTextSha256": "c3f75ff19b0ff553fa3bbb24f57d8a5f5d13b8642552b731f14280b4ff1253e7",
+      "identityExcerpt": "\u0096 1 \u0096 COLOR REVERSAL FILMS AF3-036E FUJICHROME PROVIA 100F Professional [RDPIII] 1. FEATURES AND USES FUJICHROME PROVIA 100F Professional [RDP III] is an ultra-high-quality, daylight-type ISO 100-color reversal film. With the finest grain (an RMS granularity value of 8) among ISO 100 color reversal films and an extremely high sharpness, it captures details with unprecedented clarity, while providing rich gradation, vivid and faithful color reproduction, and well-controlled gradation bal- ance. These characteristics make it an ideal choice for a wide range of subject matter, from product and outdoor photography to fashion work and portraiture. Features Results Emulsion Number /c35001 \u0096 \u0095 Super-fine Grain \u0095 Vivid and Faithful Color Reproduction \u0095 Rich Tone Reproduction \u0095 Improved Reciprocity Characteristics \u0095 Excellent Push-/ Pull-processing \u0095 E-6/CR-56*/C6R** Processing \u0095 Finely detailed "
+    },
+    {
+      "path": "static/datasheets/fujichrome_velvia_100.pdf",
+      "sha256": "4c57a27b978311ca2ef819f2bf2d74c757639d27f9f0bd94e5f49c4b1c3d5902",
+      "pageCount": 8,
+      "normalizedTextSha256": "85791e7fbfd58116a7201887cb94012ea3d91240fb7d41b6dabd9a1a5fd46e3b",
+      "identityExcerpt": "\u2013 1 \u2013 AF3-202E 1. FEATURES AND USES FUJICHROME Velvia 100 Professional [RVP 100] is a daylight-type high-image-quality color reversal film with an ISO speed rating of 100. In addition to the world\u2019s highest level of color saturation, this film boasts an RMS granularity of 8, making it suitable for scenery, nature photography and other subjects that demand precisely modulated, vibrant color reproduction and high image quality. FUJICHROME Velvia 100 Professional [RVP100] COLOR REVERSAL FILMS Features \u2022 ISO 100 Speed ............. \u2022 Ultrahigh-saturation ... Color Reproduction \u2022 Super-fine Grain .......... \u2022 Color Image Storage ... Permanence \u2022 Superb Push/Pull......... Processing Suitability Easy-to-use ISO 100 rating with the world\u2019s highest level of color saturation. Attainment of the world\u2019s highest color saturation level equal to that of Velvia (ISO50) through the incorporation of new c"
+    },
+    {
+      "path": "static/datasheets/fujichrome_velvia_50.pdf",
+      "sha256": "668844e4cf81d5d234645c90d0b3217ed81c3be925a063b4752f7a71c3954d4c",
+      "pageCount": 8,
+      "normalizedTextSha256": "513a7d9b66d78d617bf75d2178c5eb823ad8b91c622478b7a3b1c2cec3396d9a",
+      "identityExcerpt": "\u2013 1 \u2013 AF3-0221E2 1. FEATURES AND USES FUJICHROME Velvia 50 Professional [RVP 50] is a professional daylight color reversal film with an ISO speed rating of 50. Nearly identical in performance to FUJICHROME Velvia for Professionals [RVP], this film was made possible through the development of new production technologies and substitutes for raw materi- als vital for the manufacture of the current Velvia but now hard to procure. In addition to the world\u2019s highest level of image color saturation and vibrancy, this film combines superb granularity with resolving power. The result is well-modulated, vivid color reproduction and high picture quality, as required in such wide-ranging subjects as nature photography, fashion, products, interiors and artwork. It is especially suited to subjects that demand precision in reproduction and emphasis in colors. Features \u007f Vibrant Color .............. Rep"
+    },
+    {
+      "path": "static/datasheets/fujicolor_c200.pdf",
+      "sha256": "fe9a94fb0adc8817e77156517ab8cfe60fe7ce1f6275cc223686db664d6f2629",
+      "pageCount": 6,
+      "normalizedTextSha256": "2e7ef2da5e3c472babd5ba1accd4ddf54f86171a0c44f05de5e93d2cdf8cb45e",
+      "identityExcerpt": "- 1 - FUJICOLOR C200 (E) 1. FEATURES AND USES FUJICOLOR C200 is a daylight-type ISO 200 color negative film that incorporat es the newly developed New Super Uniform Fine Grain Technology to achieve high image quality when printed on FUJICOLOR papers. Features \uf09f Excellent Grain \u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7 Quality Fine grain for a high-speed film, providing no loss of image quality even in large-size enlargements \uf09f Wide Exposure \u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7 Latitude Stable results can be expected under a variety of photographic conditions \uf09f Excellent \u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7 Skin Color Reproduction Smooth, beautiful and naturally depicted skin tones \uf09f Excellent \u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7 Sharpness Extremely sharp depiction of all aspects of the subject, from overall form to textural details It requires no color-compensating filters when used under daylight conditions or with an electronic flash. 2. SPEED Light Source Speed Filter Daylight ISO 2"
+    },
+    {
+      "path": "static/datasheets/fujicolor_pro_400h.pdf",
+      "sha256": "9a2ca2d506cf57c7747ae5b9557d34a6102a76c009b2bb4eaedde829615205d6",
+      "pageCount": 8,
+      "normalizedTextSha256": "85391824248a8c4890d5bef4cb70a6a7d37b9aa74f279c0d450a4f959a740b2b",
+      "identityExcerpt": "\u2013 1 \u2013 AF3-176E 1. FEATURES AND USES FUJICOLOR PRO 400H PROFESSIONAL is a new- generation professional daylight type color negative film incorporating Fujifilm\u2019s proprietary fourth color- sensitive layer in addition to the conventional three RGB-sensitive layers. With its extremely useful high ISO speed rating of 400, PRO 400H provides faithful reproduction of neutral g rays with sharp ly improved fidelity over a wide exposure range from under- to over- exposures. It pr oduces superb skin tones with smoothly continuous gradation from the highlights to the shadows, and gives an excellent three-dimensional feeling in such details as fabrics and other textures. By incorporating the most advanced technologies, this film is able to meet a wide range of photographic needs, from portrait and wedding photography to commercial and fashion work. The further addition of single-chan- nel printing res"
+    },
+    {
+      "path": "static/datasheets/fujicolor_superia_xtra_400.pdf",
+      "sha256": "7e77f9c3bd3001e40f8cafea55c73cdfda09fd1980b55b73862d6da87f6a11b2",
+      "pageCount": 6,
+      "normalizedTextSha256": "15a51f015752f60e073625587800a38a9b75fb11039e5c93cc1806bb4939bea9",
+      "identityExcerpt": "\u2013 1 \u2013 COLOR NEGATIVE FILMS [CH] AF3-0217E 1. FEATURES AND USES FUJICOLOR SUPERIA X-TRA 400 [CH] is a daylight- type ISO 400 color negative film that incorporates the newly developed New Super Uniform Fine Grain Tech- nology to achieve high image quality when printed on FUJICOLOR papers. \u2022 Fine grain for a high-speed film, providing no loss of image quality even in large-size enlargements \u2022 High sensitivity that allows images to be captured even under insufficient light conditions \u2022 Smooth, beautiful and naturally depicted skin tones \u2022 Extremely sharp depiction of all aspects of the subject, from overall form to textural details \u2022 Precisely maintained gray balance throughout, from the brightest highlights to the deepest shadows \u2022 Aging characteristics have been improved to extend the shelf life of new SUPERIA X-TRA 400 \u2022 Excellent Grain Quality \u2022 High Speed and Wide Exposure Latitude \u2022 Ex"
+    },
+    {
+      "path": "static/datasheets/fujifilm_200.pdf",
+      "sha256": "afd2ef317d21e119545b4401f10b6438312f61dcab82e28ee609724a8b0dcc02",
+      "pageCount": 5,
+      "normalizedTextSha256": "509ba5dd6d44da1b81ba74c330402c15863874c17bbcbdd01454c811fcda9597",
+      "identityExcerpt": "N\u00ba 1 1. FEATURES AND USES FUJIFILM 200 is a daylight color negative film with an ISO speed rating of 200. This film yields the best results when used in conjunction with FUJICOLOR papers. PRODUCT INFORMATION BULLETIN Features Excellent Grain Quality Fine grain for a high-speed film, providing no loss of image quality even in large-size enlargements Wide Exposure Latitude Stable results can be expected under a variety of photographic conditions Excellent Skin Color Reproduction Smooth, beautiful and naturally depicted skin tones Excellent Sharpness Extremely sharp depiction of all aspects of the subject, from overall form to textural details It requires no color-compensating filters when used under daylight conditions or with an electronic flash. 2. SPEED Light Source Speed Filter Daylight ISO 200/24\u00ba None Tungsten Lamps (3200K) ISO 50/18\u00ba* Wratten No. 80A (or LBB-12**) * Indicates the ef"
+    },
+    {
+      "path": "static/datasheets/fujifilm_400.pdf",
+      "sha256": "7bbbf25ef56eb83a3319999d00c015e7dceb74102c8c5553f5d139337fc031a2",
+      "pageCount": 6,
+      "normalizedTextSha256": "2dbd73079fb0a2d49489c2b95345b8eb724f2645c2e85be9c327489a87c9c8b8",
+      "identityExcerpt": "N\u00ba 1 1. FEATURES AND USES FUJIFILM 400 is a daylight color negative film with an ISO speed rating of 400. This film yields the best results when used in conjunction with FUJICOLOR papers. PRODUCT INFORMATION BULLETIN Features Excellent Grain Quality Fine grain for a high-speed film, providing no loss of image quality even in large-size enlargements High Speed and Wide Exposure Latitude High sensitivity that allows images to be captured even under insufficient light conditions Excellent Skin Color Reproduction Smooth, beautiful and naturally depicted skin tones Excellent Sharpness Extremely sharp depiction of all aspects of the subject, from overall form to textural details Excellent Gray Balance Precisely maintained gray balance throughout, from the brightest highlights to the deepest shadows It requires no color-compensating filters when used under daylight conditions or with an electro"
+    },
+    {
+      "path": "static/datasheets/fujifilm_professional_guide.pdf",
+      "sha256": "64c6455651b9f13f5cd190219e4928d1fdf13ecf33859c4691d830bced8d3d36",
+      "pageCount": 65,
+      "normalizedTextSha256": "7d65946f83581eb071589f9695cde018f0e4e023aee00cca470a8e6628749460",
+      "identityExcerpt": "TECHNICAL HOTLINE 8:30 AM TO 5:00 PM ALL TIME ZONES 800-788-3854 Ext.73 MONDAY THRU FRIDAY FUJI PHOTO FILM U.S.A. INC. 555 Taxter Road. Elmsford, NY 10523, U.S.A. Ref. No. AF3-207U (EIGI-05.7-OB\u20223 \u1d84) Printed in Japan US PROFESSIONAL DATA GUIDE US AF3-207U 64@\u0018NN@\u0011\u0013\u0012\u0015\u0001 \u0001 \u0011\u0016\u000f\u0018\u000f\u0013\u0017\u0001 \u0012\u0018\u001b\u0016\u0017\u0001 \u0001\u03d6\u0294\u03b4\u0001\u0012"
+    },
+    {
+      "path": "static/datasheets/harman_phoenix_200.pdf",
+      "sha256": "a1db5ae7e36558f56279b9fcdcda35b0d0aff94edb6b2553e659950acab666eb",
+      "pageCount": 7,
+      "normalizedTextSha256": "ae967918177c7f59a7c2e623efae97acfeba7d1edde7041baedf75c8fc9903c0",
+      "identityExcerpt": "Page 1 of 7 Sep 2024 HARMAN PHOTO HARMAN technology Limited TECHNICAL INFORMATION HARMAN PHOENIX 200 ISO 200/24\u00ba C41 PROCESS COLOUR FILM HARMAN Phoenix 200 is an experimental ISO 200, C41 process, colour negative film with high contrast and strong visible grain . It can be used for any photographic subject with results dependent on ambient lighting conditions, colour palette, and exposure accuracy. Best results are typically obtained outdoors with consistent light and medium brightness scenes whilst metering for the mid-tones. HARMAN Phoenix\u2019s high contrast can lead to punchy, vibrant scene rendition, even under softer lighting . When scanning b oth colour and contrast may be rendered differently depending on the scanner and scanning parameters used. Adjustment of standard scanning parameters is advised to achieve the best results. (See later information). HARMAN Phoenix 200 is easily pr"
+    },
+    {
+      "path": "static/datasheets/harman_phoenix_200_scanning.pdf",
+      "sha256": "aadd52fc00e293c328d99c50cc786d49d203c83c654693babee4279b3a774a68",
+      "pageCount": 3,
+      "normalizedTextSha256": "5d92d9e2367f4381af2172779eca6af773f73c8e8b13074d3e2d5ea8cab09088",
+      "identityExcerpt": "Page 1 of 3 Oct 2024 HARMAN PHOTO HARMAN technology Limited RECOMMENDED SCANNING PARAMETERS HARMAN PHOENIX 200 ISO 200/24\u00ba C41 PROCESS COLOUR FILM SCANNING: Unlike more traditional colour negative films, HARMAN Phoenix 200 does not have an orange mask and some adjustment may therefore be required to achieve the optimum results. Some recommendations for best settings are shown below. These scanning settings were developed by HARMANLab.com in conjunction with and support from The Darkroom.com, Analogue Wonderlab, SilverPan Film Lab and Blue Moon Camera and Machine. Fujifilm SP3000 The Fujifilm SP3000 is a popular scanner but using the default settings should be avoided with Phoenix film. There are two options with this scanner to improve scan quality with Phoenix film. 1. Scan using the recommended settings below \u2013 Generally this will produce high contrast, high saturation scans. 2. Scan t"
+    },
+    {
+      "path": "static/datasheets/harman_phoenix_ii_200.pdf",
+      "sha256": "f457c14b97b980dac7b12d05fa40fc397095431188576cf32cc647b9b95c4cae",
+      "pageCount": 5,
+      "normalizedTextSha256": "c5c0754ede51cbd0899b709c770619ed1b6a5b129b1c898d3e6a82c2849b36fb",
+      "identityExcerpt": "Page 1 of 5 Jul 2025 HARMAN PHOTO HARMAN technology Limited TECHNICAL INFORMATION HARMAN PHOENIX II ISO 200/24\u00ba C41 PROCESS COLOUR FILM HARMAN Phoenix II is our 2nd generation ISO 200, C41 process, colour negative film . It can be used for any photographic subject with results dependent on ambient lighting conditions, colour palette, and exposure accuracy. Best results are typically obtained outdoors whilst metering for the mid -tones. On bright days, use of a UV filter will improve colour and clarity. Some adjustment of standard scanning parameters is advised to achieve the best results. (See later information) HARMAN Phoenix II is easily processed in C41 photo chemicals. The best overall results are generally obtained between EI 100 and EI 200 depending on scene brightness and contrast. Some exposure bracketing is advised particularly with high brightness scenes or more challenging exp"
+    },
+    {
+      "path": "static/datasheets/harman_red_125.pdf",
+      "sha256": "3c7328ae9b7b1ae6561d4dc9a60543e9819ec1b5db8514f1d89cf5dec7ad5053",
+      "pageCount": 5,
+      "normalizedTextSha256": "1a08ab37569db5a98a11ee7d91983743062d961b1a3ca054555ad8db711b220a",
+      "identityExcerpt": "Page 1 of 5 June 2025 HARMAN PHOTO HARMAN technology Limited TECHNICAL INFORMATION HARMAN C41 PROCESS REDSCALE FILM HARMAN RED is a C41 process, redscale negative film . HARMAN Red is based on a colour negative film, however the normal orientation has been reversed so the emulsion is outermo st in the cassette or film sp ool. HARMAN Red is available as both 135 36exp DX coded cassettes and 120 Roll film format. 135 DX coded cassettes have the correct signing orientation, frame numbering and edge DX coding . HARMAN Red will therefore work correctly when scanning using commercial lab equipment and provide full 135 DX coding functionality in supporting scanners and camera s. Depending upon the exposure and colour characteristics of a scene, images can range from strong \u201capocalyptic\u201d looking bright orange and red tones to more subtle orange and green tones and delicate shadows. Higher exposu"
+    },
+    {
+      "path": "static/datasheets/harman_switch_azure_125.pdf",
+      "sha256": "b3be5897eabe215180077633d793973b521b182c969a8419385d3f01b9d1122b",
+      "pageCount": 6,
+      "normalizedTextSha256": "501b292efaf7eca5b7cd8ab402ed582e5f7b615eb7886b915c5314eb6597e8ab",
+      "identityExcerpt": "ISO 125/22\u00ba C41 PROCESS CREATIVE FILM Page 1 of 6 B26 HARMAN PHOTO HARMAN technology Limited TECHNICAL INFORMATION HARMAN SWITCH AZURE is a creative film with an alternate colour arrangement. You can expect your colours to \u2018SWITCH\u2019 around rendering images with a very different look and feel. Blue light is recorded in the red channel, green in the green channel, and red in the blue channel. What to expect\u2026 Pink and orange sky, blue brickwork, strange coloured fruits, e.g. cyan bananas, blue tomatoes and strawberries, blue skin tones. Common objects like post boxes, signs, buildings and vehicles are transformed and in the natural world; flowers, trees, landscapes and wildlife become strange and unfamiliar. Sunsets become inverted with cool blues and purples. Std RGB Azure RGB Because very few colours are pure the effects will vary depending on the colours present in the image. Greens are l"
+    },
+    {
+      "path": "static/datasheets/kodak_aerocolor_iv_2460.pdf",
+      "sha256": "de0bbc31dcde97f53f8a736e1e5e7becf8ead15911613936410ed2d3a5287adf",
+      "pageCount": 6,
+      "normalizedTextSha256": "2a2a5c778cc5459ec4188b1fbed9c3dbe81ee12f2f951f92c4f0bf1d74210807",
+      "identityExcerpt": "\u00a9Eastman Kodak Company, 2009 AS-2652 KODAK AEROCOLOR IV Negative Film 2460 KODAK AEROCOLOR IV Negative Film 2460 is a medium-speed, very fine-grain color negative aerial film. This film has a wide exposure latitude and is specifically designed for processing to a color negative only. Since this film does not have integral color masking, direct interpretation can be made from the negative. Objects are recorded in colors complementary to their natural colors. The ESTAR Base provides flexibility, moisture resistance, high tear resistance, and excellent dimensional stability. KODAK AEROCOLOR IV Negative Film 2460 has an abrasion-resistant emulsion, an antihalation undercoat, and a dyed-gel backing. The hardened emulsion permits high-temperature, rapid processing in roller-transport processors, such as the KODAK Aerial Color Processor, Model 1611, and the KODAK EKTACHROME RT Processor, Model "
+    },
+    {
+      "path": "static/datasheets/kodak_ektachrome_100d.pdf",
+      "sha256": "3662edeefc00be8a0233df493e424452e7aea2d8cd672354808b64d46fa76dd6",
+      "pageCount": 4,
+      "normalizedTextSha256": "6dd239603b890e2d0bda1b9a475a06334cbcc91e68faf714514642deef468386",
+      "identityExcerpt": "KODAK EKTACHROME 100D Color Reversal Film 5294 / 7294 KODAK EKTACHROME 100D COLOR REVERSAL FILM 5294 / 7294 TECHNICAL DATA / COLOR REVERSAL FILM MARCH 2026 H-1-5294 KODAK EKTACHROME 100D Color Reversal Film 5294 / 7294 is a 100-speed, color reversal motion picture camera film intended for photography under daylight illumination (5500K). It offers a moderately enhanced color saturation performance while maintaining a neutral gray scale and accurate flesh reproduction. 5294 / 7294 Film has exceptional sharpness that is unsurpassed by any other 100-speed reversal film, and its grain performance is excellent. This film also offers very strong reciprocity uniformity and keeping stability. 5294 / 7294 Film offers outstanding results in outdoor and studio applications where moderate color saturation is desired. It is excellent for advertising, nature cinematography, documentaries, music videos,"
+    },
+    {
+      "path": "static/datasheets/kodak_ektachrome_e100.pdf",
+      "sha256": "d6e6fa1497c4fc16010997b1a8510d9df3b4692e34c48599c8a4338d5768fab6",
+      "pageCount": 4,
+      "normalizedTextSha256": "c49b5050507ca0679ff69297d24df651adb23fc69f062efdbd591f6b14f34e5f",
+      "identityExcerpt": "\u00a9 2017 Kodak Alaris Inc. August 2018 \u2022 E-4000TECHNICAL DATA / COLOR TRANSPARENCY FILM KODAK PROFESSIONAL EKTACHROME Film E100 KODAK PROFESSIONAL EKTACHROME Film E100 delivers extremely fine grain (rms 8), a low D-min for whiter, brighter whites, and features moderately enhanced color saturation with a neutral color balance and a low contrast tone scale. This film is designed for exposure with daylight or electronic flash. * In storage conditions of 10\u00b0C (50\u00b0F) and 15-20% relative humidity. STORAGE AND HANDLING Load and unload film in subdued light. Store unexposed film in a refrigerator at 13\u00b0C (55\u00b0F) or lower in the original sealed package. T o avoid moisture condensation on film that has been refrigerated, allow the film to warm up to room temperature before opening the package. Process film as soon as possible after exposure. Protect processed film from strong light, and store it in a"
+    },
+    {
+      "path": "static/datasheets/kodak_ektar_100.pdf",
+      "sha256": "38a41d47ad006cd563793033f83c8f9ef6cdd3c8300695c31facfc71d368f8db",
+      "pageCount": 4,
+      "normalizedTextSha256": "a13830c87b4d010249336338bd42b406b35377e2951327ef7d3c876d9f79189c",
+      "identityExcerpt": "\u00a9 2025 Kodak Alaris Inc. January 2025 \u2022 E-4046TECHNICAL DATA / COLOR NEGATIVE FILM KODAK PROFESSIONAL EKTAR 100 Film KODAK PROFESSIONAL EKTAR 100 Film is the world's finest grain color negative film. With ISO 100 speed, high saturation and ultra-vivid color, this film offers the finest, smoothest grain of any color negative film available today. An ideal choice for commercial photographers and advanced amateurs, KODAK PROFESSIONAL EKTAR 100 Film is recommended for applications such as nature, travel and outdoor photography, as well as for fashion and product photography. SIZES AVAILABLE Availability may differ from country to country. See your dealer who supplies KODAK PROFESSIONAL Products. TECHNOLOGY BENEFIT \u2022 Incorporates Entertainment Imaging\u2019s KODAK VISION Film technology \u2022 Micro-Structure Optimized KODAK T-GRAIN Emulsions \u2022 KODAK Proprietary Advanced Development Accelerators \u2022 Worl"
+    },
+    {
+      "path": "static/datasheets/kodak_gold_200.pdf",
+      "sha256": "9f19012f258b5e61be9b043c554483f01d338d0a8aff28163cb4ef6d7ddbe7df",
+      "pageCount": 5,
+      "normalizedTextSha256": "10b7aecd868addf1de00050f53283d90824cbc41279786f371713342f9a81f4c",
+      "identityExcerpt": "\u00a9 2016 Kodak Alaris Inc. February 2016 \u2022 E-7022TECHNICAL DATA / COLOR NEGATIVE FILM KODAK GOLD 200 Film KODAK GOLD 200 Film is a low-speed color negative film that offers an outstanding combination of color saturation, fine grain, and high sharpness. It is designed for general picture-taking situations in daylight or with electronic flash. Y ou can also expose this film under photolamps (3400 K) or tungsten illumination (3200 K) with filters. It also features wide exposure latitude\u2014from two stops underexposure to three stops overexposure. Other features include\u2014 STORAGE AND HANDLING Load and unload your camera in subdued light. Store unexposed film at 21\u00b0C (70\u00b0F) or lower in the original sealed package. Always store film (exposed or unexposed) in a cool, dry place. Process film as soon as possible after exposure. Protect negatives from strong light, and store them in a cool, dry place. D"
+    },
+    {
+      "path": "static/datasheets/kodak_portra_160.pdf",
+      "sha256": "1f3430cd8e1b4ad370d8bbf8c648f6f5871a9911dfd5794613e9bbf3bbf9cb82",
+      "pageCount": 4,
+      "normalizedTextSha256": "aeaa8d8b6e4d0876373f8a7b0463bf42ff52ec8a8667bd88c0ca96da2972d93f",
+      "identityExcerpt": "\u00a9 2025 Kodak Alaris Inc. January 2025 \u2022 E-4051TECHNICAL DATA / COLOR NEGATIVE FILM KODAK PROFESSIONAL PORTRA 160 Film KODAK PROFESSIONAL PORTRA 160 Film features a significantly finer grain structure for improved scanning and enlargement capability in today's workflow, while retaining the exceptionally smooth and natural skin tone reproduction that the PORTRA Film family is renowned for. PORTRA 160 Film is the ideal choice for portrait, fashion and commercial photography, either in the studio, or on location. SIZES AVAILABLE Availability may differ from country to country. See your dealer who supplies KODAK PROFESSIONAL Products. TECHNOLOGY BENEFIT \u2022 Incorporates Entertainment Imaging\u2019s KODAK VISION Film Technology \u2022K O D A K A d v a n c e d C u b i c Emulsions \u2022 Antenna Dye Sensitization in magenta emulsion layers \u2022 KODAK proprietary Targeted Advanced Development Accelerators \u2022 Micro-St"
+    },
+    {
+      "path": "static/datasheets/kodak_portra_400.pdf",
+      "sha256": "70b15171673c5d01505f58ace448995ad72acbe5e401d1966563a61ac0712838",
+      "pageCount": 4,
+      "normalizedTextSha256": "50c1097e0920bc0841cca70393d76a0b01ef3b758cfcc011b7dbea873960b274",
+      "identityExcerpt": "\u00a9 2025 Kodak Alaris Inc. January 2025 \u2022 E-4050TECHNICAL DATA / COLOR NEGATIVE FILM KODAK PROFESSIONAL PORTRA 400 Film KODAK PROFESSIONAL PORTRA 400 is the world's finest grain high-speed color negative film. At true ISO 400 speed, this film delivers spectacular skin tones plus exceptional color saturation over a wide range of lighting conditions. PORTRA 400 Film is the ideal choice for portrait and fashion photography, as well as for nature, travel and outdoor photography, where the action is fast or the lighting cannot be controlled. SIZES AVAILABLE Availability may differ from country to country. See your dealer who supplies KODAK PROFESSIONAL Products. TECHNOLOGY BENEFIT \u2022 Incorporates Entertainment Imaging\u2019s KODAK VISION Film Technology \u2022 Antenna Dye Sensitization in cyan and magenta emulsion layers \u2022 KODAK Proprietary Targeted Advanced Development Accelerators \u2022 Micro-Structure Opti"
+    },
+    {
+      "path": "static/datasheets/kodak_portra_800.pdf",
+      "sha256": "13581198dffa01c5a2a38ab87d96a73cf2e2755b6514d55c65206fe621a60b5a",
+      "pageCount": 5,
+      "normalizedTextSha256": "8180e0a00c695397f7d42982de4b56b19161fe19fd945bc13a9c2255373a7511",
+      "identityExcerpt": "\u00a9 2025 Kodak Alaris Inc. January 2025 \u2022 E-4040TECHNICAL DATA / COLOR NEGATIVE FILM KODAK PROFESSIONAL PORTRA 800 Film KODAK PROFESSIONAL PORTRA 800 Film delivers well balanced color saturation, very fine grain, and best-in-class underexposure latitude. This film is ideal for long lenses and low light situations. For natural skin tone reproduction, and enhanced color in the most difficult lighting, PORTRA 800 is the film of choice. SIZES AVAILABLE Availability may differ from country to country. See your dealer who supplies KODAK PROFESSIONAL Products. TECHNOLOGY BENEFIT \u2022 Micro-Structure Optimized KODAK T-GRAIN Emulsions \u2022 KODAK Proprietary Advanced Development Accelerators \u2022 Antenna Dye Sensitization (High speed films) \u2022 Noticeably finer grain \u2022 Enhanced scanning performance \u2022 Allows for greater enlargement \u2022 Human Eye Spectral Sensitivity \u2022 High-Efficiency Masking Coupler \u2022 Beautiful, "
+    },
+    {
+      "path": "static/datasheets/kodak_pro_image_100.pdf",
+      "sha256": "f2d1a1faa32bbbc96ab4f69ffa5ee7d99f8bc554392dcec42f715fb934d92700",
+      "pageCount": 4,
+      "normalizedTextSha256": "f0bf6c0bcebd65c626e389fdd518da45bb59855e612c28896e311d07a5fb84dd",
+      "identityExcerpt": "\u00a9Eastman Kodak Company, 1997 TECHNICAL DATA / COLOR NEGATIVE FILM July 1997 \u2022 E-4L A-009 Month 1996 KODAK PROFESSIONAL PRO IMAGE 100 Color Negative Film DESCRIPTION KODAK PROFESSIONAL PRO IMAGE 100 Color Negative Film is a medium speed (EI 100) film that features high color saturation, accurate color and pleasing skin-tone reproduction, and good underexposure latitude. It is intended for portrait and social applications, and can be stored at room temperature\u2014even in hot, humid climates. Its printing characteristics are similar to those of KODAK GOLD Films to help simplify printing for photofinishers. DARKROOM RECOMMENDATIONS Do not use a safelight. Handle unprocessed film in total darkness. STORAGE AND HANDLING Load and unload your camera in subdued light. Store unexposed film at room temperature. For best results, store film at 21\u00b0C (70\u00b0F) or lower, and process film as soon as possible "
+    },
+    {
+      "path": "static/datasheets/kodak_ultramax_400.pdf",
+      "sha256": "598f44c39c2cd420554d9e7395ce7213e8bf9f1815fbf550dadaeb625826c77d",
+      "pageCount": 4,
+      "normalizedTextSha256": "d1716bff7a35dd9e4b086613253bfbd5a68edcd17290f83a9a43d4911838d8f5",
+      "identityExcerpt": "\u00a9 2016 Kodak Alaris Inc. February 2016 \u2022 E-7023TECHNICAL DATA / COLOR NEGATIVE FILM KODAK ULTRA MAX 400 Film KODAK UL TRA MAX 400 Film is a worry-free, easy-to-use high speed film designed for snapshooters. ULTRA MAX 400 Film gives you the flexibility you need to take consistently better pictures in more picture taking situations\u2014better low-light picture quality with fewer underexposures, better results with zoom lenses, greater flash range, better \"stop-action\" photos, and reduced impact of camera shake. Even when enlarged, ULTRA MAX 400 Film delivers excellent sharpness and fine grain for crisp, clear pictures. Optimized color precision technology provides consistently bright, vibrant colors with accurate skin-tone reproduction for natural-looking people pictures. ULTRA MAX 400 Film is designed for processing in KODAK FLEXICOLOR Chemicals for Process C-41. It is printing compatible wit"
+    },
+    {
+      "path": "static/datasheets/kodak_verita_200d.pdf",
+      "sha256": "aa5bfd899003cf4a0ae5a86a33325e0eac2ed16b9fca61c8894532de1458bae2",
+      "pageCount": 5,
+      "normalizedTextSha256": "249d261a5af08e5ecc0479c7cc17d3d6e9da60dce68b54c68a9c5f4a41817924",
+      "identityExcerpt": "KODAK VERITA 200D Color Negative Film 5206 / 7206 KODAK VERITA 200D COLOR NEGATIVE FILM 5206 / 7206 TECHNICAL DATA / COLOR NEGATIVE FILM APRIL 2026 H-1-5206 KODAK VERITA 200D Color Negative Film 5206/7206 is a medium-speed daylight-balanced emulsion. VERITA 200D Film has an anti-halation undercoat with a process surviving anti-stat backing layer that has been designed to reduce dust accumulation. It incorporates Kodak\u2019s proprietary advanced Dye Layering Technology (DLT). KODAK VERITA 200D Film renders outstanding highlights and smooth skin tone reproduction. It is recommended as a daylight stock only. KODAK VERITA 200D offers an engaging, shorter dynamic range when compared to KODAK VISION3, offering classically cinematic results. We invite cinematographers to experiment with it in their own unique workflows. Base KODAK VERITA 200D Color Negative Films 5206 and 7206 have an acetate safet"
+    },
+    {
+      "path": "static/datasheets/kodak_vision3_200t.pdf",
+      "sha256": "6208b3938416434bb74fc628d102b59cd60cb1704510202496b46197796ec624",
+      "pageCount": 4,
+      "normalizedTextSha256": "5ed69df956f62b47b18b79a5d0cf6209dab8adb5479b93a458af6b20bdb2e79a",
+      "identityExcerpt": "KODAK VISION3 200T Color Negative Film 5213 / 7213 KODAK VISION3 200T COLOR NEGATIVE FILM 5213 / 7213 TECHNICAL DATA / COLOR NEGATIVE FILM MARCH 2026 H-1-5213 KODAK VISION3 200T Color Negative Film 5213/7213 is a 200-speed tungsten film that provides the image structure of a 100-speed film with the versatility of a 200 speed product\u2014 offering you the benefits of two films in one. Like other films in the KODAK VISION3 Film family, VISION3 200T Film features unrivaled highlight latitude, reduced grain in shadows, flexibility in post, and, of course, proven archival stability. Additionally, you\u2019ll find that this film performs superbly in both controlled interiors and in challenging high-contrast exteriors. An Anti-halation undercoat replaces the traditional remjet backing layer. A process surviving antistat has been incorporated to reduce dirt attraction. Base KODAK VISION3 200T Color Negat"
+    },
+    {
+      "path": "static/datasheets/kodak_vision3_250d.pdf",
+      "sha256": "70adb298a7aabb285d986b720e07c87c27eb2361f0925aea2b15903c08282e16",
+      "pageCount": 4,
+      "normalizedTextSha256": "3bc5f99d9ca9ee033e4a10ef392c798521fc96c959e816d0facad3a524e67b1a",
+      "identityExcerpt": "KODAK VISION3 250D Color Negative Film 5207 / 7207 KODAK VISION3 250D COLOR NEGATIVE FILM 5207 / 7207 TECHNICAL DATA / COLOR NEGATIVE FILM MARCH 2026 H-1-5207 KODAK VISION3 250D Color Negative Film 5207/7207 is a medium-speed daylight-balanced emulsion. VISION3 250D Film has outstanding skin tones and color reproduction, while adding technical innovations that improve product performance and increase product versatility. The proprietary, advanced Dye Layering Technology (DLT) provides noticeably reduced grain in shadows, allowing you to pull out an amazing amount of shadow detail. The proprietary Sub-Micron Technology enables 2 stops of extended highlight latitude, so you can follow the action into bright light-in a single shot-without worrying about blown-out details. An Anti-halation undercoat replaces the traditional remjet backing layer. A process surviving antistat has been incorpor"
+    },
+    {
+      "path": "static/datasheets/kodak_vision3_500t.pdf",
+      "sha256": "6d037d8090373ee50d10bedfff3df14777a575dd107c50edcafc7ec5862d0972",
+      "pageCount": 4,
+      "normalizedTextSha256": "710fe3fe9d25e97b18313b8e2f3549968ea5b3285d0687eb1696c29150904c1d",
+      "identityExcerpt": "KODAK VISION3 500T Color Negative Film 5219 / 7219 KODAK VISION3 500T COLOR NEGATIVE FILM 5219 / 7219 TECHNICAL DATA / COLOR NEGATIVE FILM MARCH 2026 H-1-5219 KODAK VISION3 500T Color Negative Film 5219 / 7219 gives you control and flexibility at every phase of the filmmaking process\u2014 from capture through post, in both digital and traditional workflows. KODAK VISION3 500T Film has outstanding skin tones and color reproduction, while adding technical innovations that improve product performance and increase product versatility. The proprietary, advanced Dye Layering Technology (DLT) provides noticeably reduced grain in shadows, allowing you to pull out an amazing amount of shadow detail. The proprietary Sub-Micron Technology enables 2 stops of extended highlight latitude, so you can follow the action into bright light-in a single shot-without worrying about blown-out details. An Anti-hala"
+    },
+    {
+      "path": "static/datasheets/kodak_vision3_50d.pdf",
+      "sha256": "b4613661abed641671329eff3bd7d5686b268eb26b954ef1c27ea68f363caca6",
+      "pageCount": 4,
+      "normalizedTextSha256": "ac0706224e8803b7f517d22efa3e3e09e91c8bf836060ebc87d32a7fba708b1c",
+      "identityExcerpt": "KODAK VISION3 50D Color Negative Film 5203 / 7203 KODAK VISION3 50D COLOR NEGATIVE FILM 5203 / 7203 TECHNICAL DATA / COLOR NEGATIVE FILM MARCH 2026 H-1-5203 KODAK VISION3 50D Color Negative Film 5203/7203 is a low-speed daylight-balanced film. It is Kodak\u2019s finest grain motion picture film and ensures pristine, clean images that are full of color and detail. Like other films in the VISON3 Film family, VISION3 50D Film features unrivaled highlight latitude, flexibility in postproduction, and proven archival stability. The expanded dynamic range allows for increased creative control in the extremes of exposure, especially high contrast daylight exteriors. Advances in grain and sharpness along with increased exposure latitude also make this film ideal for recorder output. An Anti-halation undercoat replaces the traditional remjet backing layer. A process surviving antistat has been incorpor"
+    },
+    {
+      "path": "static/datasheets/kodak_vision3_ahu_spec.pdf",
+      "sha256": "363ffb4d9ef49b584e04dadb827c0b692c7cfdfcd2e3ae4c34f3584518319745",
+      "pageCount": 2,
+      "normalizedTextSha256": "e8bdfffaf3720d6786b2c61eaf3e6b7d08e1e7c7d8811bec0f514be7faa05ae3",
+      "identityExcerpt": "Eastman Kodak Company | 343 State Street | Rochester, NY | 14650 Introducing KODAK VISION3 Color Negative Films with AHU Technology Kodak is pleased to announce a new VISION3 Camera Negative Film structure \u2013 without remjet backing. This new structure incorporates an Anti-Halation Undercoat layer, or \u201cAHU.\u201d The following catalog numbers will be updated for KODAK VISION3 Color Negative Films. Any minimum order quantities (MOQ) and Finish-to-Order (FTO) specifications remain the same. Changes will take place on a stock turnover basis and will be reflected in the next update of the KODAK Motion Picture Products Price Catalogs. PREVIOUS CAT Nos. PRODUCT DESCRIPTIONS AHU CAT Nos. 65 mm 7437163\uf074 KODAK VISION3 500T Color Negative Film 5219 / SP332 / 65 mm x 400 ft roll / On Core / 120KK / KS-1866 / AHU 7510613\uf074 1129105\uf074 KODAK VISION3 500T Color Negative Film 5219 / SP332 / 65 mm x 500 ft roll / "
+    },
+    {
+      "path": "static/datasheets/lomochrome_metropolis.pdf",
+      "sha256": "fedf51c1bcf86c6e1b4f23f3a669340e39ed5bf5b8d5b90bca3f9ece79c01c30",
+      "pageCount": 21,
+      "normalizedTextSha256": "93de992533b2dcdae6d227728742998d3b5231e2e347fcb89104ec316366470b",
+      "identityExcerpt": "2 LomoChrome Metropolis ISO 100-400 Film Guide The color-shifting master of muted tones and popping contrast, this dynamic film is super-versatile with an extended 100-400 ISO range so you can explore those bright lights and saturated shadows. Go deep and dark in the shade then desaturated and dreamlike in the sunshine. LomoChrome Metropolis Film is available in 35 mm, 120 and 110 formats. Heads Up! This is a Color Negative Film and should be developed with the C-41 process! COLOR COMPARISON This color reference image gives you an estimated indication of what color-shifting effects to expect with this film. Lomography Color Negative 100LomoChrome Metropolis PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This film requires C-41 processing. You can develop all your Lomography fi"
+    },
+    {
+      "path": "static/datasheets/lomochrome_purple.pdf",
+      "sha256": "0fb98ef8d13ae7d289f0fc7a70553a281e533e987d6fe72d186d0389b3505ec9",
+      "pageCount": 21,
+      "normalizedTextSha256": "a7f3f5643d67867fa2c9e7ad5143e959c7fdc89a32f2064252baf79da38749c1",
+      "identityExcerpt": "2 LomoChrome Purple ISO 100-400 Film Guide A delicate balance of the finest photon reactive silver halide crystals and special color compounds, this trippy emulsion yields spectacular psychedelic scenes. Use LomoChrome Purple to craft a heady blend of earthy reds, crisp plums and velvety violet notes. LomoChrome Purple Film is available in 35 mm, 120 and 110 formats. Heads Up! This is a Color Negative Film and should be developed with the C-41 process! COLOR COMPARISON This color reference image gives you an estimated indication of what color-shifting effects to expect with this film. Lomography Color Negative 100LomoChrome Purple ISO 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This film requires C-41 processing. You can develop all your Lomography films at the Online L"
+    },
+    {
+      "path": "static/datasheets/lomochrome_turquoise.pdf",
+      "sha256": "7dc765281a9b9ef2ee01fe1997104064f93b1104227b2a9a40f7ee7354173118",
+      "pageCount": 21,
+      "normalizedTextSha256": "80ae01f469dda4ce93e6b5d97d0afb06a81439461f54812a842b3050cf1f9c79",
+      "identityExcerpt": "2 LomoChrome Turquoise ISO 100\u2013400 Film Guide LomoChrome Turquoise bathes your photos in lustrous tones \u2013 lighter colors shift into varying shades of blue from aqua to cobalt, greens turn into deep emeralds and sparkling skies turn into shimmering golds! LomoChrome Turquoise Film is available in 35 mm, 120 and 110 formats. Heads Up! This is a Color Negative Film and should be developed with the C-41 process! COLOR COMPARISON This color reference image gives you an estimated indication of what color-shifting effects to expect with this film. Lomography Color Negative 100LomoChrome Turquoise ISO 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This film requires C-41 processing. You can develop all your Lomography films at the Online LomoLab and other photo-labs across the wor"
+    },
+    {
+      "path": "static/datasheets/lomography_color_100.pdf",
+      "sha256": "750a0fa6002fcbaa64c91f7a6bac4909900c9cae7ffa925b8e48c438833a9a07",
+      "pageCount": 21,
+      "normalizedTextSha256": "0c852207f56f1fd36e2d21fc1fca4d92c1c5be17b28c8784677c1e48979d5728",
+      "identityExcerpt": "2 Color Negative ISO 100 Film Guide The Lomography Color Negative 100 film offers fine- grained smoothness and knockout hues, resulting in fantastic photos beaming with vivid colors and remarkable sharpness! Color Negative ISO 100 Film is available in 35 mm and 120 formats. COLOR COMPARISON These color reference images give you an indication as to what color results to expect from this film in comparison to other Lomography Color Negative Films - Lomography Color Negative ISO 400 and Lomography Color Negative ISO 800. Lomography Color Negative 400Lomography Color Negative 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This is the bit the Lab does but we encourage you to do your own development at home too! This Film requires C-41 processing. You can develop all your Lomogr"
+    },
+    {
+      "path": "static/datasheets/lomography_color_400.pdf",
+      "sha256": "09640b35d0e18be6a33d82241c28ac5d522422f10e9888ad20877fcbf09f4503",
+      "pageCount": 21,
+      "normalizedTextSha256": "175a3e90179a9b35db9b2ae2e74bea0f1052344257af5b2bac2fd8171d475b1d",
+      "identityExcerpt": "2 Color Negative ISO 400 Film Guide The go-to, all-around, no-fail film favored by Lomographers all over the world, Lomography Color Negative 400 film is one of the most versatile films you will ever use. It will dazzle you with bold colors and stunning sharpness under sunny or cloudy conditions! Color Negative ISO 400 Film is available in 35 mm and 120 formats. COLOR COMPARISON These color reference images give you an indication as to what color results to expect from this film in comparison to other Lomography Color Negative Films - Lomography Color Negative ISO 100 and Lomography Color Negative ISO 800. Lomography Color Negative 400Lomography Color Negative 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This is the bit the Lab does but we encourage you to do your own de"
+    },
+    {
+      "path": "static/datasheets/lomography_color_800.pdf",
+      "sha256": "388305584fc1be240efd3d364d9b668efb589154c0841bcdc95644dfa59d055f",
+      "pageCount": 21,
+      "normalizedTextSha256": "7f292e85993bd608e1d710b2142a1f9d5384051ebae6180fabb1cedb9694c967",
+      "identityExcerpt": "2 Color Negative ISO 800 Film Guide To all of you plastic and multi-lensers, dusk-til-dawners and hi-speed Lomographers \u2013 we\u2019ve got you covered with Lomography Color Negative 800 film! It guarantees amazing results even in low-lighting situations. Color Negative ISO 800 Film is available in 35 mm and 120 formats. COLOR COMPARISON These color reference images give you an indication as to what color results to expect from this film in comparison to other Lomography Color Negative Films - Lomography Color Negative ISO 100 and Lomography Color Negative ISO 400. Lomography Color Negative 400Lomography Color Negative 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This is the bit the Lab does but we encourage you to do your own development at home too! This Film requires C-41 pro"
+    },
+    {
+      "path": "static/datasheets/wolfen_nc400.pdf",
+      "sha256": "084105d1ce137388c1b1cf2c556351ef9eab156b69a49502d0406a5b27f6ba44",
+      "pageCount": 2,
+      "normalizedTextSha256": "09d122e9495f9aaab4b729a660236fc3db9886f10231d1bd912b295661633c8a",
+      "identityExcerpt": "Datenblatt WOLFEN NC400 Produktbeschreibung Mit dem Wolfen NC400 steht nun die erste Generation unseres 400 ASA Colornegativ Films zur Verf\u00fcgung. Unterlage 125 \u00b5m Triacetat, grau Lagerung Unbelichteter Film: bis 12 Monaten < 18\u00b0C \u00fcber 12 Monate < 13\u00b0C empfohlene rel. Luftfeuchte: 50 \u2013 70 % Belichteter Film: nach der Belichtung so bald wie m\u00f6glich entwickeln Entwickelter Film: Lagerung bei < 21\u00b0C; 40 - 60 % rel. Luftfeuchte Stoffe wie Schwefeldioxid, Schwefelwasserstoff, Formaldehydd\u00e4mpfe und auch radioaktive sowie R\u00f6ntgen- strahlung k\u00f6nnen sich negativ auf den Film auswirken. Garantiezeit 24 Monate bei Einhaltung der angegebenen Lagerungsbedingungen Belichtungsindex ISO 400/27\u00b0 Der genaue Belichtungsindex ergibt sich in Abh\u00e4ngigkeit von den gew\u00e4hlten Aufnahme- und Verarbeitungsbedingungen. Besonderheiten der Aufnahmebedingungen, bewusst angestrebte k\u00fcnstlerische Effekte und Ver\u00e4nderungen"
+    },
+    {
+      "path": "static/datasheets/wolfen_nc500.pdf",
+      "sha256": "11689146898a7c3e101c1cd9442cceef4598afbb6636e0c1787516caf604b150",
+      "pageCount": 2,
+      "normalizedTextSha256": "08f9982dfb77b3ca41601179b008e423e256b685ec29d4b7080b72bf3d41d7e6",
+      "identityExcerpt": "Datenblatt WOLFEN NC500 Produktbeschreibung Dieser Kino-Negativfilm Film steht jetzt als WOLFEN NC500 auch allen Kleinbildenthusiasten als 400 ASA Color Negativfilm zur Verf\u00fcgung. W\u00e4hrend andere Kinofilme eine Remjet Schicht auf der R\u00fcckseite haben, wird diese beim NC500 nicht ben\u00f6tigt, wodurch er im regul\u00e4ren C41 Prozess entwickelt werden kann. Unterlage 125 \u00b5m Triacetat, grau Lagerung Unbelichteter Film: bis 12 Monaten < 18\u00b0C \u00fcber 12 Monate < 13\u00b0C empfohlene rel. Luftfeuchte: 50 \u2013 70 % Belichteter Film: nach der Belichtung so bald wie m\u00f6glich entwickeln Entwickelter Film: Lagerung bei < 21\u00b0C; 40 - 60 % rel. Luftfeuchte Stoffe wie Schwefeldioxid, Schwefelwasserstoff, Formaldehydd\u00e4mpfe und auch radioaktive sowie X- Strahlung k\u00f6nnen sich negativ auf den Film auswirken. Garantiezeit 24 Monate bei Einhaltung der angegebenen Lagerungsbedingungen Belichtungsindex ISO 400/27\u00b0 Der genaue Belich"
+    },
+    {
+      "path": "static/datasheets/ilfocolor_vintage_400_plus.pdf",
+      "sha256": "2246613b6614a139fab9b489f372c05b24d877af902e240b4142e70ae7cf86cc",
+      "pageCount": 1,
+      "normalizedTextSha256": "65d6cc4ff5c0f1e081be29c962b2ab82ed2df180853aad1dabff5e0738e0f927",
+      "identityExcerpt": "- 125 \u03bcm triacetate underlay, grey - ISO 400/27\u00b0 10.09.2024 V2 ILFORD Vintage Tone 400+ 400 ASA Colour Negative Film ILFORD Vintage Tone 400+ film is a high quality colour negative film specially developed for the C41 process. It has a characteristic ILFORD Vintage look, which now makes red tones appear stronger and more vivid, while at the same time combining a classic vintage look with an improved grain st ructure. This gives the film a unique charm and makes it an ideal choice for retro-inspir ed shots. TECHNICAL SPECIFICATIONS AVAILABILTY - 135 film, 24exp. - 135 film, 36exp. NOTE: Specifications subject to change without notice. ILFORD and the ILFORD logo are registered trademarks of ILFORD Imaging Europe GmbH.- ILFORD Imaging Europe GmbH - Characteristic Curve EXPOSURE INDEX ISO 400/27\u00b0 The final sensitivity also depends on the processing conditions, the shooting conditions and the"
+    },
+    {
+      "path": "static/datasheets/santacolor_100_distributor_guide.pdf",
+      "sha256": "6e641693d31b92eac39db0ad241890fb82a10f3f0421479cc56a09fc03d9c2f9",
+      "pageCount": 1,
+      "normalizedTextSha256": "5469874fda4256af3700d9f4c8858dc173f6645058f027bf8cb04ab5f1f3d9fc",
+      "identityExcerpt": "La pellicola SANTACOLOR 100 PROFESSIONAL \u00e8 una pellicola negativa a colori a grana fine compatibile con il formato C41, adattata da stock di sorveglianza aerea (quindi pi\u00f9 sottile e leggera) prodotta negli Stati Uniti, con rossi forti e verdi profondi. La pellicola ha un\u2019ampia latitudine di posa e pu\u00f2 essere esposta tra 50-800 ISO con svi- luppo compensato. La pellicola \u00e8 prodotta a mano in Finlandia utilizzando contenitori riciclati e imballaggi privi di plastica. Non \u00e8 codificata DX, ma le macchine fotografiche che lo richiedono hanno un valore predefinito di 100 ISO. SPECIFICHE PELLICOLA: \u2022 Tipo di pellicola: negativo a colori, per sorveglianza aerea, made in USA \u2022 Velocit\u00e0 della pellicola: 100 ISO \u2022 Grana: molto sottile, ma realizzata per creare immagini molto nitide \u2022 Latitudine di esposizione: ampia, con risultati accettabili da 25 ISO a 800 ISO (con trazione e spinta) \u2022 Codifica D"
+    },
+    {
+      "path": "static/datasheets/candido_800_reserve_c41.pdf",
+      "sha256": "c652ed1e4233a59ed855f1c0316af92b4762f2347ec920679a130646322f4f4f",
+      "pageCount": 3,
+      "normalizedTextSha256": "9b254729ed70981004b20f9505627d2eb1b9eb520dcb17a71886a5d6f5b64f62",
+      "identityExcerpt": "T E C H N I C A L D A T A S H E E T \u00b7 C - 4 1 P R O C E S S I N G CANDIDO 800 RESERVE T E C H N I C A L D A T A S H E E T \u00b7 C - 4 1 P R O C E S S I N G Engineered for low light. The strongest performer in the range. Candido 800 Reserve is a tungsten-balanced, high-speed colour negative film and the strongest low- illumination option in the Candido range. In C-41, colour is more immediate and contrast firmer than in ECN-2, with some increase in shadow noise; the film remains flexible and capable in lower illumination, but does not eliminate the need for sufficient shadow exposure. FILM CHARACTERISTICS Characteristic Description Contrast Moderate to strong; more immediately defined than ECN-2, with the final level influenced by exposure and scanning. Grain The most visible grain in the range, but controlled for its speed. Latitude At least 11 stops under the manufacturer's published sensit"
+    },
+    {
+      "path": "static/datasheets/candido_800_reserve_ecn2.pdf",
+      "sha256": "a080f324eec6e06a7f7698587320e16ff72248f55b11bc0699aa350ee1d35a82",
+      "pageCount": 3,
+      "normalizedTextSha256": "d471101fd2cf73b44982ffd960c3b3acd39c13e5f190846c6eaad77942d8bc7d",
+      "identityExcerpt": "T E C H N I C A L D A T A S H E E T \u00b7 E C N - 2 P R O C E S S I N G CANDIDO 800 RESERVE T E C H N I C A L D A T A S H E E T \u00b7 E C N - 2 P R O C E S S I N G Engineered for low light. The strongest performer in the range. Candido 800 Reserve is a tungsten-balanced, high-speed colour negative film and the strongest low- illumination option in the Candido range. In ECN-2 \u2014 the emulsion's native process \u2014 development retains lower contrast, restrained colour and wider grading freedom; the film remains flexible and capable in lower illumination, but does not eliminate the need for sufficient shadow exposure. FILM CHARACTERISTICS Characteristic Description Contrast Left neutral for you to grade. Grain The most visible grain in the range, but controlled for its speed. Latitude At least 11 stops under the manufacturer's published sensitometric reference. Colour saturation Left neutral for you to "
+    }
+  ],
+  "errors": []
+}

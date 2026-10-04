@@ -1,3 +1,4 @@
+import { specificationResearchLinks } from "./specificationResearch";
 import { additionalFilmStocks, additionalSpecificationSources } from "./researchCatalog";
 
 export type VerificationStatus = "verified" | "reported" | "estimated" | "spec-only" | "pending" | "conflicting";
@@ -161,91 +162,91 @@ export const filmStocks: FilmStock[] = [
   {
     id: "cinestill_50d", name: "CineStill 50D", manufacturer: "CineStill", emulsionFamilyId: "cinestill-50d", aliases: [],
     speed: ei(50), type: "Color Negative", process: "C-41", formats: ["35mm", "120"], lifecycle: "current",
-    description: "Daylight-balanced, fine-grain color negative film prepared for standard C-41 processing.", image: "/films/cinestill_50d.png",
+    description: "Daylight-balanced, fine-grain color negative film prepared for standard C-41 processing.", image: "/films/cinestill_50d.webp",
     bestFor: ["Bright daylight", "Fine detail", "Cinematic work"], specificationSourceIds: ["cinestill-catalog"], verificationStatus: "estimated",
     rendition: parvecRendition("cinestill_50d", "PARVEC's vectorscope frame is archived, but no reproducible aggregate or six-channel values have been published.", [{ family: "Blue/cyan", observation: "The archived scope provides a visible cool-axis comparison; no numeric magnitude is claimed here." }]),
   },
   {
     id: "kodak_ektar_100", name: "Kodak Ektar 100", manufacturer: "Kodak", emulsionFamilyId: "kodak-ektar-100", aliases: [],
     speed: iso(100), type: "Color Negative", process: "C-41", formats: ["35mm", "120"], lifecycle: "current",
-    description: "Professional ISO 100 color negative film marketed for ultra-fine grain and vivid color.", image: "/films/kodak_ektar_100.png",
+    description: "Professional ISO 100 color negative film marketed for ultra-fine grain and vivid color.", image: "/films/kodak_ektar_100.webp",
     bestFor: ["Landscape", "Product", "Architecture"], specificationSourceIds: ["kodak-professional-catalog"], verificationStatus: "estimated",
     rendition: parvecRendition("kodak_ektar_100", "The vectorscope comparison is preserved as an approximate overlay; its coordinates are not treated as calibrated per-hue measurements.", [{ family: "Red/yellow", observation: "The frame shows the measured warm-color vectors relative to PARVEC's reference target." }]),
   },
   {
     id: "film_onehundred_100", name: "Film Onehundred 100", manufacturer: "Onehundred Film", emulsionFamilyId: "onehundred-100", aliases: [],
     speed: iso(100), type: "Color Negative", process: "C-41", formats: ["35mm"], lifecycle: "unknown",
-    description: "A boutique ISO 100 color-negative stock included in PARVEC's controlled comparison.", image: "/films/film_onehundred_100.png",
+    description: "A boutique ISO 100 color-negative stock included in PARVEC's controlled comparison.", image: "/films/film_onehundred_100.webp",
     bestFor: ["Creative color", "Daylight"], specificationSourceIds: ["parvec-part-1"], verificationStatus: "estimated",
     rendition: parvecRendition("film_onehundred_100", "The film-specific scope is archived and the comparison shape remains visible as an approximation; exact red dominance is not claimed.", [{ family: "All patches", observation: "Use the timestamped scope for the visible comparison until raw values are available." }]),
   },
   {
     id: "kodak_pro_image_100", name: "Kodak Pro Image 100", manufacturer: "Kodak", emulsionFamilyId: "kodak-pro-image-100", aliases: [],
     speed: iso(100), type: "Color Negative", process: "C-41", formats: ["35mm"], lifecycle: "current",
-    description: "Professional ISO 100 color negative film designed for portrait and social photography.", image: "/films/kodak_pro_image_100.png",
+    description: "Professional ISO 100 color negative film designed for portrait and social photography.", image: "/films/kodak_pro_image_100.webp",
     bestFor: ["Portrait", "Travel", "Daylight"], specificationSourceIds: ["kodak-professional-catalog"], verificationStatus: "estimated",
     rendition: parvecRendition("kodak_pro_image_100", "PARVEC notes that this tested roll rendered unusually subdued; that result should not be generalized to every batch or workflow.", [{ family: "Overall", observation: "The archived scope is treated as one tested sample, not a universal emulsion specification." }]),
   },
   {
     id: "kodak_portra_160", name: "Kodak Portra 160", manufacturer: "Kodak", emulsionFamilyId: "kodak-portra-160", aliases: [],
     speed: iso(160), type: "Color Negative", process: "C-41", formats: ["35mm", "120", "sheet"], lifecycle: "current",
-    description: "Fine-grain professional color negative film intended for controlled portrait and commercial work.", image: "/films/kodak_portra_160.png",
+    description: "Fine-grain professional color negative film intended for controlled portrait and commercial work.", image: "/films/kodak_portra_160.webp",
     bestFor: ["Portrait", "Studio", "Fashion"], specificationSourceIds: ["kodak-professional-catalog"], verificationStatus: "estimated",
     rendition: parvecRendition("kodak_portra_160", "The vectorscope is verified against the video; no exact aggregate value is claimed.", [{ family: "Skin-tone patches", observation: "The frame preserves PARVEC's measured placement for direct visual review." }]),
   },
   {
     id: "kodak_colorplus_200", name: "Kodak ColorPlus 200", manufacturer: "Kodak", emulsionFamilyId: "kodak-colorplus-200", aliases: [],
     speed: iso(200), type: "Color Negative", process: "C-41", formats: ["35mm"], lifecycle: "current",
-    description: "General-purpose daylight color negative film.", image: "/films/kodak_colorplus_200.png",
+    description: "General-purpose daylight color negative film.", image: "/films/kodak_colorplus_200.webp",
     bestFor: ["Everyday photography", "Daylight", "Travel"], specificationSourceIds: ["kodak-professional-catalog"], verificationStatus: "estimated",
     rendition: parvecRendition("kodak_colorplus_200", "The narration gives an approximately 8% difference without an explicit sign. The ranking does not resolve the direction; the former positive sign is withheld.", [{ family: "Yellow", observation: "The scope shows a pronounced yellow response in this test." }], statedDelta(8, 0, 1741, true)),
   },
   {
     id: "kodak_gold_200", name: "Kodak Gold 200", manufacturer: "Kodak", emulsionFamilyId: "kodak-gold-200", aliases: [],
     speed: iso(200), type: "Color Negative", process: "C-41", formats: ["35mm", "120"], lifecycle: "current",
-    description: "General-purpose daylight color negative film with a consumer-oriented specification.", image: "/films/kodak_gold_200.png",
+    description: "General-purpose daylight color negative film with a consumer-oriented specification.", image: "/films/kodak_gold_200.webp",
     bestFor: ["Everyday photography", "Travel", "Daylight"], specificationSourceIds: ["kodak-professional-catalog"], verificationStatus: "estimated",
     rendition: parvecRendition("kodak_gold_200", "The original comparison shape remains available as an approximate overlay; no exact overall figure is asserted.", [{ family: "Warm patches", observation: "The scope records PARVEC's warm-patch placement without converting it into an undocumented warm score." }]),
   },
   {
     id: "fujifilm_200", name: "Fujifilm 200", manufacturer: "Fujifilm", emulsionFamilyId: "fujifilm-200-us", aliases: [], generation: "Current US-market product",
     speed: iso(200), type: "Color Negative", process: "C-41", formats: ["35mm"], lifecycle: "current",
-    description: "Current-market daylight ISO 200 color negative film; generation and region are explicit because older Fujicolor products differ.", image: "/films/fujifilm_200.png",
+    description: "Current-market daylight ISO 200 color negative film; generation and region are explicit because older Fujicolor products differ.", image: "/films/fujifilm_200.webp",
     bestFor: ["Everyday photography", "Daylight"], specificationSourceIds: ["fujifilm-200"], verificationStatus: "estimated",
     rendition: parvecRendition("fujifilm_200", "PARVEC presents a direct scope comparison with ColorPlus 200; the site does not convert visual similarity into an unverified emulsion identity claim.", [{ family: "All patches", observation: "The evidence frame places Fujifilm 200 and ColorPlus 200 side by side." }]),
   },
   {
     id: "harman_phoenix_200", name: "Harman Phoenix 200", manufacturer: "HARMAN", emulsionFamilyId: "harman-phoenix", aliases: [], generation: "Original / first generation",
     speed: iso(200), type: "Color Negative", process: "C-41", formats: ["35mm", "120"], lifecycle: "limited",
-    description: "HARMAN's first-generation experimental color negative film, kept distinct from Phoenix II.", image: "/films/harman_phoenix_200.png",
+    description: "HARMAN's first-generation experimental color negative film, kept distinct from Phoenix II.", image: "/films/harman_phoenix_200.webp",
     bestFor: ["Experimental work", "High contrast scenes"], specificationSourceIds: ["parvec-part-1", "harman-phoenix-ii"], verificationStatus: "estimated",
     rendition: parvecRendition("harman_phoenix_200", "PARVEC reports roughly sixteen percent lower overall saturation for the tested first-generation stock; this is not an independently reproduced result.", [{ family: "Hue shifts", observation: "Changes in hue direction cannot be represented by a saturation-only radar plot." }], statedDelta(-16, 0, 1762)),
   },
   {
     id: "kodak_portra_400", name: "Kodak Portra 400", manufacturer: "Kodak", emulsionFamilyId: "kodak-portra-400", aliases: [],
     speed: iso(400), type: "Color Negative", process: "C-41", formats: ["35mm", "120", "sheet"], lifecycle: "current",
-    description: "Professional color negative film designed for natural skin tones and broad exposure latitude.", image: "/films/kodak_portra_400.png",
+    description: "Professional color negative film designed for natural skin tones and broad exposure latitude.", image: "/films/kodak_portra_400.webp",
     bestFor: ["Portrait", "Wedding", "Mixed lighting"], specificationSourceIds: ["kodak-professional-catalog"], verificationStatus: "estimated",
     rendition: parvecRendition("kodak_portra_400", "PARVEC reports roughly eighteen percent lower overall saturation, contradicting the previous +5% site value. The raw calculation remains unavailable.", [{ family: "Cool patches", observation: "The scope shows comparatively restrained cool-color vectors in this workflow." }], statedDelta(-18, 0, 1762)),
   },
   {
     id: "kodak_ultramax_400", name: "Kodak UltraMax 400", manufacturer: "Kodak", emulsionFamilyId: "kodak-ultramax-400", aliases: [],
     speed: iso(400), type: "Color Negative", process: "C-41", formats: ["35mm"], lifecycle: "current",
-    description: "General-purpose high-speed daylight color negative film.", image: "/films/kodak_ultramax_400.png",
+    description: "General-purpose high-speed daylight color negative film.", image: "/films/kodak_ultramax_400.webp",
     bestFor: ["Travel", "Street", "Variable light"], specificationSourceIds: ["kodak-professional-catalog"], verificationStatus: "estimated",
     rendition: parvecRendition("kodak_ultramax_400", "The narration explicitly describes a 7.15% increase, but the ranking graphic uses unsigned differences. Retained as an author-reported statement with unresolved chart semantics, not a verified calculation.", [{ family: "Overall", observation: "The original +16.7% site aggregate was not reproducible from source measurements." }], statedDelta(7.15, 2, 1732)),
   },
   {
     id: "lomography_color_400", name: "Lomography Color Negative 400", manufacturer: "Lomography", emulsionFamilyId: "lomography-color-negative-400", aliases: ["Lomography Color 400"],
     speed: iso(400), type: "Color Negative", process: "C-41", formats: ["35mm", "120"], lifecycle: "current",
-    description: "All-purpose Lomography color negative film available in 35mm and 120.", image: "/films/lomography_color_400.png",
+    description: "All-purpose Lomography color negative film available in 35mm and 120.", image: "/films/lomography_color_400.webp",
     bestFor: ["Everyday photography", "Cloudy daylight", "Travel"], specificationSourceIds: ["lomography-color-negative"], verificationStatus: "estimated",
     rendition: parvecRendition("lomography_color_400", "The narration gives an approximately 8.2% difference without an explicit sign. Direction remains unresolved; no positive sign is assigned.", [{ family: "Yellow/green", observation: "The evidence frame preserves the measured yellow and green vectors." }], statedDelta(8.2, 1, 1741, true)),
   },
   {
     id: "lomochrome_color_92", name: "LomoChrome Color ’92", manufacturer: "Lomography", emulsionFamilyId: "lomochrome-color-92", aliases: ["LomoChrome Color '92"],
     speed: iso(400), type: "Color Negative", process: "C-41", formats: ["35mm", "120", "110"], lifecycle: "current",
-    description: "A Lomography color-negative emulsion designed for a distinctly retro rendering.", image: "/films/lomochrome_color_92.png",
+    description: "A Lomography color-negative emulsion designed for a distinctly retro rendering.", image: "/films/lomochrome_color_92.webp",
     bestFor: ["Creative work", "Street", "Retro styling"], specificationSourceIds: ["lomography-lomochrome"], verificationStatus: "estimated",
     rendition: parvecRendition("lomochrome_color_92", "PARVEC reports roughly twenty-one percent lower overall saturation, replacing the site's previous -1.7% aggregate. Raw measurements are unavailable.", [{ family: "Warm patches", observation: "The evidence frame shows uneven warm-patch extension rather than a uniformly saturated profile." }], statedDelta(-21, 0, 1762)),
   },
@@ -297,7 +298,7 @@ for (const film of filmStocks) {
   if (film.rendition) film.verificationStatus = film.rendition.status;
   if (film.id === "lomography_color_100") film.specificationSourceIds = ["lomo-color-100"];
   if (film.id === "lomography_color_800") film.specificationSourceIds = ["lomo-color-800"];
-  const references = additionalSpecificationSources[film.id];
+  const references = [...(additionalSpecificationSources[film.id] ?? []), ...(specificationResearchLinks[film.id] ?? [])];
   if (references) film.specificationSourceIds = [...new Set([...film.specificationSourceIds, ...references])];
   if (film.id === "kodak_ektar_100") film.formats = ["35mm", "120", "sheet"];
   if (film.id === "kodak_aerocolor_iv_2460") {
@@ -305,7 +306,7 @@ for (const film of filmStocks) {
     film.description = "Aerial negative film documented for AN-6 and compatible with C-41. Aerial exposure guidance is not a ground-photography ISO speed. The historical sheet does not establish current supply.";
   }
   if (!film.image) {
-    film.image = `/films/${film.id}.png`;
+    film.image = `/films/${film.id}.webp`;
   }
 }
 

@@ -6,6 +6,7 @@ import { parvecEvidence } from "../src/lib/data/parvecEvidence";
 import { sourceById, sources } from "../src/lib/data/sources";
 import { assumptionProfiles } from "../src/lib/data/assumptionProfiles";
 import { filmDatasheets } from "../src/lib/data/datasheets";
+import { validateDatasheets } from "./validate-datasheets";
 
 const projectRoot = resolve(import.meta.dir, "..");
 const errors: string[] = [];
@@ -87,17 +88,7 @@ for (const film of filmStocks) {
   }
 }
 
-for (const [filmId, ds] of Object.entries(filmDatasheets)) {
-  if (!filmIds.has(filmId)) fail(`Datasheet references unknown film: ${filmId}`);
-  const pdfPath = resolve(projectRoot, "static", "datasheets", ds.filename);
-  if (!existsSync(pdfPath)) {
-    fail(`Datasheet file missing: ${ds.filename} for ${filmId}`);
-  } else {
-    const fileBytes = readFileSync(pdfPath);
-    if (fileBytes.length === 0) fail(`Datasheet file is empty: ${ds.filename}`);
-    if (fileBytes.subarray(0, 4).toString() !== "%PDF") fail(`Datasheet is not a valid PDF: ${ds.filename}`);
-  }
-}
+errors.push(...validateDatasheets(projectRoot, filmStocks, filmDatasheets, new Set(sourceById.keys())));
 
 const evidenceIds = new Set<string>();
 for (const evidence of parvecEvidence) {

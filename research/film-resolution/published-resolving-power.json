@@ -1,0 +1,357 @@
+[
+  {
+    "filmId": "fujicolor_c200",
+    "name": "Fujicolor C200 (historical)",
+    "scope": "site-catalog",
+    "sourceId": "fuji-c200-sheet",
+    "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/cce1e1943550fc3e76c22411066f0100/films_c200_datasheet_01.pdf",
+    "page": 5,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "Manufacturer standard processing; historical sheet or current regional webpage, as identified by source.",
+    "values": [
+      {
+        "testObjectContrast": "1.6:1",
+        "publishedValue": 50,
+        "interpretedCyclesPerMm": 50,
+        "minimumSampling35mmMegapixels": 8.64,
+        "conditional56x67Megapixels": 37.52,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 2.16,
+        "minimumSamplingPixelsPerInch": 2540.0
+      },
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 125,
+        "interpretedCyclesPerMm": 125,
+        "minimumSampling35mmMegapixels": 54.0,
+        "conditional56x67Megapixels": 234.5,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 13.5,
+        "minimumSamplingPixelsPerInch": 6350.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": "static/datasheets/fujicolor_c200.pdf",
+    "sourceSha256": "fe9a94fb0adc8817e77156517ab8cfe60fe7ce1f6275cc223686db664d6f2629"
+  },
+  {
+    "filmId": "fujicolor_superia_xtra_400",
+    "name": "Fujicolor Superia X-TRA 400 (historical)",
+    "scope": "site-catalog",
+    "sourceId": "fuji-superia-sheet",
+    "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/af234c58ab3d3b67b41cde22b1155309/films_superia-xtra400_datasheet_01.pdf",
+    "page": 5,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "Manufacturer standard processing; historical sheet or current regional webpage, as identified by source.",
+    "values": [
+      {
+        "testObjectContrast": "1.6:1",
+        "publishedValue": 50,
+        "interpretedCyclesPerMm": 50,
+        "minimumSampling35mmMegapixels": 8.64,
+        "conditional56x67Megapixels": 37.52,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 2.16,
+        "minimumSamplingPixelsPerInch": 2540.0
+      },
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 125,
+        "interpretedCyclesPerMm": 125,
+        "minimumSampling35mmMegapixels": 54.0,
+        "conditional56x67Megapixels": 234.5,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 13.5,
+        "minimumSamplingPixelsPerInch": 6350.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": "static/datasheets/fujicolor_superia_xtra_400.pdf",
+    "sourceSha256": "7e77f9c3bd3001e40f8cafea55c73cdfda09fd1980b55b73862d6da87f6a11b2"
+  },
+  {
+    "filmId": "fujicolor_pro_400h",
+    "name": "Fujicolor PRO 400H (historical)",
+    "scope": "site-catalog",
+    "sourceId": "fuji-pro400h-sheet",
+    "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/d68b00b13f1b6234629342317be9cf2b/films_pro-400h_datasheet_01.pdf",
+    "page": 7,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "Manufacturer standard processing; historical sheet or current regional webpage, as identified by source.",
+    "values": [
+      {
+        "testObjectContrast": "1.6:1",
+        "publishedValue": 50,
+        "interpretedCyclesPerMm": 50,
+        "minimumSampling35mmMegapixels": 8.64,
+        "conditional56x67Megapixels": 37.52,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 2.16,
+        "minimumSamplingPixelsPerInch": 2540.0
+      },
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 125,
+        "interpretedCyclesPerMm": 125,
+        "minimumSampling35mmMegapixels": 54.0,
+        "conditional56x67Megapixels": 234.5,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 13.5,
+        "minimumSamplingPixelsPerInch": 6350.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": "static/datasheets/fujicolor_pro_400h.pdf",
+    "sourceSha256": "9a2ca2d506cf57c7747ae5b9557d34a6102a76c009b2bb4eaedde829615205d6"
+  },
+  {
+    "filmId": "fujichrome_velvia_50",
+    "name": "Fujichrome Velvia 50",
+    "scope": "site-catalog",
+    "sourceId": "fuji-velvia50-sheet",
+    "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/3d88b84d7cbd43d8c3a32ca72d107ae4/films_velvia-50_datasheet_01.pdf",
+    "page": 7,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "Manufacturer standard processing; historical sheet or current regional webpage, as identified by source.",
+    "values": [
+      {
+        "testObjectContrast": "1.6:1",
+        "publishedValue": 80,
+        "interpretedCyclesPerMm": 80,
+        "minimumSampling35mmMegapixels": 22.1184,
+        "conditional56x67Megapixels": 96.0512,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 5.5296,
+        "minimumSamplingPixelsPerInch": 4064.0
+      },
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 160,
+        "interpretedCyclesPerMm": 160,
+        "minimumSampling35mmMegapixels": 88.4736,
+        "conditional56x67Megapixels": 384.2048,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 22.1184,
+        "minimumSamplingPixelsPerInch": 8128.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": "static/datasheets/fujichrome_velvia_50.pdf",
+    "sourceSha256": "668844e4cf81d5d234645c90d0b3217ed81c3be925a063b4752f7a71c3954d4c"
+  },
+  {
+    "filmId": "fujichrome_velvia_100",
+    "name": "Fujichrome Velvia 100",
+    "scope": "site-catalog",
+    "sourceId": "fuji-velvia100-sheet",
+    "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/0eb6f2c8057e9e186e6975edf8d493ae/films_velvia-100_datasheet_01.pdf",
+    "page": 8,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "Manufacturer standard processing; historical sheet or current regional webpage, as identified by source.",
+    "values": [
+      {
+        "testObjectContrast": "1.6:1",
+        "publishedValue": 80,
+        "interpretedCyclesPerMm": 80,
+        "minimumSampling35mmMegapixels": 22.1184,
+        "conditional56x67Megapixels": 96.0512,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 5.5296,
+        "minimumSamplingPixelsPerInch": 4064.0
+      },
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 160,
+        "interpretedCyclesPerMm": 160,
+        "minimumSampling35mmMegapixels": 88.4736,
+        "conditional56x67Megapixels": 384.2048,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 22.1184,
+        "minimumSamplingPixelsPerInch": 8128.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": "static/datasheets/fujichrome_velvia_100.pdf",
+    "sourceSha256": "4c57a27b978311ca2ef819f2bf2d74c757639d27f9f0bd94e5f49c4b1c3d5902"
+  },
+  {
+    "filmId": "fujichrome_provia_100f",
+    "name": "Fujichrome Provia 100F",
+    "scope": "site-catalog",
+    "sourceId": "fuji-provia-sheet",
+    "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/4ca5dfc19ecbea6b26c635b5079d6ff3/films_provia-100f_datasheet_01.pdf",
+    "page": 6,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "Manufacturer standard processing; historical sheet or current regional webpage, as identified by source.",
+    "values": [
+      {
+        "testObjectContrast": "1.6:1",
+        "publishedValue": 60,
+        "interpretedCyclesPerMm": 60,
+        "minimumSampling35mmMegapixels": 12.4416,
+        "conditional56x67Megapixels": 54.0288,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 3.1104,
+        "minimumSamplingPixelsPerInch": 3048.0
+      },
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 140,
+        "interpretedCyclesPerMm": 140,
+        "minimumSampling35mmMegapixels": 67.7376,
+        "conditional56x67Megapixels": 294.1568,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 16.9344,
+        "minimumSamplingPixelsPerInch": 7112.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": "static/datasheets/fujichrome_provia_100f.pdf",
+    "sourceSha256": "e28d54e76e8fcdf44c8ffacc930b5b8f2ea54a7cdaeedfcc91790e68eb599de8"
+  },
+  {
+    "filmId": "fujifilm_200",
+    "name": "Fujifilm 200",
+    "scope": "site-catalog",
+    "sourceId": "fujifilm-200",
+    "sourceUrl": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-200/specifications",
+    "page": null,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "Manufacturer standard processing; historical sheet or current regional webpage, as identified by source.",
+    "values": [
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 125,
+        "interpretedCyclesPerMm": 125,
+        "minimumSampling35mmMegapixels": 54.0,
+        "conditional56x67Megapixels": 234.5,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 13.5,
+        "minimumSamplingPixelsPerInch": 6350.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": null,
+    "sourceSha256": null,
+    "sourceKind": "manufacturer-webpage",
+    "supportingProductPdf": "static/datasheets/fujifilm_200.pdf",
+    "supportingProductPdfSha256": "afd2ef317d21e119545b4401f10b6438312f61dcab82e28ee609724a8b0dcc02",
+    "sourceLocation": "Current US specification webpage, Resolution field; this number is absent from the associated PDF."
+  },
+  {
+    "filmId": "fujifilm_400",
+    "name": "Fujifilm 400",
+    "scope": "site-catalog",
+    "sourceId": "fujifilm-400",
+    "sourceUrl": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-400/specifications",
+    "page": null,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "Manufacturer standard processing; historical sheet or current regional webpage, as identified by source.",
+    "values": [
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 125,
+        "interpretedCyclesPerMm": 125,
+        "minimumSampling35mmMegapixels": 54.0,
+        "conditional56x67Megapixels": 234.5,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 13.5,
+        "minimumSamplingPixelsPerInch": 6350.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": null,
+    "sourceSha256": null,
+    "sourceKind": "manufacturer-webpage",
+    "supportingProductPdf": "static/datasheets/fujifilm_400.pdf",
+    "supportingProductPdfSha256": "7bbbf25ef56eb83a3319999d00c015e7dceb74102c8c5553f5d139337fc031a2",
+    "sourceLocation": "Current US specification webpage, Resolution field; this number is absent from the associated PDF."
+  },
+  {
+    "filmId": "kodak_tmax_100",
+    "name": "Kodak T-MAX 100",
+    "scope": "article-supplement",
+    "sourceId": "kodak-tmax-100-sheet",
+    "sourceUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4016_TMax_100.pdf",
+    "page": 8,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "D-76 at 20 C, ISO 6328",
+    "values": [
+      {
+        "testObjectContrast": "1.6:1",
+        "publishedValue": 63,
+        "interpretedCyclesPerMm": 63,
+        "minimumSampling35mmMegapixels": 13.716864,
+        "conditional56x67Megapixels": 59.566752,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 3.429216,
+        "minimumSamplingPixelsPerInch": 3200.3999999999996
+      },
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 200,
+        "interpretedCyclesPerMm": 200,
+        "minimumSampling35mmMegapixels": 138.24,
+        "conditional56x67Megapixels": 600.32,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 34.56,
+        "minimumSamplingPixelsPerInch": 10160.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": "research/film-resolution/documents/kodak-tmax-100-sheet.pdf",
+    "sourceSha256": "00518d7d1e296d6065f6e41ea3db999e5d8714679fb3d2b76d9a49eb207113be"
+  },
+  {
+    "filmId": "kodak_tmax_400",
+    "name": "Kodak T-MAX 400",
+    "scope": "repository-photo-stock",
+    "sourceId": "kodak-tmax-400-sheet",
+    "sourceUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4043_TMax_400.pdf",
+    "page": 7,
+    "originalUnit": "lines/mm",
+    "conversionAssumption": "Assume resolving-power counts denote complete line-pair cycles. Fujifilm and Kodak source wording retained; do not silently conflate individual line widths with pairs.",
+    "processingConditions": "D-76 at 20 C, ISO 6328",
+    "values": [
+      {
+        "testObjectContrast": "1.6:1",
+        "publishedValue": 50,
+        "interpretedCyclesPerMm": 50,
+        "minimumSampling35mmMegapixels": 8.64,
+        "conditional56x67Megapixels": 37.52,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 2.16,
+        "minimumSamplingPixelsPerInch": 2540.0
+      },
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 200,
+        "interpretedCyclesPerMm": 200,
+        "minimumSampling35mmMegapixels": 138.24,
+        "conditional56x67Megapixels": 600.32,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": 34.56,
+        "minimumSamplingPixelsPerInch": 10160.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": "research/film-resolution/documents/kodak-tmax-400-sheet.pdf",
+    "sourceSha256": "9bd252fdcf37019dc4fb73f40f4d316b28b814190a333b28e7d6c339689c9171"
+  },
+  {
+    "filmId": "adox_cms_20_ii",
+    "name": "ADOX CMS 20 II PRO / ADOTECH IV",
+    "scope": "article-supplement",
+    "sourceId": "adox-cms20-current-sheet",
+    "sourceUrl": "https://www.fotoimpex.de/shop/images/products/media/30945_5_PDF-Datasheet.pdf",
+    "page": 2,
+    "originalUnit": "lp/mm",
+    "conversionAssumption": "Source explicitly states Lp/mm (line pairs).",
+    "processingConditions": "CMS 20 II PRO with dedicated ADOTECH IV guidance",
+    "values": [
+      {
+        "testObjectContrast": "1000:1",
+        "publishedValue": 800,
+        "interpretedCyclesPerMm": 800,
+        "minimumSampling35mmMegapixels": 2211.84,
+        "conditional56x67Megapixels": 9605.12,
+        "minimumSampling35mmMegapixelsIfUnitMeansIndividualLineWidths": null,
+        "minimumSamplingPixelsPerInch": 40640.0
+      }
+    ],
+    "equivalentCameraMegapixels": null,
+    "sourceLocalFile": "research/film-resolution/documents/adox-cms20-current-sheet.pdf",
+    "sourceSha256": "061d6112e9ab64b40724e772284764f67c52ab46e2a7b4dcad661fa2325a8a95"
+  }
+]

@@ -1,0 +1,385 @@
+{
+  "checkedAt": "2026-10-03T00:05:15.325Z",
+  "scope": "Local production-preview endpoints; not deployed-site verification.",
+  "documents": [
+    {
+      "documentId": "fujichrome_provia_100f",
+      "path": "/datasheets/fujichrome_provia_100f.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 215262,
+      "sha256": "e28d54e76e8fcdf44c8ffacc930b5b8f2ea54a7cdaeedfcc91790e68eb599de8",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "fujichrome_velvia_100",
+      "path": "/datasheets/fujichrome_velvia_100.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 442939,
+      "sha256": "4c57a27b978311ca2ef819f2bf2d74c757639d27f9f0bd94e5f49c4b1c3d5902",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "fujichrome_velvia_50",
+      "path": "/datasheets/fujichrome_velvia_50.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 538337,
+      "sha256": "668844e4cf81d5d234645c90d0b3217ed81c3be925a063b4752f7a71c3954d4c",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "fujicolor_c200",
+      "path": "/datasheets/fujicolor_c200.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 687244,
+      "sha256": "fe9a94fb0adc8817e77156517ab8cfe60fe7ce1f6275cc223686db664d6f2629",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "fujicolor_pro_400h",
+      "path": "/datasheets/fujicolor_pro_400h.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 444569,
+      "sha256": "9a2ca2d506cf57c7747ae5b9557d34a6102a76c009b2bb4eaedde829615205d6",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "fujicolor_superia_xtra_400",
+      "path": "/datasheets/fujicolor_superia_xtra_400.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 354373,
+      "sha256": "7e77f9c3bd3001e40f8cafea55c73cdfda09fd1980b55b73862d6da87f6a11b2",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "fujifilm_200",
+      "path": "/datasheets/fujifilm_200.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 537460,
+      "sha256": "afd2ef317d21e119545b4401f10b6438312f61dcab82e28ee609724a8b0dcc02",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "fujifilm_400",
+      "path": "/datasheets/fujifilm_400.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 538554,
+      "sha256": "7bbbf25ef56eb83a3319999d00c015e7dceb74102c8c5553f5d139337fc031a2",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "fujifilm_professional_guide",
+      "path": "/datasheets/fujifilm_professional_guide.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 1740769,
+      "sha256": "64c6455651b9f13f5cd190219e4928d1fdf13ecf33859c4691d830bced8d3d36",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "harman_phoenix_200",
+      "path": "/datasheets/harman_phoenix_200.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 138931,
+      "sha256": "a1db5ae7e36558f56279b9fcdcda35b0d0aff94edb6b2553e659950acab666eb",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "harman_phoenix_200_scanning",
+      "path": "/datasheets/harman_phoenix_200_scanning.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 56370,
+      "sha256": "aadd52fc00e293c328d99c50cc786d49d203c83c654693babee4279b3a774a68",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "harman_phoenix_ii_200",
+      "path": "/datasheets/harman_phoenix_ii_200.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 216845,
+      "sha256": "f457c14b97b980dac7b12d05fa40fc397095431188576cf32cc647b9b95c4cae",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "harman_red_125",
+      "path": "/datasheets/harman_red_125.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 852813,
+      "sha256": "3c7328ae9b7b1ae6561d4dc9a60543e9819ec1b5db8514f1d89cf5dec7ad5053",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "harman_switch_azure_125",
+      "path": "/datasheets/harman_switch_azure_125.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 329217,
+      "sha256": "b3be5897eabe215180077633d793973b521b182c969a8419385d3f01b9d1122b",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_aerocolor_iv_2460",
+      "path": "/datasheets/kodak_aerocolor_iv_2460.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 268593,
+      "sha256": "de0bbc31dcde97f53f8a736e1e5e7becf8ead15911613936410ed2d3a5287adf",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_ektachrome_100d",
+      "path": "/datasheets/kodak_ektachrome_100d.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 684290,
+      "sha256": "3662edeefc00be8a0233df493e424452e7aea2d8cd672354808b64d46fa76dd6",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_ektachrome_e100",
+      "path": "/datasheets/kodak_ektachrome_e100.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 188792,
+      "sha256": "d6e6fa1497c4fc16010997b1a8510d9df3b4692e34c48599c8a4338d5768fab6",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_ektar_100",
+      "path": "/datasheets/kodak_ektar_100.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 328465,
+      "sha256": "38a41d47ad006cd563793033f83c8f9ef6cdd3c8300695c31facfc71d368f8db",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_gold_200",
+      "path": "/datasheets/kodak_gold_200.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 244442,
+      "sha256": "9f19012f258b5e61be9b043c554483f01d338d0a8aff28163cb4ef6d7ddbe7df",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_portra_160",
+      "path": "/datasheets/kodak_portra_160.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 344440,
+      "sha256": "1f3430cd8e1b4ad370d8bbf8c648f6f5871a9911dfd5794613e9bbf3bbf9cb82",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_portra_400",
+      "path": "/datasheets/kodak_portra_400.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 359671,
+      "sha256": "70b15171673c5d01505f58ace448995ad72acbe5e401d1966563a61ac0712838",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_portra_800",
+      "path": "/datasheets/kodak_portra_800.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 426886,
+      "sha256": "13581198dffa01c5a2a38ab87d96a73cf2e2755b6514d55c65206fe621a60b5a",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_pro_image_100",
+      "path": "/datasheets/kodak_pro_image_100.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 50830,
+      "sha256": "f2d1a1faa32bbbc96ab4f69ffa5ee7d99f8bc554392dcec42f715fb934d92700",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_ultramax_400",
+      "path": "/datasheets/kodak_ultramax_400.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 245282,
+      "sha256": "598f44c39c2cd420554d9e7395ce7213e8bf9f1815fbf550dadaeb625826c77d",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_verita_200d",
+      "path": "/datasheets/kodak_verita_200d.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 250124,
+      "sha256": "aa5bfd899003cf4a0ae5a86a33325e0eac2ed16b9fca61c8894532de1458bae2",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_vision3_200t",
+      "path": "/datasheets/kodak_vision3_200t.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 705407,
+      "sha256": "6208b3938416434bb74fc628d102b59cd60cb1704510202496b46197796ec624",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_vision3_250d",
+      "path": "/datasheets/kodak_vision3_250d.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 684722,
+      "sha256": "70adb298a7aabb285d986b720e07c87c27eb2361f0925aea2b15903c08282e16",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_vision3_500t",
+      "path": "/datasheets/kodak_vision3_500t.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 747860,
+      "sha256": "6d037d8090373ee50d10bedfff3df14777a575dd107c50edcafc7ec5862d0972",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_vision3_50d",
+      "path": "/datasheets/kodak_vision3_50d.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 701126,
+      "sha256": "b4613661abed641671329eff3bd7d5686b268eb26b954ef1c27ea68f363caca6",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "kodak_vision3_ahu_spec",
+      "path": "/datasheets/kodak_vision3_ahu_spec.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 173651,
+      "sha256": "363ffb4d9ef49b584e04dadb827c0b692c7cfdfcd2e3ae4c34f3584518319745",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "lomochrome_metropolis",
+      "path": "/datasheets/lomochrome_metropolis.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 1548539,
+      "sha256": "fedf51c1bcf86c6e1b4f23f3a669340e39ed5bf5b8d5b90bca3f9ece79c01c30",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "lomochrome_purple",
+      "path": "/datasheets/lomochrome_purple.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 2161252,
+      "sha256": "0fb98ef8d13ae7d289f0fc7a70553a281e533e987d6fe72d186d0389b3505ec9",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "lomochrome_turquoise",
+      "path": "/datasheets/lomochrome_turquoise.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 2427118,
+      "sha256": "7dc765281a9b9ef2ee01fe1997104064f93b1104227b2a9a40f7ee7354173118",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "lomography_color_100",
+      "path": "/datasheets/lomography_color_100.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 2068270,
+      "sha256": "750a0fa6002fcbaa64c91f7a6bac4909900c9cae7ffa925b8e48c438833a9a07",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "lomography_color_400",
+      "path": "/datasheets/lomography_color_400.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 1676359,
+      "sha256": "09640b35d0e18be6a33d82241c28ac5d522422f10e9888ad20877fcbf09f4503",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "lomography_color_800",
+      "path": "/datasheets/lomography_color_800.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 3006775,
+      "sha256": "388305584fc1be240efd3d364d9b668efb589154c0841bcdc95644dfa59d055f",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "wolfen_nc400",
+      "path": "/datasheets/wolfen_nc400.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 494147,
+      "sha256": "084105d1ce137388c1b1cf2c556351ef9eab156b69a49502d0406a5b27f6ba44",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "wolfen_nc500",
+      "path": "/datasheets/wolfen_nc500.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 497370,
+      "sha256": "11689146898a7c3e101c1cd9442cceef4598afbb6636e0c1787516caf604b150",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "ilfocolor_vintage_400_plus",
+      "path": "/datasheets/ilfocolor_vintage_400_plus.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 2033951,
+      "sha256": "2246613b6614a139fab9b489f372c05b24d877af902e240b4142e70ae7cf86cc",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "santacolor_100_distributor_guide",
+      "path": "/datasheets/santacolor_100_distributor_guide.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 344480,
+      "sha256": "6e641693d31b92eac39db0ad241890fb82a10f3f0421479cc56a09fc03d9c2f9",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "candido_800_reserve_c41",
+      "path": "/datasheets/candido_800_reserve_c41.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 86717,
+      "sha256": "c652ed1e4233a59ed855f1c0316af92b4762f2347ec920679a130646322f4f4f",
+      "matchesRegistry": true
+    },
+    {
+      "documentId": "candido_800_reserve_ecn2",
+      "path": "/datasheets/candido_800_reserve_ecn2.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "fileSizeBytes": 86614,
+      "sha256": "a080f324eec6e06a7f7698587320e16ff72248f55b11bc0699aa350ee1d35a82",
+      "matchesRegistry": true
+    }
+  ],
+  "errors": []
+}

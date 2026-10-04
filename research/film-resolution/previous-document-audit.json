@@ -1,0 +1,39 @@
+{
+  "originalCatalogMappings": 30,
+  "originalTrackedPdfFiles": 32,
+  "duplicateGroups": [
+    {
+      "sha256": "de0bbc31dcde97f53f8a736e1e5e7becf8ead15911613936410ed2d3a5287adf",
+      "files": [
+        "static/datasheets/flic_elektra_100.pdf",
+        "static/datasheets/kodak_aerocolor_iv_2460.pdf",
+        "static/datasheets/santacolor_100.pdf"
+      ]
+    },
+    {
+      "sha256": "fe9a94fb0adc8817e77156517ab8cfe60fe7ce1f6275cc223686db664d6f2629",
+      "files": [
+        "static/datasheets/fujicolor_c200.pdf",
+        "static/datasheets/fujifilm_200.pdf"
+      ]
+    },
+    {
+      "sha256": "7e77f9c3bd3001e40f8cafea55c73cdfda09fd1980b55b73862d6da87f6a11b2",
+      "files": [
+        "static/datasheets/fujicolor_superia_xtra_400.pdf",
+        "static/datasheets/fujifilm_400.pdf"
+      ]
+    },
+    {
+      "sha256": "363ffb4d9ef49b584e04dadb827c0b692c7cfdfcd2e3ae4c34f3584518319745",
+      "files": [
+        "static/datasheets/kodak_vision3_200t.pdf",
+        "static/datasheets/kodak_vision3_250d.pdf",
+        "static/datasheets/kodak_vision3_500t.pdf",
+        "static/datasheets/kodak_vision3_50d.pdf",
+        "static/datasheets/kodak_vision3_ahu_spec.pdf"
+      ]
+    }
+  ],
+  "warning": "Matching hashes establish identical files, not the identity of differently branded films."
+}

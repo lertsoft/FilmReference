@@ -1,0 +1,7 @@
+# Local research workspaces and raw photo archives are not website assets.
+filmbench/
+Docs/
+static/m5_roll*/
+node_modules/
+.svelte-kit/
+.git/

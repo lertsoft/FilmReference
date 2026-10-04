@@ -1,0 +1,262 @@
+[
+  {
+    "filmId": "kodak_vision3_50d",
+    "sourceFile": "static/datasheets/kodak_vision3_50d.pdf",
+    "sourceSha256": "b4613661abed641671329eff3bd7d5686b268eb26b954ef1c27ea68f363caca6",
+    "page": 3,
+    "embeddedImageIndex": 2,
+    "imageSize": [
+      738,
+      598
+    ],
+    "embeddedImageSha256": "93cc7c0b7ab24a752a8a1a9b46b8a22b2358eec933443a47db0c09ffc7cb81bf",
+    "derivation": "graph-digitized-raster-envelope",
+    "thresholdPercent": 50,
+    "calibrationPixels": {
+      "x10": 321,
+      "x100": 530,
+      "y50": 193,
+      "searchBounds": [
+        390,
+        490
+      ]
+    },
+    "probes": [
+      {
+        "y": 188,
+        "minX": 427,
+        "maxX": 451
+      },
+      {
+        "y": 198,
+        "minX": 440,
+        "maxX": 461
+      }
+    ],
+    "interpolatedEnvelopeX": [
+      433.5,
+      456.0
+    ],
+    "cyclesPerMmRange": [
+      34.536435,
+      44.252011
+    ],
+    "minimumSamplingMegapixels35mmRange": [
+      4.122197,
+      6.767679
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "uncertainty": null,
+    "mtf10": null,
+    "rangeMeaning": "Approximate outer frequency envelope across the plotted color curves; not a confidence interval.",
+    "warning": "Raster probe interpolation and manually selected chart bounds; read coarsely. Film-only response, not camera equivalence. No extrapolation or independent measurement."
+  },
+  {
+    "filmId": "kodak_vision3_200t",
+    "sourceFile": "static/datasheets/kodak_vision3_200t.pdf",
+    "sourceSha256": "6208b3938416434bb74fc628d102b59cd60cb1704510202496b46197796ec624",
+    "page": 3,
+    "embeddedImageIndex": 2,
+    "imageSize": [
+      757,
+      642
+    ],
+    "embeddedImageSha256": "65c0347d63a2413834ddfd7ec8e41f49c42d0f945cd2483c28833db501e1a983",
+    "derivation": "graph-digitized-raster-envelope",
+    "thresholdPercent": 50,
+    "calibrationPixels": {
+      "x10": 335,
+      "x100": 558,
+      "y50": 214,
+      "searchBounds": [
+        425,
+        530
+      ]
+    },
+    "probes": [
+      {
+        "y": 209,
+        "minX": 459,
+        "maxX": 514
+      },
+      {
+        "y": 219,
+        "minX": 467,
+        "maxX": 523
+      }
+    ],
+    "interpolatedEnvelopeX": [
+      463.0,
+      518.5
+    ],
+    "cyclesPerMmRange": [
+      37.496526,
+      66.507398
+    ],
+    "minimumSamplingMegapixels35mmRange": [
+      4.8591,
+      15.286697
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "uncertainty": null,
+    "mtf10": null,
+    "rangeMeaning": "Approximate outer frequency envelope across the plotted color curves; not a confidence interval.",
+    "warning": "Raster probe interpolation and manually selected chart bounds; read coarsely. Film-only response, not camera equivalence. No extrapolation or independent measurement."
+  },
+  {
+    "filmId": "kodak_vision3_250d",
+    "sourceFile": "static/datasheets/kodak_vision3_250d.pdf",
+    "sourceSha256": "70adb298a7aabb285d986b720e07c87c27eb2361f0925aea2b15903c08282e16",
+    "page": 3,
+    "embeddedImageIndex": 2,
+    "imageSize": [
+      710,
+      589
+    ],
+    "embeddedImageSha256": "c99ca3cefe1d028b68ecdbd8bae5f65fef601a4b8cefd6dc0907ca022beb4075",
+    "derivation": "graph-digitized-raster-envelope",
+    "thresholdPercent": 50,
+    "calibrationPixels": {
+      "x10": 308,
+      "x100": 521,
+      "y50": 190,
+      "searchBounds": [
+        400,
+        495
+      ]
+    },
+    "probes": [
+      {
+        "y": 185,
+        "minX": 415,
+        "maxX": 474
+      },
+      {
+        "y": 195,
+        "minX": 424,
+        "maxX": 484
+      }
+    ],
+    "interpolatedEnvelopeX": [
+      419.5,
+      479.0
+    ],
+    "cyclesPerMmRange": [
+      33.379066,
+      63.506313
+    ],
+    "minimumSamplingMegapixels35mmRange": [
+      3.850544,
+      13.938227
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "uncertainty": null,
+    "mtf10": null,
+    "rangeMeaning": "Approximate outer frequency envelope across the plotted color curves; not a confidence interval.",
+    "warning": "Raster probe interpolation and manually selected chart bounds; read coarsely. Film-only response, not camera equivalence. No extrapolation or independent measurement."
+  },
+  {
+    "filmId": "kodak_vision3_500t",
+    "sourceFile": "static/datasheets/kodak_vision3_500t.pdf",
+    "sourceSha256": "6d037d8090373ee50d10bedfff3df14777a575dd107c50edcafc7ec5862d0972",
+    "page": 3,
+    "embeddedImageIndex": 2,
+    "imageSize": [
+      748,
+      625
+    ],
+    "embeddedImageSha256": "3d222b653c47c2a40909b79445d1215c150552466d7f37351a5d0c01e2bd7585",
+    "derivation": "graph-digitized-raster-envelope",
+    "thresholdPercent": 50,
+    "calibrationPixels": {
+      "x10": 326,
+      "x100": 550,
+      "y50": 201,
+      "searchBounds": [
+        415,
+        515
+      ]
+    },
+    "probes": [
+      {
+        "y": 196,
+        "minX": 438,
+        "maxX": 496
+      },
+      {
+        "y": 206,
+        "minX": 449,
+        "maxX": 508
+      }
+    ],
+    "interpolatedEnvelopeX": [
+      443.5,
+      502.0
+    ],
+    "cyclesPerMmRange": [
+      33.462129,
+      61.054023
+    ],
+    "minimumSamplingMegapixels35mmRange": [
+      3.869732,
+      12.882564
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "uncertainty": null,
+    "mtf10": null,
+    "rangeMeaning": "Approximate outer frequency envelope across the plotted color curves; not a confidence interval.",
+    "warning": "Raster probe interpolation and manually selected chart bounds; read coarsely. Film-only response, not camera equivalence. No extrapolation or independent measurement."
+  },
+  {
+    "filmId": "kodak_ektachrome_100d",
+    "sourceFile": "static/datasheets/kodak_ektachrome_100d.pdf",
+    "sourceSha256": "3662edeefc00be8a0233df493e424452e7aea2d8cd672354808b64d46fa76dd6",
+    "page": 2,
+    "embeddedImageIndex": 0,
+    "imageSize": [
+      785,
+      632
+    ],
+    "embeddedImageSha256": "08c589fb2dea9c01bc6f073a2c4c86b373a6aa71e0cb93060b1688a14f2e7599",
+    "derivation": "graph-digitized-raster-envelope",
+    "thresholdPercent": 50,
+    "calibrationPixels": {
+      "x10": 351,
+      "x100": 544,
+      "y50": 254,
+      "searchBounds": [
+        385,
+        500
+      ]
+    },
+    "probes": [
+      {
+        "y": 249,
+        "minX": 428,
+        "maxX": 473
+      },
+      {
+        "y": 259,
+        "minX": 438,
+        "maxX": 485
+      }
+    ],
+    "interpolatedEnvelopeX": [
+      433.0,
+      479.0
+    ],
+    "cyclesPerMmRange": [
+      26.599316,
+      46.048176
+    ],
+    "minimumSamplingMegapixels35mmRange": [
+      2.445202,
+      7.328222
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "uncertainty": null,
+    "mtf10": null,
+    "rangeMeaning": "Approximate outer frequency envelope across the plotted color curves; not a confidence interval.",
+    "warning": "Raster probe interpolation and manually selected chart bounds; read coarsely. Film-only response, not camera equivalence. No extrapolation or independent measurement."
+  }
+]

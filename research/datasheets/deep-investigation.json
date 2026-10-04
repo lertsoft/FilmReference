@@ -1,0 +1,1317 @@
+{
+  "checkedAt": "2026-10-02",
+  "scope": "The 23 films without downloadable references at the start of this follow-up. Current-film identity, version, publisher and process checked before archive/mapping.",
+  "summary": {
+    "initialFilmGaps": 23,
+    "newUniquePDFs": 4,
+    "filmsWithNewReferenceDownloads": 3,
+    "remainingNoPDFReference": 20,
+    "exactManufacturerSheetAdditions": 1,
+    "distributorGuideAdditions": 1,
+    "currentVersionTechnicalPDFs": 2,
+    "catalogFilmDownloads": 40,
+    "uniqueRegisteredPDFs": 45,
+    "newSpatialResolutionInputs": 0,
+    "uniqueRetrievedOrAttemptedURLs": 48,
+    "searchQueriesRecorded": 26
+  },
+  "policy": "Not located means not found in checked public sources, not proof that a datasheet does not exist. Candido Reserve sheets are current-version guidance with equivalence to the historical tested 800T generation unconfirmed. Distributor guides, chemistry instructions, sales catalogs and base-stock references are not interchangeable with direct manufacturer resolution data.",
+  "queries": [
+    "\"Candido 800\" datasheet PDF",
+    "\"SantaColor 100\" technical data pdf",
+    "\"Flic Film\" \"datasheet\" Chrome Aurora Apollo Psychedelic",
+    "\"onehundred\" \"film\" 100 datasheet",
+    "\"SantaFilm_SchedaTecnica\" polyphoto",
+    "site.kodak.com \"EKTACOLOR PRO\" \"PORTRA\"",
+    "\"1Hundred\" film manufacturer",
+    "site:polyphoto.it \"Santa\" pdf",
+    "\"RETO\" \"AMBER\" filetype:pdf film",
+    "\"EKTACOLOR PRO\" filetype:pdf [kodak.com, kodakprofessional.com]",
+    "\"KODACOLOR 100\" filetype:pdf [kodak.com, kodakprofessional.com]",
+    "\"COLORPLUS 200\" \"technical data\" pdf",
+    "site:flicfilm.ca \"Chrome\" \"100\"",
+    "site:flicfilm.ca \"Aurora\" \"400\"",
+    "site:flicfilm.ca \"Psychedelic\" \"400\"",
+    "\"ILFOCOLOR\" \"VIVID\" datasheet pdf",
+    "\"LomoChrome\" \"92\" \"film-guide.pdf\"",
+    "\"Classicolor\" \"download\" guide Lomography",
+    "\"ADOX\" \"Color Mission 200\" datasheet pdf",
+    "\"Flic\" \"Chrome 100\" \"pdf\"",
+    "\"Flic\" \"Aurora 400\" \"pdf\"",
+    "\"Flic\" \"Apollo 18\" \"pdf\"",
+    "\"Flic\" \"Psychedelic\" \"pdf\"",
+    "\"CineStill\" \"50D\" \"400D\" \"800T\" \"technical data sheet\"",
+    "\"Kodacolor 200\" \"technical\" filetype:pdf",
+    "\"1Hundred\" film filetype:pdf"
+  ],
+  "sourceChecks": [
+    {
+      "url": "https://cinestillfilm.com/collections/product-catalog",
+      "filmIds": [
+        "cinestill_50d"
+      ],
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/collections/product-catalog",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 377572,
+      "sha256": "ccb944d1f33460aec005e7b2e592cda61dc8d5ec4fab4c1a9e4b2be0c2fc3172",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://cinestillfilm.com/products/50daylight-36exp-135-fine-grain-color-film-35mm-roll",
+      "filmIds": [
+        "cinestill_50d"
+      ],
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/products/50daylight-36exp-135-fine-grain-color-film-35mm-roll",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 665454,
+      "sha256": "db776d9ee95b923e4bbd5b5be94e8cd742190670ec300543d12f71463cf395db",
+      "documentLinks": [
+        "https://cdn.shopify.com/s/files/1/0339/5113/files/Cs41_Liquid_Instructions.pdf?v=1786648892"
+      ],
+      "outcome": "linked-documents",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://cinestillfilm.com/pages/frequently-asked-questions",
+      "filmIds": [
+        "cinestill_50d",
+        "cinestill_800t"
+      ],
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/pages/frequently-asked-questions",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 142350,
+      "sha256": "c0e2bfd032108d85a2f84cdc8bb6da1732a86be39111baf842ea27463d77bc47",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/photographers/film",
+      "filmIds": [
+        "kodak_colorplus_200"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/photographers/film",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 38558,
+      "sha256": "144c4bdfa9bfcf8ea61f31a9c46706e2eeb7c070d8fba1bbbcfeee466ceb6870",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+      "filmIds": [
+        "lomochrome_color_92",
+        "lomochrome_classicolor_200"
+      ],
+      "status": 200,
+      "finalUrl": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 353367,
+      "sha256": "4738e65e883bd87da45ce735c19f80c8d74f5fd97abb4d2edc35e9879528bd19",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.candidocollective.com/frequently-asked-questions",
+      "filmIds": [
+        "candido_800t"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.candidocollective.com/frequently-asked-questions",
+      "contentType": "text/html;charset=utf-8",
+      "fileSizeBytes": 436880,
+      "sha256": "7237b15e9cb80f55a54d6af1c7d7f299abac80d062b35163f67054da085f58da",
+      "outcome": "no-pdf-linked-on-this-page",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://cinestillfilm.com/collections/the-400d-film-family/products/400dynamic-35mm",
+      "filmIds": [
+        "cinestill_400d"
+      ],
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/collections/the-400d-film-family/products/400dynamic-35mm",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 517205,
+      "sha256": "0261ae89b0c638d8ccbaeeb8dff1aa7d1527e21451fae4bf4cf000b36a2c52ed",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://shop.lomography.com/us/lomochrome-classicolor-35-mm-iso-200",
+      "filmIds": [
+        "lomochrome_classicolor_200"
+      ],
+      "status": 200,
+      "finalUrl": "https://shop.lomography.com/us/lomochrome-classicolor-35-mm-iso-200",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 327035,
+      "sha256": "39d5443c90ff3530d339908d1c79bcfe5c304d622c7f28d54c91cb6b3817aa8f",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.adox.de/adox-color-mission/",
+      "filmIds": [
+        "adox_color_mission_200"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.adox.de/adox-color-mission/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 141560,
+      "sha256": "e29035575966acb7cd290e91a9bb99f37c42b9bb21d2cb69536b995e13afdcd2",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://ilfocolor.com/ilfocolor-film/",
+      "filmIds": [
+        "ilfocolor_vintage_400_plus",
+        "ilfocolor_vivid_400"
+      ],
+      "error": "HTTP Error 403: Forbidden",
+      "outcome": "retrieval-failed",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": null
+    },
+    {
+      "url": "https://ilford.co.jp/photo/product/vintagetoneplus/",
+      "filmIds": [
+        "ilfocolor_vintage_400_plus"
+      ],
+      "status": 200,
+      "finalUrl": "https://ilford.co.jp/photo/product/vintagetoneplus/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 364192,
+      "sha256": "3c1ad6569b22bb5b2517ec90c1c0488213577a3b9e87b8ae2058400881098bc5",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://ilford.co.jp/photo/product/vivid400/",
+      "filmIds": [
+        "ilfocolor_vivid_400"
+      ],
+      "status": 200,
+      "finalUrl": "https://ilford.co.jp/photo/product/vivid400/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 370746,
+      "sha256": "778e71da232cf0928f9122369eab990212092078426ae69095fd717eb1546fca",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://cinestillfilm.com/collections/800t-filmfamily",
+      "filmIds": [
+        "cinestill_800t"
+      ],
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/collections/800t-filmfamily",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 194119,
+      "sha256": "1c45b06f9efb461f059af824b93f692bf84eb2e1aee2bde212071d8e95eb49aa",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-160-film/",
+      "filmIds": [
+        "kodak_ektacolor_pro_160"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-160-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 75677,
+      "sha256": "7a9816cd4e29317090e6c8212dfa349cb73293a3dd34cec5a227e2c801ba58fc",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-400-film/",
+      "filmIds": [
+        "kodak_ektacolor_pro_400"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-400-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 79197,
+      "sha256": "e3222750a3998d2fc52fe0366520cd1ce6641bd2b0ce43ef439d77f6dcf04c69",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-800-film/",
+      "filmIds": [
+        "kodak_ektacolor_pro_800"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-800-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 75650,
+      "sha256": "5fdf302bbc5f8203a9316222af642bad553833f50f3177941c34dcbe02fb570c",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-100-film/",
+      "filmIds": [
+        "kodak_kodacolor_100"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-100-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 68696,
+      "sha256": "61f69cf108c5343e9ebe72137885801610062c5b101c5e2b1a86c061f97e49ef",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-200-film/",
+      "filmIds": [
+        "kodak_kodacolor_200"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-200-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 70088,
+      "sha256": "d1a921389789d23b4583eedb4c65bea4992e0f324bc23a7dafb602678465d3de",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://shop.lomography.com/us/lomochrome-color-92-sun-kissed-35-mm-iso-400",
+      "filmIds": [
+        "lomochrome_color_92_sunkissed"
+      ],
+      "status": 200,
+      "finalUrl": "https://shop.lomography.com/us/lomochrome-color-92-sun-kissed-35-mm-iso-400",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 380599,
+      "sha256": "4271659e3f0cfd2d14c4a7b43b110b9d3aa68bb756fd7ec52addc3b819f57167",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://flicfilm.ca/film-paper/",
+      "filmIds": [
+        "flic_chrome_100",
+        "flic_aurora_400",
+        "flic_apollo_18",
+        "flic_psychedelic_400"
+      ],
+      "status": 200,
+      "finalUrl": "https://flicfilm.ca/film-paper/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 216633,
+      "sha256": "05932100adf034b2357ec3f17965723eee4a6a1fd48ca4fe9335bfcaa61e0c0f",
+      "documentLinks": [
+        "https://flicfilm.ca/wp-content/uploads/2023/11/UltraPan-200-Developing-Times.pdf",
+        "https://flicfilm.ca/wp-content/uploads/2025/11/UltraPan-100-400-Developing-Times.pdf"
+      ],
+      "outcome": "linked-documents",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://santa1000.com/santacolor-100",
+      "filmIds": [
+        "santacolor_100"
+      ],
+      "status": 200,
+      "finalUrl": "https://santa1000.com/santacolor-100",
+      "contentType": "text/html;charset=utf-8",
+      "fileSizeBytes": 150603,
+      "sha256": "adbd1675afeea5739c872a4bf8af92f26b37873876f0ab7354a4bf86e55053e1",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://retoproject.com/products/amber-640t-ahu-film-35mm-27exp",
+      "filmIds": [
+        "reto_amber_t640_ahu"
+      ],
+      "status": 200,
+      "finalUrl": "https://retoproject.com/products/amber-640t-ahu-film-35mm-27exp",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 150123,
+      "sha256": "3955ca6217e05c9379b079cc344e448e4f4e987b63c9d8d532992f8f2b6af22c",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://cinestill.film/pages/resources",
+      "filmIds": [
+        "cinestill_50d",
+        "cinestill_400d",
+        "cinestill_800t"
+      ],
+      "status": 200,
+      "finalUrl": "https://cinestill.film/pages/resources",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 118302,
+      "sha256": "150f05ebb642bbff78afa6724fd1edb62605f1b62cf2c136a5af9d91cfbc2b9b",
+      "documentLinks": [
+        "https://cdn.shopify.com/s/files/1/0339/5113/files/10120_CINESTILL_CS41_KIT_2.15.18.pdf?6131816187218468160",
+        "https://cdn.shopify.com/s/files/1/0339/5113/files/10123_CINESTILL_Cs41_POWDER_1.5.19.pdf?6070117121451146594",
+        "https://cdn.shopify.com/s/files/1/0339/5113/files/10209_CINESTILL_DF96_MONOBATH_RTU_5.14.18.pdf?12527552589413978883",
+        "https://cdn.shopify.com/s/files/1/0339/5113/files/10210P_CINESTILL_Df96_MONOBATH_POWDER_1.5.19.pdf?16352701603099951737",
+        "https://cdn.shopify.com/s/files/1/0339/5113/files/CS41_pint-qt-gal_Instructions_Complete.pdf?17109640844553486778",
+        "https://cdn.shopify.com/s/files/1/0339/5113/files/CS41powder_Instructions_Complete.pdf?14374404616962145803",
+        "https://cdn.shopify.com/s/files/1/0339/5113/files/Df96_instructions_Instructions_Complete.pdf?14374404616962145803",
+        "https://www.kodak.com/uploadedFiles/Motion/Products/Camera_Films/5203/Resources/5203_ti2657.pdf",
+        "https://www.kodak.com/uploadedFiles/Motion/Products/Camera_Films/5219/Resources/5219_TI2647.pdf",
+        "https://www.kodak.com/uploadedfiles/motion/US_plugins_acrobat_en_motion_newsletters_filmEss_12_Storage_and_Handling.pdf"
+      ],
+      "outcome": "linked-documents",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://cinestill.film/pages/frequently-asked-questions",
+      "filmIds": [
+        "cinestill_50d",
+        "cinestill_400d",
+        "cinestill_800t"
+      ],
+      "status": 200,
+      "finalUrl": "https://cinestill.film/pages/frequently-asked-questions",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 142203,
+      "sha256": "438413ffd1f870481d1d2d685248925ee851e1fd6e4988c0da8b7b7a75db33d0",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://hundred.film/onehundredfilm",
+      "filmIds": [
+        "film_onehundred_100"
+      ],
+      "status": 200,
+      "finalUrl": "https://hundred.film/onehundredfilm",
+      "contentType": "text/html;charset=utf-8",
+      "fileSizeBytes": 477923,
+      "sha256": "358b9e420ff34863ddaf6ef2923049c9554e14cbc46f4afc7f40c8b591369bab",
+      "outcome": "no-pdf-linked-on-this-page",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://hundred.film/",
+      "filmIds": [
+        "film_onehundred_100"
+      ],
+      "status": 200,
+      "finalUrl": "https://hundred.film/",
+      "contentType": "text/html;charset=utf-8",
+      "fileSizeBytes": 323957,
+      "sha256": "7326555b9e0794321701e14ac303a0df11bfe9420e0e658c591cd92cb7933c3d",
+      "outcome": "no-pdf-linked-on-this-page",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.fotoimpex.de/shop/filme/adox-color-mission-200.html",
+      "filmIds": [
+        "adox_color_mission_200"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.fotoimpex.de/shop/filme/adox-color-mission-200.html",
+      "contentType": "text/html; charset=ISO-8859-1",
+      "fileSizeBytes": 57276,
+      "sha256": "4d3fa8299b002e89deda2271884a4c1c16d2174582d265a5e2192080b9245732",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://ilford.co.jp/photo/post-1930/",
+      "filmIds": [
+        "ilfocolor_vivid_400"
+      ],
+      "status": 200,
+      "finalUrl": "https://ilford.co.jp/photo/post-1930/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 224800,
+      "sha256": "0e551cd5e53bf048e0e740c73805e9a5eccb3de0445f5e0555e8507e7ab9b4a0",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://retoproject.com/pages/faq",
+      "filmIds": [
+        "reto_amber_t640_ahu"
+      ],
+      "status": 200,
+      "finalUrl": "https://retoproject.com/pages/faq",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 97863,
+      "sha256": "36dffb95dc8366cf8cbf36b67085563b23bdfce1332c176c22686c740cca6e41",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.candidocollective.com/how-to-develop",
+      "filmIds": [
+        "candido_800t"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.candidocollective.com/how-to-develop",
+      "contentType": "text/html;charset=utf-8",
+      "fileSizeBytes": 350033,
+      "sha256": "4bfa40336f3c7434b8e8b6f18c88aad7898c0a257949f85b29d44b85cddda697",
+      "outcome": "no-pdf-linked-on-this-page",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.candidocollective.com/products",
+      "filmIds": [
+        "candido_800t"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.candidocollective.com/products",
+      "contentType": "text/html;charset=utf-8",
+      "fileSizeBytes": 248582,
+      "sha256": "f0155db7a1c6fd9168c259fc2f89194fa6350467aa2f6e78897ffacdd456519d",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://flicfilm.ca/",
+      "filmIds": [
+        "flic_chrome_100",
+        "flic_aurora_400",
+        "flic_apollo_18",
+        "flic_psychedelic_400"
+      ],
+      "status": 200,
+      "finalUrl": "https://flicfilm.ca/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 73737,
+      "sha256": "3619940f7301c6e1518ad2025e1d26e482a40c94541d7592de99c913bad827ae",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://cdn.downloads.lomography.com/downloads/",
+      "filmIds": [
+        "lomochrome_color_92",
+        "lomochrome_classicolor_200",
+        "lomochrome_color_92_sunkissed"
+      ],
+      "status": 200,
+      "finalUrl": "https://cdn.downloads.lomography.com/downloads/",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 89129,
+      "sha256": "4b09573eddbb3b95fb4258b50041dfd1399956823fb46eea62bd5e33fd4453ba",
+      "documentLinks": [
+        "https://cdn.downloads.lomography.com/get/1yr1l5pn",
+        "https://cdn.downloads.lomography.com/get/23pq29pe",
+        "https://cdn.downloads.lomography.com/get/2wpl93p0",
+        "https://cdn.downloads.lomography.com/get/35r9xyr4",
+        "https://cdn.downloads.lomography.com/get/58rv69py",
+        "https://cdn.downloads.lomography.com/get/71gxmnpe",
+        "https://cdn.downloads.lomography.com/get/7er2w1rw",
+        "https://cdn.downloads.lomography.com/get/dzr77lr1",
+        "https://cdn.downloads.lomography.com/get/j8g55mg1",
+        "https://cdn.downloads.lomography.com/get/jogy3vr7",
+        "https://cdn.downloads.lomography.com/get/jzp4w6rm",
+        "https://cdn.downloads.lomography.com/get/mdr3wdp9",
+        "https://cdn.downloads.lomography.com/get/qjrdqqge",
+        "https://cdn.downloads.lomography.com/get/vzpz27p4",
+        "https://cdn.downloads.lomography.com/get/w0goo1g5",
+        "https://cdn.downloads.lomography.com/get/w3pn4kge",
+        "https://cdn.downloads.lomography.com/get/zqrk1jpv"
+      ],
+      "outcome": "linked-documents",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://www.lomography.com/magazine/355137-guide-to-lomography-s-color-shifting-film-stocks-lomochrome-color-92",
+      "filmIds": [
+        "lomochrome_color_92",
+        "lomochrome_color_92_sunkissed"
+      ],
+      "status": 200,
+      "finalUrl": "https://www.lomography.com/magazine/355137-guide-to-lomography-s-color-shifting-film-stocks-lomochrome-color-92",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 77443,
+      "sha256": "0ec2f5aacb35584f8cb7a280642399cb9f34e5540b7a42f1300f24cdc19d6648",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://shop.lomography.com/us/lomochrome-color-92-35-mm-iso-400",
+      "filmIds": [
+        "lomochrome_color_92"
+      ],
+      "status": 200,
+      "finalUrl": "https://shop.lomography.com/us/lomochrome-color-92-35-mm-iso-400",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 381716,
+      "sha256": "bbf23f38cf12adc666605068f960395dfe73e3c096774749b15982a00e5eafc3",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request"
+    },
+    {
+      "url": "https://fotospina.com/wp-content/uploads/2023/07/SantaFilm_SchedaTecnica.pdf",
+      "finalUrl": "https://fotospina.com/wp-content/uploads/2023/07/SantaFilm_SchedaTecnica.pdf",
+      "status": 200,
+      "sha256": "6e641693d31b92eac39db0ad241890fb82a10f3f0421479cc56a09fc03d9c2f9",
+      "contentType": "application/pdf",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 344480
+    },
+    {
+      "url": "https://m.adoxphoto.com/color-mission",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1010)>",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": null
+    },
+    {
+      "url": "https://www.hard2buff.it/prodotto/cinestill-50d/",
+      "finalUrl": "https://www.hard2buff.it/prodotto/cinestill-50d/",
+      "status": 200,
+      "sha256": "fe5030319ac5654014e86895dc6b94398eccae85100e9937e6d11a844a51bde5",
+      "contentType": "text/html; charset=UTF-8",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 250784
+    },
+    {
+      "url": "https://flicfilm.ca/film-paper/",
+      "finalUrl": "https://flicfilm.ca/film-paper/",
+      "status": 200,
+      "sha256": "05932100adf034b2357ec3f17965723eee4a6a1fd48ca4fe9335bfcaa61e0c0f",
+      "contentType": "text/html; charset=UTF-8",
+      "documentLinks": [
+        "https://flicfilm.ca/wp-content/uploads/2025/11/UltraPan-100-400-Developing-Times.pdf",
+        "https://flicfilm.ca/wp-content/uploads/2023/11/UltraPan-200-Developing-Times.pdf",
+        "https://flicfilm.ca/wp-content/uploads/2025/11/UltraPan-100-400-Developing-Times.pdf"
+      ],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 216633
+    },
+    {
+      "url": "https://www.candidocollective.com/frequently-asked-questions",
+      "finalUrl": "https://www.candidocollective.com/frequently-asked-questions",
+      "status": 200,
+      "sha256": "7237b15e9cb80f55a54d6af1c7d7f299abac80d062b35163f67054da085f58da",
+      "contentType": "text/html;charset=utf-8",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 436880
+    },
+    {
+      "url": "https://retoproject.com/products/amber-640t-ahu-film-35mm-27exp",
+      "finalUrl": "https://retoproject.com/products/amber-640t-ahu-film-35mm-27exp",
+      "status": 200,
+      "sha256": "491b3c9dfcdd16f0a63f1180cd5e15b2511597e496bea147906aca0db932f1c3",
+      "contentType": "text/html; charset=utf-8",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 150123
+    },
+    {
+      "url": "https://www.kodak.gtcie.com/en/silver-camera-film/302-colour-film-kodak-color-plus-film-200-135mm-36-exposures-086806031479.html",
+      "finalUrl": "https://www.kodak.gtcie.com/en/silver-camera-film/302-colour-film-kodak-color-plus-film-200-135mm-36-exposures-086806031479.html",
+      "status": 200,
+      "sha256": "9fde3dbc746c2bc6b4b1cdfbe7923d3c124717ea6ff2253b593d9d8a0f5d158c",
+      "contentType": "text/html; charset=utf-8",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 433559
+    },
+    {
+      "url": "https://kodakprofessional.com/sites/default/files/files/resources/Kodak%20Catalogue%20-%20Final%20-%20High%20Res%20%28Print%29.pdf",
+      "finalUrl": "https://kodakprofessional.com/sites/default/files/files/resources/Kodak%20Catalogue%20-%20Final%20-%20High%20Res%20%28Print%29.pdf",
+      "status": 200,
+      "sha256": "89df6f17cc525a0649d739507c7dd7391967190c6bed69b8f9034390402a4e3c",
+      "contentType": "application/pdf",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 14638372
+    },
+    {
+      "url": "https://www.candidocollective.com/products/candido-800-reserve-colour-film",
+      "finalUrl": "https://www.candidocollective.com/products/candido-800-reserve-colour-film",
+      "status": 200,
+      "sha256": "32f462a6a6c3af51343e50e2aa7d404b82a376beb985545db110865e7f824b5d",
+      "contentType": "text/html;charset=utf-8",
+      "documentLinks": [
+        "/s/Candido-800-Reserve-C-41-Technical-Data-Sheet.pdf",
+        "/s/Candido-800-Reserve-ECN-2-Technical-Data-Sheet.pdf"
+      ],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 389046
+    },
+    {
+      "url": "https://www.candidocollective.com/s/Candido-800-Reserve-C-41-Technical-Data-Sheet.pdf",
+      "finalUrl": "https://static1.squarespace.com/static/6a4688a5ba60ad0170cadfcd/t/6a56adc08580ca103ce7f2b1/1784065472084/Candido+800+Reserve+%E2%80%94+C-41+Technical+Data+Sheet.pdf",
+      "status": 200,
+      "sha256": "c652ed1e4233a59ed855f1c0316af92b4762f2347ec920679a130646322f4f4f",
+      "contentType": "application/pdf",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 86717
+    },
+    {
+      "url": "https://www.candidocollective.com/s/Candido-800-Reserve-ECN-2-Technical-Data-Sheet.pdf",
+      "finalUrl": "https://static1.squarespace.com/static/6a4688a5ba60ad0170cadfcd/t/6a56ad98d7e9ef4245e3a314/1784065432189/Candido+800+Reserve+%E2%80%94+ECN-2+Technical+Data+Sheet.pdf",
+      "status": 200,
+      "sha256": "a080f324eec6e06a7f7698587320e16ff72248f55b11bc0699aa350ee1d35a82",
+      "contentType": "application/pdf",
+      "documentLinks": [],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 86614
+    },
+    {
+      "url": "https://www.kodak.com/uploadedFiles/Motion/Products/Camera_Films/5203/Resources/5203_ti2657.pdf",
+      "error": "HTTP Error 404: The requested content does not exist.",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": null
+    },
+    {
+      "url": "https://www.kodak.com/uploadedFiles/Motion/Products/Camera_Films/5219/Resources/5219_TI2647.pdf",
+      "error": "HTTP Error 404: The requested content does not exist.",
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": null
+    },
+    {
+      "url": "https://www.kodakprofessional.com/photographers/resources",
+      "finalUrl": "https://www.kodakprofessional.com/photographers/resources",
+      "status": 200,
+      "sha256": "8489c92bb83aa8868f12526ecf1cc5df8f449dc049f05444fc1ed4f78a472b23",
+      "contentType": "text/html; charset=utf-8",
+      "documentLinks": [
+        "/sites/default/files/wysiwyg/film/2021_Pro_Film_Catalog_List.pdf",
+        "/sites/default/files/wysiwyg/film/2021_Pro_Film_Special-Order.pdf",
+        "/sites/default/files/wysiwyg/film/KODAKPROFESSIONAL_Film_Brochure2018.pdf",
+        "/sites/default/files/wysiwyg/pro/CIS_E30.pdf",
+        "/sites/default/files/wysiwyg/pro/chemistry/Kodak_BW_Chemical_CATALOG_ITEM_NUMBER_UPDATE_2019.pdf",
+        "/sites/default/files/wysiwyg/pro/chemistry/j5.pdf",
+        "/sites/default/files/wysiwyg/pro/chemistry/j86.pdf",
+        "/sites/default/files/wysiwyg/pro/chemistry/J-109_Feb_2018.pdf",
+        "/sites/default/files/wysiwyg/pro/chemistry/j24.pdf",
+        "/sites/default/files/wysiwyg/pro/chemistry/E103CF_0.pdf",
+        "/sites/default/files/2025-07/e4051.pdf",
+        "/sites/default/files/2025-07/e4050.pdf",
+        "/sites/default/files/2025-07/e4040.pdf",
+        "/sites/default/files/2025-07/e4046.pdf",
+        "/sites/default/files/wysiwyg/pro/resources/f4017_TriX.pdf",
+        "/sites/default/files/wysiwyg/pro/resources/f4016_TMax_100.pdf",
+        "/sites/default/files/wysiwyg/pro/resources/f4043_TMax_400.pdf",
+        "/sites/default/files/wysiwyg/pro/resources/E7022_Gold_200.pdf",
+        "/sites/default/files/wysiwyg/pro/resources/E7023_max_400.pdf",
+        "/sites/default/files/wysiwyg/pro/resources/edbwf_0.pdf",
+        "/sites/default/files/wysiwyg/pro/resources/AJ-3.pdf"
+      ],
+      "checkedAt": "2026-10-02",
+      "retrievalMethod": "public-HTTP-request",
+      "fileSizeBytes": 43586
+    },
+    {
+      "url": "https://ilfocolor.com/ilfocolor-film/",
+      "retrievalMethod": "computer-use-browser",
+      "checkedAt": "2026-10-02",
+      "outcome": "catalog-inspected",
+      "filmIds": [
+        "ilfocolor_vintage_400_plus",
+        "ilfocolor_vivid_400"
+      ],
+      "notes": "Catalog loaded through ordinary browser navigation; automatic site verification completed. Visible film catalog includes Vintage Tone, Cinetone and Ilfochrome; no Vivid technical download found."
+    },
+    {
+      "url": "https://ilfocolor.com/products/ilford-ilfocolor-vintage-tone-400-plus-36-exp/",
+      "retrievalMethod": "computer-use-browser",
+      "checkedAt": "2026-10-02",
+      "outcome": "manufacturer-technical-link-verified",
+      "documentLinks": [
+        "https://ilfocolor.com/wp-content/uploads/2024/09/datasheet_ILFORD_VintageTone400_V2.pdf"
+      ],
+      "filmIds": [
+        "ilfocolor_vintage_400_plus"
+      ]
+    },
+    {
+      "url": "https://ilfocolor.com/wp-content/uploads/2024/09/datasheet_ILFORD_VintageTone400_V2.pdf",
+      "retrievalMethod": "computer-use-browser-file-download",
+      "checkedAt": "2026-10-02",
+      "outcome": "downloaded-content-and-visual-identity-verified",
+      "documentId": "ilfocolor_vintage_400_plus",
+      "sha256": "2246613b6614a139fab9b489f372c05b24d877af902e240b4142e70ae7cf86cc",
+      "filmIds": [
+        "ilfocolor_vintage_400_plus"
+      ]
+    },
+    {
+      "url": "https://hundred.film/onehundredfilm",
+      "retrievalMethod": "computer-use-browser",
+      "checkedAt": "2026-10-02",
+      "outcome": "manufacturer-product-identity-verified",
+      "filmIds": [
+        "film_onehundred_100"
+      ],
+      "notes": "Page title and distinctive blue/red/white onehundred hand logo visually match the repository product image. No film PDF linked."
+    },
+    {
+      "url": "https://www.candidocollective.com/products/candido-800-reserve-colour-film",
+      "retrievalMethod": "computer-use-browser",
+      "checkedAt": "2026-10-02",
+      "outcome": "two-technical-sheet-links-verified",
+      "filmIds": [
+        "candido_800t"
+      ],
+      "notes": "Separate C-41 and ECN-2 download links visible under Technical Sheets. Files retrieved by normal HTTP and reviewed locally."
+    }
+  ],
+  "newDocuments": [
+    {
+      "id": "ilfocolor_vintage_400_plus",
+      "repositoryPath": "static/datasheets/ilfocolor_vintage_400_plus.pdf",
+      "title": "ILFORD ILFOCOLOR Vintage Tone 400+ Technical Data Sheet (V2)",
+      "kind": "technical-data",
+      "sourceUrl": "https://ilfocolor.com/wp-content/uploads/2024/09/datasheet_ILFORD_VintageTone400_V2.pdf",
+      "publisher": "ILFORD Imaging Europe GmbH",
+      "hosting": "manufacturer",
+      "sha256": "2246613b6614a139fab9b489f372c05b24d877af902e240b4142e70ae7cf86cc",
+      "fileSizeBytes": 2033951,
+      "pageCount": 1,
+      "normalizedTextSha256": "65d6cc4ff5c0f1e081be29c962b2ab82ed2df180853aad1dabff5e0738e0f927",
+      "identityChecks": [
+        {
+          "page": 1,
+          "allOf": [
+            "vintagetone400",
+            "colournegativefilm",
+            "c41",
+            "10092024v2"
+          ]
+        }
+      ],
+      "catalogFilmIds": [
+        "ilfocolor_vintage_400_plus"
+      ],
+      "purpose": "film-document",
+      "verifiedAt": "2026-10-02"
+    },
+    {
+      "id": "santacolor_100_distributor_guide",
+      "repositoryPath": "static/datasheets/santacolor_100_distributor_guide.pdf",
+      "title": "SantaColor 100 Professional \u2014 Polyphoto distributor specification guide",
+      "kind": "product-guide",
+      "sourceUrl": "https://fotospina.com/wp-content/uploads/2023/07/SantaFilm_SchedaTecnica.pdf",
+      "publisher": "Polyphoto SpA (Italian distributor)",
+      "hosting": "third-party-mirror",
+      "sha256": "6e641693d31b92eac39db0ad241890fb82a10f3f0421479cc56a09fc03d9c2f9",
+      "fileSizeBytes": 344480,
+      "pageCount": 1,
+      "normalizedTextSha256": "5469874fda4256af3700d9f4c8858dc173f6645058f027bf8cb04ab5f1f3d9fc",
+      "identityChecks": [
+        {
+          "page": 1,
+          "allOf": [
+            "santacolor100professional",
+            "polyphotosp",
+            "distributoredelbrandsantafilm",
+            "processoc41"
+          ]
+        }
+      ],
+      "catalogFilmIds": [
+        "santacolor_100"
+      ],
+      "purpose": "film-document",
+      "verifiedAt": "2026-10-02"
+    },
+    {
+      "id": "candido_800_reserve_c41",
+      "repositoryPath": "static/datasheets/candido_800_reserve_c41.pdf",
+      "title": "Candido 800 Reserve \u2014 C-41 Technical Data Sheet (current version reference)",
+      "kind": "family-guide",
+      "sourceUrl": "https://www.candidocollective.com/s/Candido-800-Reserve-C-41-Technical-Data-Sheet.pdf",
+      "publisher": "Candido",
+      "hosting": "manufacturer",
+      "sha256": "c652ed1e4233a59ed855f1c0316af92b4762f2347ec920679a130646322f4f4f",
+      "fileSizeBytes": 86717,
+      "pageCount": 3,
+      "normalizedTextSha256": "9b254729ed70981004b20f9505627d2eb1b9eb520dcb17a71886a5d6f5b64f62",
+      "identityChecks": [
+        {
+          "page": 1,
+          "allOf": [
+            "candido800reserve",
+            "technicaldatasheetc41processing",
+            "vision3500t5219"
+          ]
+        }
+      ],
+      "catalogFilmIds": [
+        "candido_800t"
+      ],
+      "purpose": "film-document",
+      "verifiedAt": "2026-10-02"
+    },
+    {
+      "id": "candido_800_reserve_ecn2",
+      "repositoryPath": "static/datasheets/candido_800_reserve_ecn2.pdf",
+      "title": "Candido 800 Reserve \u2014 ECN-2 Technical Data Sheet (current version reference)",
+      "kind": "family-guide",
+      "sourceUrl": "https://www.candidocollective.com/s/Candido-800-Reserve-ECN-2-Technical-Data-Sheet.pdf",
+      "publisher": "Candido",
+      "hosting": "manufacturer",
+      "sha256": "a080f324eec6e06a7f7698587320e16ff72248f55b11bc0699aa350ee1d35a82",
+      "fileSizeBytes": 86614,
+      "pageCount": 3,
+      "normalizedTextSha256": "d471101fd2cf73b44982ffd960c3b3acd39c13e5f190846c6eaad77942d8bc7d",
+      "identityChecks": [
+        {
+          "page": 1,
+          "allOf": [
+            "candido800reserve",
+            "technicaldatasheetecn2processing",
+            "vision3500t5219"
+          ]
+        }
+      ],
+      "catalogFilmIds": [
+        "candido_800t"
+      ],
+      "purpose": "supplemental-guide",
+      "verifiedAt": "2026-10-02"
+    }
+  ],
+  "films": [
+    {
+      "filmId": "cinestill_50d",
+      "name": "CineStill 50D",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "cinestill-catalog",
+        "cinestill-50d",
+        "cinestill-faq",
+        "cinestill-resource-downloads"
+      ],
+      "findings": "Product, technical FAQ and manufacturer resource index checked. No exact CineStill film PDF located. Linked legacy Kodak 5203/5219 URLs returned 404; chemistry-kit instructions and Kodak ECN-2 curves do not establish this C-41 product\u2019s resolution.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "film_onehundred_100",
+      "name": "Film Onehundred 100",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "parvec-part-1",
+        "hundred-film-product",
+        "hundred-film-home"
+      ],
+      "findings": "Supplier/product identity resolved as Hundred Film 1Hundred: official branding matches the repository image, and product/FAQ pages describe the stock. No downloadable film PDF located. North American emulsion origin and retailer Aerocolor claims do not establish a named base stock.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "kodak_colorplus_200",
+      "name": "Kodak ColorPlus 200",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "kodak-professional-catalog",
+        "kodak-film-resource-index"
+      ],
+      "findings": "No matching manufacturer PDF located. Historical GOLD / VR / PRO IMAGE sheets do not establish this product\u2019s specifications.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "lomochrome_color_92",
+      "name": "LomoChrome Color \u201992",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "lomography-lomochrome",
+        "lomography-download-index",
+        "lomochrome-92-official-guide"
+      ],
+      "findings": "Product pages and manufacturer download index checked; no guide for this exact product/generation located. Other LomoChrome guides are not substituted.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "candido_800t",
+      "name": "Candido 800T",
+      "outcome": "family-guide",
+      "primaryDownloadDocumentId": "candido_800_reserve_c41",
+      "additionalDocumentIds": [
+        "candido_800_reserve_ecn2"
+      ],
+      "checkedSourceIds": [
+        "parvec-part-1",
+        "candido-faq",
+        "candido-800-reserve-product",
+        "candido-800-reserve-c41-sheet",
+        "candido-800-reserve-ecn2-sheet"
+      ],
+      "findings": "Current Candido 800 Reserve C-41 technical sheet, with a separate ECN-2 sheet in supplemental downloads. Current-version reference: same coating generation as the earlier tested Candido 800T is unconfirmed. No spatial MTF or resolving-power value appears in either sheet.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "cinestill_400d",
+      "name": "CineStill 400Dynamic",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "cinestill-400d",
+        "cinestill-resource-downloads"
+      ],
+      "findings": "Product, technical FAQ and manufacturer resource index checked. No exact CineStill film PDF located. Linked legacy Kodak 5203/5219 URLs returned 404; chemistry-kit instructions and Kodak ECN-2 curves do not establish this C-41 product\u2019s resolution.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "lomochrome_classicolor_200",
+      "name": "LomoChrome Classicolor 200",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "lomography-lomochrome",
+        "lomo-classicolor",
+        "lomography-download-index"
+      ],
+      "findings": "Product pages and manufacturer download index checked; no guide for this exact product/generation located. Other LomoChrome guides are not substituted.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "adox_color_mission_200",
+      "name": "ADOX Color Mission 200",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "adox-color-mission",
+        "adox-color-mission-fotoimpex"
+      ],
+      "findings": "Original Color Mission 200 announcement and manufacturer-designated Fotoimpex product page checked; no exact-film PDF located. Linked m.adoxphoto.com microsite could not be inspected because certificate verification failed. Helios is a separate product.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "ilfocolor_vintage_400_plus",
+      "name": "ILFOCOLOR Vintage Tone 400 Plus",
+      "outcome": "technical-data",
+      "primaryDownloadDocumentId": "ilfocolor_vintage_400_plus",
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "ilfocolor-catalog",
+        "ilfocolor-vintage-japan",
+        "ilfocolor-vintage-global",
+        "ilfocolor-vintage-v2-sheet"
+      ],
+      "findings": "Exact 10 September 2024 V2 manufacturer sheet downloaded through the browser and visually/content verified. It has a density/log-exposure characteristic curve, not spatial MTF or a resolving-power value.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "ilfocolor_vivid_400",
+      "name": "ILFOCOLOR Vivid 400",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "ilfocolor-catalog",
+        "ilfocolor-vivid-japan",
+        "ilfocolor-vivid-release"
+      ],
+      "findings": "Global catalog inspected successfully in the browser; Japanese product and launch pages checked. No exact Vivid 400 technical PDF located. Vintage Tone 400+ is a different product and is not substituted.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "cinestill_800t",
+      "name": "CineStill 800T",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "cinestill-800t",
+        "cinestill-faq",
+        "cinestill-resource-downloads"
+      ],
+      "findings": "Product, technical FAQ and manufacturer resource index checked. No exact CineStill film PDF located. Linked legacy Kodak 5203/5219 URLs returned 404; chemistry-kit instructions and Kodak ECN-2 curves do not establish this C-41 product\u2019s resolution.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "kodak_ektacolor_pro_160",
+      "name": "Kodak EKTACOLOR PRO 160",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "kodak-ektacolor-160",
+        "kodak-film-resource-index"
+      ],
+      "findings": "Current Kodak product page checked; no EKTACOLOR PRO PDF located. PORTRA documents are not substituted without document-specific manufacturer evidence.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "kodak_ektacolor_pro_400",
+      "name": "Kodak EKTACOLOR PRO 400",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "kodak-ektacolor-400",
+        "kodak-film-resource-index"
+      ],
+      "findings": "Current Kodak product page checked; no EKTACOLOR PRO PDF located. PORTRA documents are not substituted without document-specific manufacturer evidence.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "kodak_ektacolor_pro_800",
+      "name": "Kodak EKTACOLOR PRO 800",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "kodak-ektacolor-800",
+        "kodak-film-resource-index"
+      ],
+      "findings": "Current Kodak product page checked; no EKTACOLOR PRO PDF located. PORTRA documents are not substituted without document-specific manufacturer evidence.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "kodak_kodacolor_100",
+      "name": "Kodak KODACOLOR 100",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "kodak-kodacolor-100",
+        "kodak-film-resource-index"
+      ],
+      "findings": "No matching manufacturer PDF located. Historical GOLD / VR / PRO IMAGE sheets do not establish this product\u2019s specifications.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "kodak_kodacolor_200",
+      "name": "Kodak KODACOLOR 200",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "kodak-kodacolor-200",
+        "kodak-film-resource-index"
+      ],
+      "findings": "No matching manufacturer PDF located. Historical GOLD / VR / PRO IMAGE sheets do not establish this product\u2019s specifications.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "lomochrome_color_92_sunkissed",
+      "name": "LomoChrome Color '92 Sun-kissed",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "lomo-sunkissed",
+        "lomography-download-index",
+        "lomochrome-92-official-guide"
+      ],
+      "findings": "Product pages and manufacturer download index checked; no guide for this exact product/generation located. Other LomoChrome guides are not substituted.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "flic_chrome_100",
+      "name": "Flic Film Chrome 100",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "flic-film-catalog",
+        "flic-home-download-research"
+      ],
+      "findings": "Current manufacturer homepage/catalog and exact-product PDF searches checked. Only black-and-white UltraPan development charts were linked; no matching color-film PDF or sufficiently specific manufacturer base-stock identity located.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "flic_aurora_400",
+      "name": "Flic Film Aurora 400",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "flic-film-catalog",
+        "flic-home-download-research"
+      ],
+      "findings": "Current manufacturer homepage/catalog and exact-product PDF searches checked. Only black-and-white UltraPan development charts were linked; no matching color-film PDF or sufficiently specific manufacturer base-stock identity located.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "flic_apollo_18",
+      "name": "Flic Film Apollo 18",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "flic-film-catalog",
+        "flic-home-download-research"
+      ],
+      "findings": "Current manufacturer homepage/catalog and exact-product PDF searches checked. Only black-and-white UltraPan development charts were linked; no matching color-film PDF or sufficiently specific manufacturer base-stock identity located.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "flic_psychedelic_400",
+      "name": "Flic Film Psychedelic 400",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "flic-film-catalog",
+        "flic-home-download-research"
+      ],
+      "findings": "Current manufacturer homepage/catalog and exact-product PDF searches checked. Only black-and-white UltraPan development charts were linked; no matching color-film PDF or sufficiently specific manufacturer base-stock identity located.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "santacolor_100",
+      "name": "SantaColor 100",
+      "outcome": "product-guide",
+      "primaryDownloadDocumentId": "santacolor_100_distributor_guide",
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "santacolor-100",
+        "santacolor-polyphoto-guide"
+      ],
+      "findings": "Exact SantaColor 100 Professional specification guide issued by Italian distributor Polyphoto and hosted by Fotospina. Distributor guidance, not a manufacturer resolution measurement. It does not name Aerocolor IV 2460; the rejected base-stock substitution remains excluded.",
+      "newSpatialResolutionInput": false
+    },
+    {
+      "filmId": "reto_amber_t640_ahu",
+      "name": "RETO AMBER T640 AHU",
+      "outcome": "not-located",
+      "primaryDownloadDocumentId": null,
+      "additionalDocumentIds": [],
+      "checkedSourceIds": [
+        "reto-amber-640t",
+        "reto-support-index"
+      ],
+      "findings": "No product-specific PDF located in the checked manufacturer pages. Product-page specifications remain available; no other film\u2019s sheet is substituted.",
+      "newSpatialResolutionInput": false
+    }
+  ],
+  "rejectedOrLimitedCandidates": [
+    {
+      "url": "https://kodakprofessional.com/sites/default/files/files/resources/Kodak%20Catalogue%20-%20Final%20-%20High%20Res%20%28Print%29.pdf",
+      "sha256": "89df6f17cc525a0649d739507c7dd7391967190c6bed69b8f9034390402a4e3c",
+      "pageCount": 9,
+      "finding": "2023 sales catalog names ColorPlus 200 on PDF page 3. No film-specific technical sheet or resolution input; not promoted as a ColorPlus datasheet."
+    },
+    {
+      "url": "https://www.hard2buff.it/prodotto/cinestill-50d/",
+      "finding": "Previously indexed datasheet wording was investigated. Live product page retrieved, but no downloadable PDF link located."
+    },
+    {
+      "url": "https://m.adoxphoto.com/color-mission",
+      "finding": "Manufacturer-linked microsite blocked by certificate verification failure. No certificate checks bypassed. Original ADOX announcement and designated Fotoimpex page were accessible."
+    },
+    {
+      "url": "https://www.kodak.com/content/pdfs/corp/Italy-Packaging-Information-Consumer-Products.pdf",
+      "finding": "Search-discovered disposal/packaging information lists KODACOLOR products. Scope is packaging, not emulsion specifications; not promoted."
+    },
+    {
+      "url": "https://cinestill.film/pages/resources",
+      "finding": "Chemistry instructions are unrelated. Two legacy Kodak motion-film links returned 404. The current Kodak ECN-2 sheets already archived cannot be silently relabeled CineStill C-41."
+    },
+    {
+      "url": "https://flicfilm.ca/film-paper/",
+      "finding": "Linked PDFs are UltraPan black-and-white development-time charts, not any of the four missing color-film sheets."
+    },
+    {
+      "url": "https://cdn.downloads.lomography.com/downloads/",
+      "finding": "Inspected listed names and extensionless download links. None of the 17 film guides names Color 92, Sun-kissed or Classicolor. Online magazine guide is not a downloadable technical PDF."
+    },
+    {
+      "url": "https://www.candidocollective.com/products/candido-800-reserve-colour-film",
+      "finding": "Both sheets explicitly identify 5219, but supply no MTF/resolving power. No coating-generation match established against the old PARVEC 800T sample or the March 2026 Kodak curve."
+    },
+    {
+      "url": "https://www.revelab.es/comprar/1hundred-100-film-35mm-36exp/?term=26",
+      "finding": "Retailer claims Aerocolor identity; manufacturer only states North American emulsion. Retailer claim not promoted to verified underlying-stock mapping."
+    }
+  ]
+}

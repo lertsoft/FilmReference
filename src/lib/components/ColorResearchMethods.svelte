@@ -1,0 +1,27 @@
+<div class="color-methods">
+    <section id="color-methodology">
+      <h2>What the evidence supports</h2>
+      <div class="findings">
+        <article><h3>Reported, not reproduced</h3><p>The video reports saturation decreases of 21% for Color '92, 18% for Portra 400 and 16% for original Phoenix. ColorPlus's 8% and Lomography 400's 8.2% have unresolved signs. UltraMax's spoken +7.15% conflicts with the ranking's unsigned presentation. <a href="https://www.youtube.com/watch?v=AVFTtE-8C94&amp;t=1732s" target="_blank" rel="noreferrer">Source comparison, 28:52</a>.</p></article>
+        <article><h3>Overlay retained, measurements withheld</h3><p>The comparison shapes remain useful, so the 14 original overlays are retained as approximate video transcriptions. They are stored separately from measurements, excluded from calculations, and visibly labeled. Their coordinates still lack patch-level extraction records; decimal places do not establish confidence or error bounds.</p></article>
+        <article><h3>Specifications are not color measurements</h3><p>Characteristic curves describe density against log exposure. Spectral sensitivity describes wavelength response. Neither is a finished sRGB palette: development, illumination, dyes, scanner response, inversion and grading all matter. <a href="https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf" target="_blank" rel="noreferrer">Portra 400 technical data</a>.</p></article>
+        <article><h3>Brand and generation matter</h3><p>The tested Candido 800T is separate from CineStill 800T. Original Phoenix is separate from Phoenix II; Color '92 is separate from Sun-kissed. WOLFEN NC500 is <strong>ISO 400</strong>, despite its name. <a href="https://filmotec.de/wp-content/uploads/2023/04/Datenblatt-Wolfen-NC500.pdf" target="_blank" rel="noreferrer">NC500 manufacturer sheet</a>.</p></article>
+      </div>
+      <h2>Calculation rules</h2>
+      <dl class="rules">
+        <div><dt>Relative saturation change</dt><dd><code>100 * (S_film / S_reference - 1)</code>. Undefined when reference saturation is zero; unstable near zero. This is not the same as a percentage-point difference.</dd></div>
+        <div><dt>Aggregation</dt><dd>The mean of patch ratios is generally not the ratio of mean saturations. An unweighted average of six hue labels cannot reproduce an undocumented aggregate of chart patches. No aggregate is calculated from the retired profiles.</dd></div>
+        <div><dt>Hue direction</dt><dd>A hue error wraps at 360 degrees: 359 to 1 degrees is a 2-degree change, not 358. Fixed-axis saturation plots discard this dimension and cannot establish color accuracy.</dd></div>
+        <div><dt>Density</dt><dd><code>D = -log10(T)</code>. Density is logarithmic transmission, not an RGB channel value or a saturation multiplier.</dd></div>
+      </dl>
+      <h2>Color-reference accuracy</h2>
+      <p>The red, yellow, green, cyan, blue and magenta interface colors are category labels, not measured SpyderCHECKR swatches. A ratio-one baseline is a mathematical reference, not a calibrated physical target. HSL is not perceptually uniform. <a href="https://www.w3.org/TR/css-color-4/#the-hsl-notation" target="_blank" rel="noreferrer">W3C color specification</a>.</p>
+      <p>Use the correct target edition and patch IDs, documented reference values and illuminant, a color-managed scan pipeline, and matched comparison conditions. Evaluate lightness, chroma and hue, with a validated color-difference implementation such as CIEDE2000 where appropriate. A screen capture cannot establish a film's spectral response. <a href="https://www.datacolor.com/spyder/wp-content/uploads/2023/05/Spyder-Checkr-24-UserGuide.pdf" target="_blank" rel="noreferrer">Datacolor target guide</a> / <a href="https://www.colour-science.org/" target="_blank" rel="noreferrer">Colour implementations</a>.</p>
+      <details><summary>What is still needed for independent verification?</summary><ul><li>Original per-patch reference and film measurements, with patch IDs and aggregation formula.</li><li>Target edition, lamp spectrum, exposure selection, film batch and processing records.</li><li>Camera/scanner characterization, inversion settings, working color space and normalization steps.</li><li>Repeated captures and processing runs to estimate variability, plus a documented digitization procedure if source graphs are used.</li></ul><p>The <a href="https://www.parvec.es/35-mm-color-science-project" target="_blank" rel="noreferrer">creator's project page</a> offers project resources, but no reproducible raw-patch table was located. Presets and modeled profiles must not be relabeled as independent measurements.</p></details>
+    </section>
+
+
+</div>
+<style>
+.color-methods { max-width:1180px; margin:0 auto 50px; padding:0 28px; color:var(--text-primary); } h2 { font-size:22px; margin:24px 0 16px; } h3 { font-size:16px; margin-bottom:8px; } p,dd,li { font-size:13px; line-height:1.8; color:var(--text-secondary); } p { margin:10px 0; } a { color:var(--accent-primary); } .findings { display:grid; grid-template-columns:1fr 1fr; gap:24px; } .rules > div { display:grid; grid-template-columns:190px 1fr; gap:20px; margin:14px 0; } dt { font-size:13px; } details { margin:20px 0; } summary { cursor:pointer; font-size:13px; } ul { padding-left:20px; } code { font-size:12px; overflow-wrap:anywhere; } @media(max-width:640px) { .color-methods { padding:0 16px; } .findings,.rules > div { grid-template-columns:1fr; gap:12px; } }
+</style>

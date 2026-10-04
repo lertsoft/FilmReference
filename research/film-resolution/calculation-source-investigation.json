@@ -1,0 +1,74 @@
+{
+  "checkedAt": "2026-10-02",
+  "scope": "Follow-up source searches for calculation inputs; local archived PDF identities remain in src/lib/data/datasheetDocuments.json.",
+  "checks": [
+    {
+      "url": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-200/specifications",
+      "retrieval": "web-page-read-success",
+      "finding": "Resolution field states 125 lines/mm at contrast 1000:1. Supports the 54 MP article-formula calculation for 36 x 24 mm.",
+      "localPDFHasThisValue": false
+    },
+    {
+      "url": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-400/specifications",
+      "retrieval": "web-page-read-success",
+      "finding": "Resolution field states 125 lines/mm at contrast 1000:1. Supports the 54 MP article-formula calculation for 36 x 24 mm.",
+      "localPDFHasThisValue": false
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/E7022-1.pdf",
+      "retrieval": "web-PDF-read-success",
+      "edition": "E-7022, March 2022",
+      "pageCount": 4,
+      "finding": "Gold 200 grain index and density/spectral curves; no resolving-power table or spatial MTF located. No numeric R adopted."
+    },
+    {
+      "url": "https://125px.com/docs/film/kodak/E7022-Gold_100_200.pdf",
+      "retrieval": "web-PDF-read-success",
+      "edition": "E-7022, February 2007",
+      "pageCount": 6,
+      "hosting": "Third-party archive of manufacturer-authored Kodak document",
+      "finding": "Historical Gold 100/200 exposure, print-grain, density/spectral guidance; no resolving-power table or spatial MTF located. No numeric R adopted."
+    },
+    {
+      "url": "https://125px.com/docs/film/kodak/E7019_en-Ultra_Max_400.pdf",
+      "retrieval": "web-PDF-read-success",
+      "edition": "E-7019, February 2007",
+      "pageCount": 6,
+      "hosting": "Third-party archive of manufacturer-authored Kodak document",
+      "finding": "Historical UltraMax 400 exposure, print-grain, density/spectral guidance; no resolving-power table or spatial MTF located. No numeric R adopted."
+    },
+    {
+      "url": "https://125px.com/docs/film/kodak/E7023-Ultra_Max_400.pdf",
+      "retrieval": "web-PDF-read-success",
+      "edition": "E-7023, February 2009",
+      "pageCount": 6,
+      "hosting": "Third-party archive of manufacturer-authored Kodak document",
+      "finding": "Historical UltraMax 400 exposure, print-grain, density/spectral guidance; no resolving-power table or spatial MTF located. No numeric R adopted."
+    },
+    {
+      "url": "https://ilfocolor.com/wp-content/uploads/2024/09/datasheet_ILFORD_VintageTone400_V2.pdf",
+      "retrieval": "direct-download-HTTP-403; indexed-manufacturer-text-available",
+      "edition": "10 September 2024 V2",
+      "finding": "Exact Vintage Tone 400+ film document located. Indexed text shows ISO 400, base thickness and characteristic density/log H curve; no spatial-resolution input established. Full PDF could not be retrieved.",
+      "localPDF": null,
+      "sha256": null,
+      "metadataWarning": "Indexed metadata title refers to Sprite 35-II; visible document text identifies ILFOCOLOR Vintage Tone 400+."
+    },
+    {
+      "url": "https://ilford.co.jp/photo/product/vivid400/",
+      "retrieval": "manufacturer-product-page-and-search-results-checked",
+      "finding": "Product identity and basic exposure information. No numeric resolving power or spatial MTF located. ILFOCOLOR chemical-kit/paper PDFs excluded as different products."
+    },
+    {
+      "url": "https://cinestill.film/blogs/news/cinestill-800t-in-your-toolbox",
+      "retrieval": "web-page-read-success",
+      "finding": "Manufacturer process/base-film discussion without a calibrated CineStill-product MTF or numeric resolving-power value. No Kodak ECN-2 curve transferred as CineStill C-41 performance."
+    }
+  ],
+  "followUp": {
+    "checkedAt": "2026-10-02",
+    "report": "research/datasheets/deep-investigation.json",
+    "verifiedVintageToneDownload": "static/datasheets/ilfocolor_vintage_400_plus.pdf",
+    "notes": "Browser retrieval resolved the original 403 download gap. Four new PDFs assessed; no direct spatial-resolution input added."
+  }
+}

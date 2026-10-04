@@ -1,4 +1,5 @@
 import { researchSources } from "./researchCatalog";
+import { specificationResearchSources } from "./specificationResearch";
 
 export type SourceKind = "video" | "manufacturer-page" | "manufacturer-datasheet" | "research-page" | "dataset";
 
@@ -225,6 +226,7 @@ export const sources: SourceReference[] = [
     notes: "The first-party product page identifies Eastman 5294 as the underlying film.",
   },
   ...researchSources,
+  ...specificationResearchSources,
 ];
 
 for (const id of ["parvec-part-1", "kodak-portra-800", "cinestill-catalog", "wolfen-nc500"]) {

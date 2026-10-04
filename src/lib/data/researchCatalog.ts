@@ -319,11 +319,11 @@ export const researchSources: SourceReference[] = [
     "id": "flic-film-catalog",
     "title": "Flic Film film and paper catalog",
     "author": "Flic Film",
-    "url": "https://flicfilm.ca/film-and-paper/",
+    "url": "https://flicfilm.ca/film-paper/",
     "kind": "manufacturer-page",
     "official": true,
-    "accessedAt": "2026-09-15",
-    "notes": "Indexed first-party page; direct fetch failed. Covers Chrome 100, Elektra 100, Aurora 400, Apollo 18 and Psychedelic 400. Product names do not imply separate base emulsions."
+    "accessedAt": "2026-10-02",
+    "notes": "Directly fetched 2026-10-02. Current catalog confirms Elektra as Kodak Aerocolor IV and describes Apollo 18. Specific Chrome 100, Aurora 400 and Psychedelic 400 technical sheets were not located; the older URL now returns 404."
   },
   {
     "id": "santacolor-100",

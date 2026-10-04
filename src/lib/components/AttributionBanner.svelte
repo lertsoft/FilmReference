@@ -1,21 +1,15 @@
 <script lang="ts">
     import { browser } from "$app/environment";
+    import { untrack } from "svelte";
     import { t } from "$lib/i18n";
 
-    let dismissed = $state(false);
-
-    // Check localStorage on mount
-    $effect(() => {
-        if (browser) {
-            dismissed =
-                localStorage.getItem("attribution-banner-dismissed") === "true";
-        }
-    });
+    let { initiallyDismissed = false }: { initiallyDismissed?: boolean } = $props();
+    let dismissed = $state(untrack(() => initiallyDismissed));
 
     function dismissBanner() {
         dismissed = true;
         if (browser) {
-            localStorage.setItem("attribution-banner-dismissed", "true");
+            document.cookie = "attribution-banner-dismissed=true; Path=/; Max-Age=31536000; SameSite=Lax";
         }
     }
 </script>

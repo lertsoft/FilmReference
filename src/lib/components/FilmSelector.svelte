@@ -30,16 +30,13 @@
   function getFilmColor(film: FilmStock): string {
     const index = selectedFilms.findIndex((f) => f.id === film.id);
     const colors = ["#ef4444", "#f59e0b", "#8b5cf6"];
-    return index >= 0 ? colors[index] : "transparent";
+    return colors[index] || "var(--accent-primary)";
   }
 
   function getFilmAriaLabel(film: FilmStock): string {
-    const isFilmSelected = isSelected(film);
-    const canSelectFilm = canSelect(film);
-    const action = isFilmSelected ? $t.a11yDeselectFilm : $t.a11ySelectFilm;
-    const status = isFilmSelected ? $t.a11yFilmSelected : "";
-    const disabled = !canSelectFilm ? $t.a11yMaxFilmsSelected : "";
-    return `${action}: ${film.name}, ${film.speed.label}, ${film.manufacturer}. ${status} ${disabled}`.trim();
+    const selectedState = isSelected(film) ? $t.a11yFilmSelected : $t.a11yFilmDeselected;
+    const canSelectState = !canSelect(film) ? `, ${$t.a11yMaxFilmsSelected}` : "";
+    return `${film.name}, ${film.speed.label} ISO, ${film.manufacturer}, ${selectedState}${canSelectState}`;
   }
 </script>
 
@@ -52,20 +49,17 @@
   <div class="film-list" role="listbox" aria-label={$t.selectFilms}>
     <!-- Reference Toggle -->
     <button
+      type="button"
       class="film-item reference"
       class:selected={showReference}
       onclick={onToggleReference}
-      aria-label="{$t.a11yToggleReference}: {showReference
-        ? $t.a11yReferenceEnabled
-        : $t.a11yReferenceDisabled}"
+      aria-label="{$t.a11yToggleReference}: {showReference ? $t.a11yReferenceEnabled : $t.a11yReferenceDisabled}"
       role="option"
       aria-selected={showReference}
     >
       <div
         class="film-indicator"
-        style="background: {showReference
-          ? '#6b7280'
-          : 'transparent'}; border-color: #6b7280;"
+        style="background: {showReference ? '#10b981' : 'transparent'}; border-color: {showReference ? '#10b981' : '#6b7280'};"
         aria-hidden="true"
       ></div>
       <div class="film-info">
@@ -90,6 +84,7 @@
     <!-- Film List -->
     {#each films as film}
       <button
+        type="button"
         class="film-item"
         class:selected={isSelected(film)}
         class:disabled={!canSelect(film)}
@@ -102,13 +97,11 @@
         <div
           class="film-image-wrapper"
           class:selected={isSelected(film)}
-          style="--selection-color: {isSelected(film)
-            ? getFilmColor(film)
-            : 'var(--border-subtle)'};"
+          style="--selection-color: {isSelected(film) ? getFilmColor(film) : 'var(--border-subtle)'};"
           aria-hidden="true"
         >
           {#if film.image}
-            <img src={film.image} alt="" class="film-image" loading="lazy" />
+            <img src={film.image} alt={`${film.name} film packaging`} width="160" height="160" decoding="async" class="film-image" loading="lazy" />
           {:else}
             <span class="film-placeholder">{film.name.slice(0, 2).toUpperCase()}</span>
           {/if}
@@ -125,11 +118,7 @@
           </div>
           <span class="film-meta">{film.speed.label} • {film.manufacturer}</span>
         </div>
-        <div
-          class="check-icon"
-          class:visible={isSelected(film)}
-          aria-hidden="true"
-        >
+        <div class="check-icon" class:visible={isSelected(film)} aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path
               d="M13.5 4.5L6.5 11.5L3 8"
@@ -141,6 +130,10 @@
           </svg>
         </div>
       </button>
+    {:else}
+      <div class="empty-films">
+        <p>{$t.a11ySearchResults}: 0</p>
+      </div>
     {/each}
   </div>
 </div>
@@ -150,14 +143,15 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    min-height: 0;
   }
 
   .selector-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.65rem;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -166,6 +160,7 @@
     font-weight: 600;
     letter-spacing: 0.1em;
     color: var(--text-muted);
+    text-transform: uppercase;
   }
 
   .film-count {
@@ -173,8 +168,8 @@
     font-weight: 600;
     color: var(--accent-primary);
     background: rgba(139, 92, 246, 0.15);
-    padding: 0.25rem 0.625rem;
-    border-radius: 9999px;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
   }
 
   .film-list {
@@ -183,7 +178,7 @@
     gap: 0.5rem;
     overflow-y: auto;
     flex: 1;
-    padding-right: 0.25rem;
+    padding-right: 0.35rem;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -191,34 +186,29 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.875rem 0.75rem;
-    border-radius: 12px;
-    background: var(--bg-secondary);
+    padding: 0.75rem 0.85rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all var(--transition-fast);
     text-align: left;
     width: 100%;
     -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
   }
 
   .film-item:hover:not(.disabled) {
-    background: var(--bg-elevated);
+    background: var(--bg-card-hover);
     border-color: var(--border-medium);
   }
 
-  .film-item:active:not(.disabled) {
-    transform: scale(0.98);
-  }
-
   .film-item.selected {
-    background: var(--bg-elevated);
+    background: var(--bg-card-hover);
     border-color: var(--border-medium);
   }
 
   .film-item.disabled {
-    opacity: 0.4;
+    opacity: 0.45;
     cursor: not-allowed;
   }
 
@@ -228,26 +218,27 @@
   }
 
   .film-item.reference.selected {
-    background: rgba(107, 114, 128, 0.1);
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.4);
   }
 
   .film-indicator {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
     border: 2px solid var(--border-medium);
     flex-shrink: 0;
-    transition: all 0.2s ease;
+    transition: all var(--transition-fast);
   }
 
   .film-image-wrapper {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 8px;
     overflow: hidden;
     flex-shrink: 0;
     border: 2px solid var(--selection-color);
-    transition: all 0.2s ease;
+    transition: all var(--transition-fast);
     background: var(--bg-elevated);
   }
 
@@ -260,7 +251,7 @@
     height: 100%;
     object-fit: contain;
     padding: 2px;
-    transition: transform 0.2s ease;
+    transition: transform var(--transition-fast);
   }
 
   .film-placeholder {
@@ -269,7 +260,7 @@
     width: 100%;
     height: 100%;
     color: var(--text-muted);
-    font-family: "JetBrains Mono", monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
   }
 
@@ -293,10 +284,10 @@
     font-size: 0.58rem;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 600;
-    padding: 0.08rem 0.35rem;
-    background: rgba(6, 182, 212, 0.12);
+    padding: 0.1rem 0.4rem;
+    background: rgba(6, 182, 212, 0.15);
     color: var(--accent-secondary);
-    border: 1px solid rgba(6, 182, 212, 0.25);
+    border: 1px solid rgba(6, 182, 212, 0.3);
     border-radius: 4px;
     letter-spacing: 0.03em;
     flex-shrink: 0;
@@ -307,10 +298,10 @@
     font-size: 0.58rem;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 600;
-    padding: 0.08rem 0.35rem;
-    background: rgba(139, 92, 246, 0.12);
+    padding: 0.1rem 0.4rem;
+    background: rgba(139, 92, 246, 0.15);
     color: #a78bfa;
-    border: 1px solid rgba(139, 92, 246, 0.28);
+    border: 1px solid rgba(139, 92, 246, 0.3);
     border-radius: 4px;
     letter-spacing: 0.03em;
     flex-shrink: 0;
@@ -319,8 +310,8 @@
 
   .film-name {
     display: block;
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: 0.875rem;
+    font-weight: 600;
     color: var(--text-primary);
     white-space: nowrap;
     overflow: hidden;
@@ -329,16 +320,17 @@
 
   .film-meta {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.725rem;
     color: var(--text-muted);
-    margin-top: 0.125rem;
+    margin-top: 0.15rem;
   }
 
   .check-icon {
     opacity: 0;
     transform: scale(0.8);
-    transition: all 0.2s ease;
+    transition: all var(--transition-fast);
     color: var(--accent-success);
+    margin-left: 0.25rem;
   }
 
   .check-icon.visible {
@@ -349,52 +341,19 @@
   .divider {
     height: 1px;
     background: var(--border-subtle);
-    margin: 0.5rem 0;
+    margin: 0.4rem 0;
   }
 
-  /* Mobile enhancements */
+  .empty-films {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
   @media (max-width: 768px) {
     .film-item {
       padding: 0.75rem;
-      gap: 0.75rem;
-      border-radius: 14px;
-    }
-
-    .film-indicator {
-      width: 18px;
-      height: 18px;
-    }
-
-    .film-image-wrapper {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-    }
-
-    .film-name {
-      font-size: 0.95rem;
-    }
-
-    .film-meta {
-      font-size: 0.8rem;
-    }
-
-    .check-icon svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .film-list {
-      gap: 0.625rem;
-    }
-
-    .selector-header h3 {
-      font-size: 0.8rem;
-    }
-
-    .film-count {
-      font-size: 0.8rem;
-      padding: 0.375rem 0.75rem;
     }
   }
 </style>

@@ -1,124 +1,67 @@
 /// <reference types="@sveltejs/kit" />
 import { build, files, version } from '$service-worker';
 
-// Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
-
-const ASSETS = [
-    ...build, // the app itself
-    ...files  // everything in `static`
-];
-
-// HTML pages to pre-cache for offline navigation
+// Never download photo archives or PDFs during installation.
+const CORE_FILES = new Set(['/favicon.svg', '/manifest.json', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png']);
+const ASSETS = [...build, ...files.filter(path => CORE_FILES.has(path))];
+const assetPaths = new Set(ASSETS);
 const ROUTES = ['/', '/about', '/research'];
+const canCacheOnDemand = (path: string) => /^\/(films\/[^/]+\.webp|fonts\/[^/]+\.woff2|research-assets\/[^/]+\.webp)$/.test(path);
+const worker = self as any;
 
-// Skip waiting to activate immediately on update
-(self as any).addEventListener('install', (event: any) => {
-    async function addFilesToCache() {
+worker.addEventListener('install', (event: any) => {
+    event.waitUntil((async () => {
         const cache = await caches.open(CACHE);
         await cache.addAll(ASSETS);
-
-        // Pre-cache HTML pages for offline navigation
         for (const route of ROUTES) {
             try {
                 const response = await fetch(route);
-                if (response.ok) {
-                    await cache.put(route, response);
-                }
-            } catch {
-                // Ignore fetch errors during install
-            }
+                if (response.ok) await cache.put(route, response);
+            } catch { /* The initial page still works if offline warmup fails. */ }
         }
-    }
-
-    event.waitUntil(
-        addFilesToCache().then(() => (self as any).skipWaiting())
-    );
+        await worker.skipWaiting();
+    })());
 });
 
-(self as any).addEventListener('activate', (event: any) => {
-    async function deleteOldCaches() {
+worker.addEventListener('activate', (event: any) => {
+    event.waitUntil((async () => {
         for (const key of await caches.keys()) {
-            if (key !== CACHE) await caches.delete(key);
+            if (key.startsWith('cache-') && key !== CACHE) await caches.delete(key);
         }
-    }
-
-    event.waitUntil(
-        deleteOldCaches().then(() => (self as any).clients.claim())
-    );
+        await worker.clients.claim();
+    })());
 });
 
-(self as any).addEventListener('fetch', (event: any) => {
-    // Ignore non-GET requests
-    if (event.request.method !== 'GET') return;
-
+worker.addEventListener('fetch', (event: any) => {
     const url = new URL(event.request.url);
+    if (event.request.method !== 'GET' || url.origin !== location.origin) return;
+    const navigation = event.request.mode === 'navigate';
+    const cacheableAsset = assetPaths.has(url.pathname) || canCacheOnDemand(url.pathname);
+    if (!navigation && !cacheableAsset) return;
 
-    // Only handle same-origin requests
-    if (url.origin !== location.origin) return;
-
-    async function respond() {
+    event.respondWith((async () => {
         const cache = await caches.open(CACHE);
-
-        // For static assets (build/files), use cache-first strategy
-        if (ASSETS.includes(url.pathname)) {
-            const cachedResponse = await cache.match(event.request);
-            if (cachedResponse) {
-                return cachedResponse;
-            }
+        if (cacheableAsset && !navigation) {
+            const cached = await cache.match(event.request);
+            if (cached) return cached;
         }
-
-        // For navigation requests (HTML pages), try network first with cache fallback
-        if (event.request.mode === 'navigate') {
-            try {
-                const response = await fetch(event.request);
-                if (response.status === 200) {
-                    cache.put(event.request, response.clone());
-                }
-                return response;
-            } catch {
-                // Offline: try to serve cached page
-                const cachedResponse = await cache.match(event.request);
-                if (cachedResponse) {
-                    return cachedResponse;
-                }
-                // If no cached page, serve the root page as fallback (SPA)
-                const fallback = await cache.match('/');
-                if (fallback) {
-                    return fallback;
-                }
-            }
-        }
-
-        // For other requests, try network first with cache fallback
         try {
             const response = await fetch(event.request);
-
-            if (!(response instanceof Response)) {
-                throw new Error('invalid response from fetch');
-            }
-
             if (response.status === 200) {
-                cache.put(event.request, response.clone());
+                // Avoid caching filtered states or a previously dismissed banner.
+                const mayCache = !navigation || (!url.search && url.pathname !== '/');
+                if (mayCache) event.waitUntil(cache.put(event.request, response.clone()));
             }
-
+            // Preserve real HTTP errors, including 404s.
             return response;
         } catch {
-            const cachedResponse = await cache.match(event.request);
-            if (cachedResponse) {
-                return cachedResponse;
-            }
-
-            // Return a basic offline response for failed requests
-            return new Response('Offline', {
+            const cached = await cache.match(event.request);
+            if (cached) return cached;
+            return new Response('This page is unavailable offline. Reconnect and try again.', {
                 status: 503,
-                statusText: 'Service Unavailable',
-                headers: new Headers({
-                    'Content-Type': 'text/plain'
-                })
+                headers: { 'Content-Type': 'text/plain; charset=utf-8' }
             });
         }
-    }
-
-    event.respondWith(respond());
+    })());
 });

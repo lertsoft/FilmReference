@@ -161,13 +161,13 @@ export const translations: Record<Language, Translations> = {
 
         // Footer
         footerTitle: "Film Color Reference",
-        footerSubtitle: "Built with 🎞️ in mind by <RONNY> in NYC for the global film photography community.",
+        footerSubtitle: "A film reference by <RONNY> in NYC.",
 
         // About Page
         backToApp: "Back to App",
         whyBuiltTitle: "Why I Built This Page",
-        whyBuiltP1: "As an avid film photographer, I've always wanted a resource like this to help me make informed decisions about which film to shoot. I have always been fascinated by how different film stocks render colors and shape the feeling a photograph has. Each film has its own personality... Kodak Gold's warm tones, Portra's flattering skin tones, CineStill's halation. Understanding why each film looks the way it does without concrete data made me scratch my head.",
-        whyBuiltP2: "Then the youtube gods served me <LINK> and from the moment I watched it I knew I needed to save his findings somewhere so that I can refer to them easily. It was a revelation — finally, a technical explanation for the \"magic\" of film color science.",
+        whyBuiltP1: "I wanted one place to compare film specifications and find the research behind color claims. This is my reference for choosing a stock and checking its technical sources.",
+        whyBuiltP2: "PARVEC’s <LINK> prompted the first version. The site now links those observations to video timestamps and adds manufacturer documents and resolution research.",
         whyBuiltP3: "I built this tool to keep film specifications and research observations together. A film's final colors depend on exposure, development and scanning; these references describe evidence and limitations, not an exact prediction of every photograph.",
         howItWorksTitle: "How It Works",
         howItWorksIntro: "The comparison shows only source-supported measurements and keeps three evidence layers distinct:",
@@ -187,7 +187,7 @@ export const translations: Record<Language, Translations> = {
         filmKnowledgeDesc: "I loved these smarter everyday videos about film photography:",
         // techStack: "Tech Stack",
         // startComparing: "Start Comparing Films",
-        madeWith: "Built with 🎞️ in mind by <RONNY> in NYC for the global film photography community.",
+        madeWith: "A film reference by <RONNY> in NYC.",
 
         // Best For tags
         goldenHour: "Golden Hour",
@@ -231,9 +231,9 @@ export const translations: Record<Language, Translations> = {
         startComparing: "",
 
         // Chart Views
-        viewVectorscope: "Vectorscope (Polar)",
-        viewVectorscopeDesc: "Circular chromaticity scope tracking hue rotation and chroma radius",
-        viewAssumption: "Assumption",
+        viewVectorscope: "Source overlays",
+        viewVectorscopeDesc: "Approximate video transcriptions on fixed color axes",
+        viewAssumption: "Profile estimates",
         viewAssumptionDesc: "Assumed 6-axis shape based on visual video approximation",
         digitalTargetBaseline: "Digital Target Baseline (SpyderCHECKR 24)",
         reportedDeltaTitle: "Reported Saturation Delta"
@@ -281,13 +281,13 @@ export const translations: Record<Language, Translations> = {
 
         // Footer
         footerTitle: "Color de Referencia para Rollos",
-        footerSubtitle: "Construido por Ronny en NYC para la comunidad global de fotografía analógica.",
+        footerSubtitle: "Una referencia de películas de <RONNY> en Nueva York.",
 
         // About Page
         backToApp: "Volver a la App",
         whyBuiltTitle: "Por Qué Construí Esta página",
-        whyBuiltP1: "Como ávido fotógrafo analógico, siempre he deseado contar con un recurso como este que me ayudara a tomar decisiones informadas sobre qué rollo utilizar. Siempre me ha fascinado cómo los diferentes tipos de rollos fotográficos reproducen los colores y dan forma al sentimiento que transmite una fotografía. Cada rollo tiene su propia personalidad... Los tonos cálidos de Kodak Gold, los tonos de piel favorecedores de Portra, el halo de CineStill. Entender por qué cada rollo tiene el aspecto que tiene sin datos concretos me hacía devanarme los sesos.",
-        whyBuiltP2: "Entonces, los dioses de YouTube me regalaron <LINK> y, desde el momento en que lo vi, supe que tenía que guardar sus hallazgos en algún sitio para poder consultarlos fácilmente. Fue una revelación: por fin, una explicación técnica de la «magia» de la ciencia del color en los rollos.",
+        whyBuiltP1: "Quería reunir las especificaciones de las películas y las fuentes de las afirmaciones sobre su color. Uso esta referencia para elegir una película y consultar su documentación técnica.",
+        whyBuiltP2: "El <LINK> de PARVEC dio origen a la primera versión. El sitio enlaza sus observaciones con momentos del vídeo y añade documentos de fabricantes e investigación sobre resolución.",
         whyBuiltP3: "Esta herramienta reúne especificaciones y observaciones de estudios. El color final depende de la exposición, el revelado y el escaneado; las referencias no predicen exactamente cada fotografía.",
         howItWorksTitle: "Cómo Funciona",
         howItWorksIntro: "La comparación muestra solo mediciones respaldadas por fuentes y separa tres capas de evidencia:",
@@ -307,7 +307,7 @@ export const translations: Record<Language, Translations> = {
         filmKnowledgeDesc: "Yo ame estos videos de Smarter Everyday sobre rollos y la fotografía analógica.",
         // techStack: "Stack Tecnológico",
         // startComparing: "Comenzar a Comparar rollos",
-        madeWith: "Hecho con 🎞️ en la mente por <RONNY> en Nueva York para la comunidad global de fotografía analógica.",
+        madeWith: "Una referencia de películas de <RONNY> en Nueva York.",
 
         // Best For tags
         goldenHour: "Hora Dorada",
@@ -351,9 +351,9 @@ export const translations: Record<Language, Translations> = {
         startComparing: "",
 
         // Chart Views
-        viewVectorscope: "Vectorscopio (Polar)",
-        viewVectorscopeDesc: "Alcance cromático circular que rastrea la rotación del tono y el radio de croma",
-        viewAssumption: "Suposición",
+        viewVectorscope: "Perfiles de la fuente",
+        viewVectorscopeDesc: "Transcripciones aproximadas en ejes de color fijos",
+        viewAssumption: "Perfiles estimados",
         viewAssumptionDesc: "Forma supuesta de 6 ejes basada en aproximación visual",
         digitalTargetBaseline: "Línea Base Digital (SpyderCHECKR 24)",
         reportedDeltaTitle: "Diferencia de Saturación Reportada"
@@ -401,13 +401,13 @@ export const translations: Record<Language, Translations> = {
 
         // Footer
         footerTitle: "Référence sur les couleurs des pellicules",
-        footerSubtitle: "Conçu avec 🎞️ à l'esprit par Ronny à New York pour la communauté mondiale des photographes analogiques.",
+        footerSubtitle: "Une référence sur les films par <RONNY> à New York.",
 
         // About Page
         backToApp: "Retour à l'App",
         whyBuiltTitle: "Pourquoi j'ai créé cette page",
-        whyBuiltP1: "En tant que passionné de photographie analogique, j'ai toujours rêvé d'avoir une ressource comme celle-ci pour m'aider à choisir le film le plus adapté à mes projets. J'ai toujours été fasciné par la façon dont les différents types de pellicule rendent les couleurs et façonnent l'atmosphère d'une photographie. Chaque film a sa propre personnalité... Les tons chauds du Kodak Gold, les teints flatteurs du Portra, les halos du CineStill. Sans données concrètes, je ne comprenais pas pourquoi chaque film avait un rendu différent, ce qui me laissait perplexe.",
-        whyBuiltP2: "Puis les dieux de YouTube m'ont offert <LINK> et dès que je l'ai regardée, j'ai su que je devais enregistrer ses conclusions quelque part afin de pouvoir m'y référer facilement. Ce fut une révélation : enfin une explication technique de la « magie » de la science des couleurs des pellicules.",
+        whyBuiltP1: "Je voulais réunir les caractéristiques des films et les sources des observations sur leurs couleurs. Cette référence me sert à choisir un film et à consulter sa documentation technique.",
+        whyBuiltP2: "La <LINK> de PARVEC a inspiré la première version. Le site relie ses observations aux passages de la vidéo et ajoute des documents de fabricants et des recherches sur la résolution.",
         whyBuiltP3: "Cet outil rassemble les spécifications et les observations de recherche. Le rendu dépend de l'exposition, du développement et de la numérisation ; ces références ne prédisent pas exactement chaque photographie.",
         howItWorksTitle: "Comment Ça Marche",
         howItWorksIntro: "La comparaison ne montre que les mesures étayées par des sources et sépare trois niveaux de preuve :",
@@ -425,7 +425,7 @@ export const translations: Record<Language, Translations> = {
         developmentDesc: "Créé par Ronny comme outil de référence personnel.",
         filmKnowledge: "Connaissances pellicules",
         filmKnowledgeDesc: "J'ai adoré ces vidéos Smarter Everyday sur la photographie argentique ",
-        madeWith: "Conçu avec 🎞️ à l'esprit par <RONNY> à New York pour la communauté mondiale de la photographie analogique.",
+        madeWith: "Une référence sur les films par <RONNY> à New York.",
 
         // Best For tags
         goldenHour: "Heure Dorée",
@@ -469,9 +469,9 @@ export const translations: Record<Language, Translations> = {
         startComparing: "",
 
         // Chart Views
-        viewVectorscope: "Vectorscope (Polaire)",
-        viewVectorscopeDesc: "Scope de chromaticité circulaire suivant la rotation de teinte et le rayon de chroma",
-        viewAssumption: "Hypothèse",
+        viewVectorscope: "Profils de la source",
+        viewVectorscopeDesc: "Transcriptions approximatives sur des axes de couleur fixes",
+        viewAssumption: "Profils estimés",
         viewAssumptionDesc: "Forme supposée à 6 axes basée sur une approximation visuelle",
         digitalTargetBaseline: "Ligne de Base Numérique (SpyderCHECKR 24)",
         reportedDeltaTitle: "Écart de Saturation Rapporté"

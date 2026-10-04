@@ -1,0 +1,526 @@
+{
+  "formula": "MP = W_mm * H_mm * (samples_per_cycle * cycles_per_mm)^2 / 1e6",
+  "samplesPerCycle": 2,
+  "pixelsPerInchFormula": "ppi = 25.4 * samples_per_cycle * cycles_per_mm",
+  "meaning": "Ideal Nyquist-rate sample count only. Exact Nyquist is phase-sensitive; practical capture may need oversampling. Not camera detail, scanner optical resolving power, or film information content.",
+  "scenarios": [
+    {
+      "format": "35mm full frame",
+      "widthMm": 36,
+      "heightMm": 24,
+      "warning": "Illustrative image-area assumption; actual camera gate/aperture differs. Does not assert stock availability in this format.",
+      "atCyclesPerMm": [
+        {
+          "cyclesPerMm": 30,
+          "minimumSamplingMegapixels": 3.1104
+        },
+        {
+          "cyclesPerMm": 50,
+          "minimumSamplingMegapixels": 8.64
+        },
+        {
+          "cyclesPerMm": 60,
+          "minimumSamplingMegapixels": 12.4416
+        },
+        {
+          "cyclesPerMm": 80,
+          "minimumSamplingMegapixels": 22.1184
+        },
+        {
+          "cyclesPerMm": 100,
+          "minimumSamplingMegapixels": 34.56
+        },
+        {
+          "cyclesPerMm": 125,
+          "minimumSamplingMegapixels": 54.0
+        },
+        {
+          "cyclesPerMm": 140,
+          "minimumSamplingMegapixels": 67.7376
+        },
+        {
+          "cyclesPerMm": 160,
+          "minimumSamplingMegapixels": 88.4736
+        },
+        {
+          "cyclesPerMm": 200,
+          "minimumSamplingMegapixels": 138.24
+        },
+        {
+          "cyclesPerMm": 800,
+          "minimumSamplingMegapixels": 2211.84
+        }
+      ],
+      "atPixelsPerInch": [
+        {
+          "pixelsPerInch": 2400,
+          "fileMegapixels": 7.713807
+        },
+        {
+          "pixelsPerInch": 3200,
+          "fileMegapixels": 13.713435
+        },
+        {
+          "pixelsPerInch": 4000,
+          "fileMegapixels": 21.427243
+        },
+        {
+          "pixelsPerInch": 6000,
+          "fileMegapixels": 48.211296
+        },
+        {
+          "pixelsPerInch": 8000,
+          "fileMegapixels": 85.708971
+        },
+        {
+          "pixelsPerInch": 12000,
+          "fileMegapixels": 192.845186
+        }
+      ]
+    },
+    {
+      "format": "35mm half frame",
+      "widthMm": 24,
+      "heightMm": 18,
+      "warning": "Illustrative image-area assumption; actual camera gate/aperture differs. Does not assert stock availability in this format.",
+      "atCyclesPerMm": [
+        {
+          "cyclesPerMm": 30,
+          "minimumSamplingMegapixels": 1.5552
+        },
+        {
+          "cyclesPerMm": 50,
+          "minimumSamplingMegapixels": 4.32
+        },
+        {
+          "cyclesPerMm": 60,
+          "minimumSamplingMegapixels": 6.2208
+        },
+        {
+          "cyclesPerMm": 80,
+          "minimumSamplingMegapixels": 11.0592
+        },
+        {
+          "cyclesPerMm": 100,
+          "minimumSamplingMegapixels": 17.28
+        },
+        {
+          "cyclesPerMm": 125,
+          "minimumSamplingMegapixels": 27.0
+        },
+        {
+          "cyclesPerMm": 140,
+          "minimumSamplingMegapixels": 33.8688
+        },
+        {
+          "cyclesPerMm": 160,
+          "minimumSamplingMegapixels": 44.2368
+        },
+        {
+          "cyclesPerMm": 200,
+          "minimumSamplingMegapixels": 69.12
+        },
+        {
+          "cyclesPerMm": 800,
+          "minimumSamplingMegapixels": 1105.92
+        }
+      ],
+      "atPixelsPerInch": [
+        {
+          "pixelsPerInch": 2400,
+          "fileMegapixels": 3.856904
+        },
+        {
+          "pixelsPerInch": 3200,
+          "fileMegapixels": 6.856718
+        },
+        {
+          "pixelsPerInch": 4000,
+          "fileMegapixels": 10.713621
+        },
+        {
+          "pixelsPerInch": 6000,
+          "fileMegapixels": 24.105648
+        },
+        {
+          "pixelsPerInch": 8000,
+          "fileMegapixels": 42.854486
+        },
+        {
+          "pixelsPerInch": 12000,
+          "fileMegapixels": 96.422593
+        }
+      ]
+    },
+    {
+      "format": "6x4.5 assumption",
+      "widthMm": 56,
+      "heightMm": 41.5,
+      "warning": "Illustrative image-area assumption; actual camera gate/aperture differs. Does not assert stock availability in this format.",
+      "atCyclesPerMm": [
+        {
+          "cyclesPerMm": 30,
+          "minimumSamplingMegapixels": 8.3664
+        },
+        {
+          "cyclesPerMm": 50,
+          "minimumSamplingMegapixels": 23.24
+        },
+        {
+          "cyclesPerMm": 60,
+          "minimumSamplingMegapixels": 33.4656
+        },
+        {
+          "cyclesPerMm": 80,
+          "minimumSamplingMegapixels": 59.4944
+        },
+        {
+          "cyclesPerMm": 100,
+          "minimumSamplingMegapixels": 92.96
+        },
+        {
+          "cyclesPerMm": 125,
+          "minimumSamplingMegapixels": 145.25
+        },
+        {
+          "cyclesPerMm": 140,
+          "minimumSamplingMegapixels": 182.2016
+        },
+        {
+          "cyclesPerMm": 160,
+          "minimumSamplingMegapixels": 237.9776
+        },
+        {
+          "cyclesPerMm": 200,
+          "minimumSamplingMegapixels": 371.84
+        },
+        {
+          "cyclesPerMm": 800,
+          "minimumSamplingMegapixels": 5949.44
+        }
+      ],
+      "atPixelsPerInch": [
+        {
+          "pixelsPerInch": 2400,
+          "fileMegapixels": 20.748713
+        },
+        {
+          "pixelsPerInch": 3200,
+          "fileMegapixels": 36.886602
+        },
+        {
+          "pixelsPerInch": 4000,
+          "fileMegapixels": 57.635315
+        },
+        {
+          "pixelsPerInch": 6000,
+          "fileMegapixels": 129.679459
+        },
+        {
+          "pixelsPerInch": 8000,
+          "fileMegapixels": 230.541261
+        },
+        {
+          "pixelsPerInch": 12000,
+          "fileMegapixels": 518.717837
+        }
+      ]
+    },
+    {
+      "format": "6x6 assumption",
+      "widthMm": 56,
+      "heightMm": 56,
+      "warning": "Illustrative image-area assumption; actual camera gate/aperture differs. Does not assert stock availability in this format.",
+      "atCyclesPerMm": [
+        {
+          "cyclesPerMm": 30,
+          "minimumSamplingMegapixels": 11.2896
+        },
+        {
+          "cyclesPerMm": 50,
+          "minimumSamplingMegapixels": 31.36
+        },
+        {
+          "cyclesPerMm": 60,
+          "minimumSamplingMegapixels": 45.1584
+        },
+        {
+          "cyclesPerMm": 80,
+          "minimumSamplingMegapixels": 80.2816
+        },
+        {
+          "cyclesPerMm": 100,
+          "minimumSamplingMegapixels": 125.44
+        },
+        {
+          "cyclesPerMm": 125,
+          "minimumSamplingMegapixels": 196.0
+        },
+        {
+          "cyclesPerMm": 140,
+          "minimumSamplingMegapixels": 245.8624
+        },
+        {
+          "cyclesPerMm": 160,
+          "minimumSamplingMegapixels": 321.1264
+        },
+        {
+          "cyclesPerMm": 200,
+          "minimumSamplingMegapixels": 501.76
+        },
+        {
+          "cyclesPerMm": 800,
+          "minimumSamplingMegapixels": 8028.16
+        }
+      ],
+      "atPixelsPerInch": [
+        {
+          "pixelsPerInch": 2400,
+          "fileMegapixels": 27.998264
+        },
+        {
+          "pixelsPerInch": 3200,
+          "fileMegapixels": 49.774692
+        },
+        {
+          "pixelsPerInch": 4000,
+          "fileMegapixels": 77.772956
+        },
+        {
+          "pixelsPerInch": 6000,
+          "fileMegapixels": 174.98915
+        },
+        {
+          "pixelsPerInch": 8000,
+          "fileMegapixels": 311.091822
+        },
+        {
+          "pixelsPerInch": 12000,
+          "fileMegapixels": 699.9566
+        }
+      ]
+    },
+    {
+      "format": "6x7 assumption",
+      "widthMm": 67,
+      "heightMm": 56,
+      "warning": "Illustrative image-area assumption; actual camera gate/aperture differs. Does not assert stock availability in this format.",
+      "atCyclesPerMm": [
+        {
+          "cyclesPerMm": 30,
+          "minimumSamplingMegapixels": 13.5072
+        },
+        {
+          "cyclesPerMm": 50,
+          "minimumSamplingMegapixels": 37.52
+        },
+        {
+          "cyclesPerMm": 60,
+          "minimumSamplingMegapixels": 54.0288
+        },
+        {
+          "cyclesPerMm": 80,
+          "minimumSamplingMegapixels": 96.0512
+        },
+        {
+          "cyclesPerMm": 100,
+          "minimumSamplingMegapixels": 150.08
+        },
+        {
+          "cyclesPerMm": 125,
+          "minimumSamplingMegapixels": 234.5
+        },
+        {
+          "cyclesPerMm": 140,
+          "minimumSamplingMegapixels": 294.1568
+        },
+        {
+          "cyclesPerMm": 160,
+          "minimumSamplingMegapixels": 384.2048
+        },
+        {
+          "cyclesPerMm": 200,
+          "minimumSamplingMegapixels": 600.32
+        },
+        {
+          "cyclesPerMm": 800,
+          "minimumSamplingMegapixels": 9605.12
+        }
+      ],
+      "atPixelsPerInch": [
+        {
+          "pixelsPerInch": 2400,
+          "fileMegapixels": 33.497923
+        },
+        {
+          "pixelsPerInch": 3200,
+          "fileMegapixels": 59.551863
+        },
+        {
+          "pixelsPerInch": 4000,
+          "fileMegapixels": 93.049786
+        },
+        {
+          "pixelsPerInch": 6000,
+          "fileMegapixels": 209.362019
+        },
+        {
+          "pixelsPerInch": 8000,
+          "fileMegapixels": 372.199144
+        },
+        {
+          "pixelsPerInch": 12000,
+          "fileMegapixels": 837.448075
+        }
+      ]
+    },
+    {
+      "format": "6x9 assumption",
+      "widthMm": 84,
+      "heightMm": 56,
+      "warning": "Illustrative image-area assumption; actual camera gate/aperture differs. Does not assert stock availability in this format.",
+      "atCyclesPerMm": [
+        {
+          "cyclesPerMm": 30,
+          "minimumSamplingMegapixels": 16.9344
+        },
+        {
+          "cyclesPerMm": 50,
+          "minimumSamplingMegapixels": 47.04
+        },
+        {
+          "cyclesPerMm": 60,
+          "minimumSamplingMegapixels": 67.7376
+        },
+        {
+          "cyclesPerMm": 80,
+          "minimumSamplingMegapixels": 120.4224
+        },
+        {
+          "cyclesPerMm": 100,
+          "minimumSamplingMegapixels": 188.16
+        },
+        {
+          "cyclesPerMm": 125,
+          "minimumSamplingMegapixels": 294.0
+        },
+        {
+          "cyclesPerMm": 140,
+          "minimumSamplingMegapixels": 368.7936
+        },
+        {
+          "cyclesPerMm": 160,
+          "minimumSamplingMegapixels": 481.6896
+        },
+        {
+          "cyclesPerMm": 200,
+          "minimumSamplingMegapixels": 752.64
+        },
+        {
+          "cyclesPerMm": 800,
+          "minimumSamplingMegapixels": 12042.24
+        }
+      ],
+      "atPixelsPerInch": [
+        {
+          "pixelsPerInch": 2400,
+          "fileMegapixels": 41.997396
+        },
+        {
+          "pixelsPerInch": 3200,
+          "fileMegapixels": 74.662037
+        },
+        {
+          "pixelsPerInch": 4000,
+          "fileMegapixels": 116.659433
+        },
+        {
+          "pixelsPerInch": 6000,
+          "fileMegapixels": 262.483725
+        },
+        {
+          "pixelsPerInch": 8000,
+          "fileMegapixels": 466.637733
+        },
+        {
+          "pixelsPerInch": 12000,
+          "fileMegapixels": 1049.9349
+        }
+      ]
+    },
+    {
+      "format": "8x10 nominal sheet dimensions",
+      "widthMm": 254,
+      "heightMm": 203.2,
+      "warning": "Illustrative image-area assumption; actual camera gate/aperture differs. Does not assert stock availability in this format.",
+      "atCyclesPerMm": [
+        {
+          "cyclesPerMm": 30,
+          "minimumSamplingMegapixels": 185.80608
+        },
+        {
+          "cyclesPerMm": 50,
+          "minimumSamplingMegapixels": 516.128
+        },
+        {
+          "cyclesPerMm": 60,
+          "minimumSamplingMegapixels": 743.22432
+        },
+        {
+          "cyclesPerMm": 80,
+          "minimumSamplingMegapixels": 1321.28768
+        },
+        {
+          "cyclesPerMm": 100,
+          "minimumSamplingMegapixels": 2064.512
+        },
+        {
+          "cyclesPerMm": 125,
+          "minimumSamplingMegapixels": 3225.8
+        },
+        {
+          "cyclesPerMm": 140,
+          "minimumSamplingMegapixels": 4046.44352
+        },
+        {
+          "cyclesPerMm": 160,
+          "minimumSamplingMegapixels": 5285.15072
+        },
+        {
+          "cyclesPerMm": 200,
+          "minimumSamplingMegapixels": 8258.048
+        },
+        {
+          "cyclesPerMm": 800,
+          "minimumSamplingMegapixels": 132128.768
+        }
+      ],
+      "atPixelsPerInch": [
+        {
+          "pixelsPerInch": 2400,
+          "fileMegapixels": 460.8
+        },
+        {
+          "pixelsPerInch": 3200,
+          "fileMegapixels": 819.2
+        },
+        {
+          "pixelsPerInch": 4000,
+          "fileMegapixels": 1280.0
+        },
+        {
+          "pixelsPerInch": 6000,
+          "fileMegapixels": 2880.0
+        },
+        {
+          "pixelsPerInch": 8000,
+          "fileMegapixels": 5120.0
+        },
+        {
+          "pixelsPerInch": 12000,
+          "fileMegapixels": 11520.0
+        }
+      ]
+    }
+  ]
+}

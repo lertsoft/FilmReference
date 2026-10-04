@@ -1,0 +1,1296 @@
+{
+  "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+  "sourceChecks": [
+    {
+      "url": "https://analogfilm.space/assets/kodak-proimage-100.n3IH3y40.pdf",
+      "sourceIds": [
+        "kodak-proimage-archive"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://analogfilm.space/assets/kodak-proimage-100.n3IH3y40.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 50830,
+      "sha256": "f2d1a1faa32bbbc96ab4f69ffa5ee7d99f8bc554392dcec42f715fb934d92700",
+      "pageCount": 4,
+      "normalizedTextSha256": "f0bf6c0bcebd65c626e389fdd518da45bb59855e612c28896e311d07a5fb84dd",
+      "identityExcerpt": "2 KODAK PROFESSIONAL PRO IMAGE 100 Color Negative Film \u2022 E-4L Electronic Flash Use the guide number in the following table as a starting point for your equipment. Select the unit output closest to the number given by your flash manufacturer, then find the guide number for metres or feet. To determine the lens opening, divide the guide number by the flash-to-subject distance. If negatives are consistently too dense (overexposed), use a higher guide number; if they are too thin (underexposed), use a lower number. Fluorescent and High-Intensity Discharge Lamps Use the color-compensating filters and exposure adjustments in the following tables as starting points to expose this film under fluorescent or high-intensity discharge lamps. For critical applications, make a series of test exposures under your actual conditions. To avoid the brightness and color variations that occur during a single",
+      "matchesDocumentId": "kodak_pro_image_100"
+    },
+    {
+      "url": "https://asset.fujifilm.com/master/americas/files/2022-02/112b0a02e409bdf6b5429648695770a4/fujifilm-200-speed-film_data-sheet.pdf",
+      "sourceIds": [
+        "fujifilm-200-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://asset.fujifilm.com/master/americas/files/2022-02/112b0a02e409bdf6b5429648695770a4/fujifilm-200-speed-film_data-sheet.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 537460,
+      "sha256": "afd2ef317d21e119545b4401f10b6438312f61dcab82e28ee609724a8b0dcc02",
+      "pageCount": 5,
+      "normalizedTextSha256": "509ba5dd6d44da1b81ba74c330402c15863874c17bbcbdd01454c811fcda9597",
+      "identityExcerpt": "N\u00ba 2 5. EXPOSURE UNDER VARIOUS LIGHT CONDITIONS Daylight Even when exposed under morning or evening twilight conditions or when color temperatures are low, no special filter use is needed as color balancing can be done during printing. Electronic Flash \u2022 Electronic flash produces light similar to daylight, so filters are not needed. However, the possibility of undesirable effects on color balance, due to various factors (the type of flash used and amount of time used, etc.) should be taken into consideration. Test exposures are recommended. \u2022 If shutter speeds slower than 1/60 second are used, light from non-flash sources, such as room lighting, may cause color imbalances. Make test exposures. \u2022 The use of a flash meter is advisable, but the following formula can also be used to obtain satisfactory lens opening. \u2022 When using an auto flash unit, the ISO film speed setting should be set to",
+      "matchesDocumentId": "fujifilm_200"
+    },
+    {
+      "url": "https://asset.fujifilm.com/www/pl/files/2019-09/0eb6f2c8057e9e186e6975edf8d493ae/films_velvia-100_datasheet_01.pdf",
+      "sourceIds": [
+        "fuji-velvia100-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/0eb6f2c8057e9e186e6975edf8d493ae/films_velvia-100_datasheet_01.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 442939,
+      "sha256": "4c57a27b978311ca2ef819f2bf2d74c757639d27f9f0bd94e5f49c4b1c3d5902",
+      "pageCount": 8,
+      "normalizedTextSha256": "85791e7fbfd58116a7201887cb94012ea3d91240fb7d41b6dabd9a1a5fd46e3b",
+      "identityExcerpt": "\u2013 2 \u2013 FUJIFILM PRODUCT INFORMATION BULLETIN \u2022 FUJICHROME Velvia 100 Professional [RVP100] *W ratten Filter ** Fuji Sharp-cut Filter *** Fuji Light Balancing Filter (not available in certain markets.) **** A \u201c+\u201d followed by a number indicates the required increase in lens opening. Electronic Flash \u2022 Electronic flash produces light similar to daylight, so filters are not needed. However, the possibility of undesirable effects on color balance, due to various factors (differences in equipment, use duration, etc.) should be taken into consideration. Test exposures are recommended. \u2022 The use of a flash meter is advisable, but the follow- ing formula can also be used to obtain a satisfactory lens opening. Lens Electronic Flash Guide Number (at ISO 100)Aperture = \u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014 (F-number) Electronic Flash-to-Subject Distance \u2022 Set the film speed at ISO 100. Since the amount of light ref",
+      "matchesDocumentId": "fujichrome_velvia_100"
+    },
+    {
+      "url": "https://asset.fujifilm.com/www/pl/files/2019-09/3d88b84d7cbd43d8c3a32ca72d107ae4/films_velvia-50_datasheet_01.pdf",
+      "sourceIds": [
+        "fuji-velvia50-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/3d88b84d7cbd43d8c3a32ca72d107ae4/films_velvia-50_datasheet_01.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 538337,
+      "sha256": "668844e4cf81d5d234645c90d0b3217ed81c3be925a063b4752f7a71c3954d4c",
+      "pageCount": 8,
+      "normalizedTextSha256": "513a7d9b66d78d617bf75d2178c5eb823ad8b91c622478b7a3b1c2cec3396d9a",
+      "identityExcerpt": "\u2013 2 \u2013 FUJIFILM PRODUCT INFORMATION BULLETIN \u007f FUJICHROME Velvia 50 Professional [RVP50] Fluorescent Lamp Type White (W) Daylight (D) Cool White (CW) Warm White (WW) Color Compensating Filters* 40M+10B 40R+10M 40M+5R No. 80C+ 25M Exposure Corrections** +1 2/3 stop +1 2/3 stop +1 1/2 stop +2 stops (Exposure time: 1/4 sec.) * Wratten Color Compensating (CC) Filters are recommended. NOTE: No. 80C is a Wratten Color Conversion Filter. ** Exposure correction values when using a filter relative to unfil- tered exposure results. A \u201c+\u201d followed by a number indicates the required increase in lens opening. NOTES \u007f Use a shutter speed slower than 1/30 second. \u007f For shutter speeds of 4 seconds or more, exposure adjust- ments will be necessary to compensate for reciprocity law failure. Tungsten Lamps \u007f A Wratten Filter No.80A is required when using 3200K tungsten lighting. A 1 2/3-stop larger lens ope",
+      "matchesDocumentId": "fujichrome_velvia_50"
+    },
+    {
+      "url": "https://asset.fujifilm.com/www/pl/files/2019-09/4ca5dfc19ecbea6b26c635b5079d6ff3/films_provia-100f_datasheet_01.pdf",
+      "sourceIds": [
+        "fuji-provia-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/4ca5dfc19ecbea6b26c635b5079d6ff3/films_provia-100f_datasheet_01.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 215262,
+      "sha256": "e28d54e76e8fcdf44c8ffacc930b5b8f2ea54a7cdaeedfcc91790e68eb599de8",
+      "pageCount": 6,
+      "normalizedTextSha256": "c3f75ff19b0ff553fa3bbb24f57d8a5f5d13b8642552b731f14280b4ff1253e7",
+      "identityExcerpt": "\u0096 2 \u0096 FUJIFILM DATA SHEET \u0095 FUJICHROME PROVIA 100F Professional [RDP III] Excessively high or low subject color temperatures may require the following filter additions and exposure corrections. \u0095 The foregoing settings are for 2 hours after sunrise and 2 hours before sunset. \u0095 Provide lens opening 1/2 stop smaller during the summer and 1/2 stop larger during the winter. \u0095 Excessively bright (or dark) or backlit subjects may require plus or minus 1 stop lens opening adjustments. Daylight Under daylight conditions, color balancing filters are not necessary, but the following exposure conditions may require the indicated filters. NOTES Fair weather open shade and shaded landscapes. Bright distant scenes, snow land- scapes, seaside scenes, aerial scenes and open landscapes. Close-ups of plants and subjects hav- ing bright colors. Subject Conditions Filter Exposure Correction UV Filter No.2C*",
+      "matchesDocumentId": "fujichrome_provia_100f"
+    },
+    {
+      "url": "https://asset.fujifilm.com/www/pl/files/2019-09/af234c58ab3d3b67b41cde22b1155309/films_superia-xtra400_datasheet_01.pdf",
+      "sourceIds": [
+        "fuji-superia-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/af234c58ab3d3b67b41cde22b1155309/films_superia-xtra400_datasheet_01.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 354373,
+      "sha256": "7e77f9c3bd3001e40f8cafea55c73cdfda09fd1980b55b73862d6da87f6a11b2",
+      "pageCount": 6,
+      "normalizedTextSha256": "15a51f015752f60e073625587800a38a9b75fb11039e5c93cc1806bb4939bea9",
+      "identityExcerpt": "\u2013 2 \u2013 FUJIFILM PRODUCT INFORMATION BULLETIN \u2022 FUJICOLOR SUPERIA X-TRA 400 [CH] 5. EXPOSURE UNDER VARIOUS LIGHT CONDITIONS Daylight Even when exposed under morning or evening twilight conditions or when color temperatures are low, no spe- cial filter use is needed as color balancing can be done during printing. Electronic Flash \u2022 Electronic flash produces light similar to daylight, so filters are not needed. However, the possibility of un- desirable effects on color balance, due to various factors (the type of flash used and amount of time used, etc.) should be taken into consideration. Test exposures are recommended. \u2022 If shutter speeds slower than 1/60 second are used, light from non-flash sources, such as room lighting, may cause color imbalances. Make test exposures. \u2022 The use of a flash meter is advisable, but the follow- ing formula can also be used to obtain satisfactory lens openi",
+      "matchesDocumentId": "fujicolor_superia_xtra_400"
+    },
+    {
+      "url": "https://asset.fujifilm.com/www/pl/files/2019-09/cce1e1943550fc3e76c22411066f0100/films_c200_datasheet_01.pdf",
+      "sourceIds": [
+        "fuji-c200-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/cce1e1943550fc3e76c22411066f0100/films_c200_datasheet_01.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 687244,
+      "sha256": "fe9a94fb0adc8817e77156517ab8cfe60fe7ce1f6275cc223686db664d6f2629",
+      "pageCount": 6,
+      "normalizedTextSha256": "2e7ef2da5e3c472babd5ba1accd4ddf54f86171a0c44f05de5e93d2cdf8cb45e",
+      "identityExcerpt": "FUJIFILM PRODUCT INFORMATION BULLETIN \uf09f FUJICOLOR C200 - 2 - 5. EXPOSURE UNDER VARIOUS LIGHT CONDITIONS Daylight Even when exposed under morning or evening twilight conditions or when color temperatures are low, no special filter use is needed as color balancing can be done during printing. Electronic Flash \uf09f Electronic flash produces light similar to daylight, so filters are not needed. Howe ver, the possibility of undesirable effects on color balance, due to various factors (the type of flash used and amount of time used, etc.) should be taken into consideration. Test exposures are recommended. \uf09f If shutter speeds slower than 1/60 second are used, light from non-flash sources, such as room lighting, may cause color imbalances. Make test exposures. \uf09f The use of a flash meter is advisable, but the following formula can also be used to obtain satisfactory lens opening. Lens Aperture = (f-",
+      "matchesDocumentId": "fujicolor_c200"
+    },
+    {
+      "url": "https://asset.fujifilm.com/www/pl/files/2019-09/d68b00b13f1b6234629342317be9cf2b/films_pro-400h_datasheet_01.pdf",
+      "sourceIds": [
+        "fuji-pro400h-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/d68b00b13f1b6234629342317be9cf2b/films_pro-400h_datasheet_01.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 444569,
+      "sha256": "9a2ca2d506cf57c7747ae5b9557d34a6102a76c009b2bb4eaedde829615205d6",
+      "pageCount": 8,
+      "normalizedTextSha256": "85391824248a8c4890d5bef4cb70a6a7d37b9aa74f279c0d450a4f959a740b2b",
+      "identityExcerpt": "\u2013 2 \u2013 FUJIFILM PRODUCT INFORMATION BULLETIN \u2022 FUJICOLOR PRO 400H PROFESSIONAL Flash Bulbs With blue flash bulb exposures, compensating filters are unnecessary. With clear flash bulbs, however, use a Wratten filter No. 80C (Fuji LBB-8* filter) and increase the lens opening by +1 stop. However, since the light quality may vary with the bulb type and the manufac- turer and the amount of light may vary with the lighting equipment and diffusion technique, test exposures should be made with the equipment being used. * Fuji Light Balancing Filter Daylight Photoflood/Photo-Reflector Lamps \u2022 Daylight-type photoflood or photo-reflector lamp output may be lower than that indicated by the exposure meter. It is recommended to compensate for the difference by increasing the exposure time (by lowering the shutter speed) or by increasing the lens opening. Whenever possible, test exposures are recommende",
+      "matchesDocumentId": "fujicolor_pro_400h"
+    },
+    {
+      "url": "https://asset.fujifilm.com/www/us/files/2020-03/d52487c5c6f84e7f935c299491c5c1ff/ProfessionalFilmDataGuide.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://asset.fujifilm.com/www/us/files/2020-03/d52487c5c6f84e7f935c299491c5c1ff/ProfessionalFilmDataGuide.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 1740769,
+      "sha256": "64c6455651b9f13f5cd190219e4928d1fdf13ecf33859c4691d830bced8d3d36",
+      "pageCount": 65,
+      "normalizedTextSha256": "7d65946f83581eb071589f9695cde018f0e4e023aee00cca470a8e6628749460",
+      "identityExcerpt": "4 5 COPYRIGHT \u00a9 2005 FUJI PHOTO FILM CO., LTD. Tokyo 106-8620, Japan 1. COLOR FILM AND RELATED PHOTOSENSITIVE MATERIALS....................................6 1-1. Films for Color Photography ................................................6 Color Reversal Films .............................................................8 Color Negative Films ...........................................................12 1-2. Pathways to Color................................................................16 1-3. Film Identification Edge Markings and Code Notches .....18 1-4. Exposure Guide ...................................................................22 1-5. Corrections for Various Light Conditions .........................24 Filter Selection and Exposure Adjustments for Natural Light Source Variations .........................................24 Filter Selection and Exposure Adjustments for Artifici",
+      "matchesDocumentId": "fujifilm_professional_guide"
+    },
+    {
+      "url": "https://cdn.downloads.lomography.com/downloads/color-negative-100-film-guide.pdf",
+      "sourceIds": [
+        "lomo-color-100-guide"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cdn.downloads.lomography.com/downloads/color-negative-100-film-guide.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 2068270,
+      "sha256": "750a0fa6002fcbaa64c91f7a6bac4909900c9cae7ffa925b8e48c438833a9a07",
+      "pageCount": 21,
+      "normalizedTextSha256": "0c852207f56f1fd36e2d21fc1fca4d92c1c5be17b28c8784677c1e48979d5728",
+      "identityExcerpt": "2 Color Negative ISO 100 Film Guide The Lomography Color Negative 100 film offers fine- grained smoothness and knockout hues, resulting in fantastic photos beaming with vivid colors and remarkable sharpness! Color Negative ISO 100 Film is available in 35 mm and 120 formats. COLOR COMPARISON These color reference images give you an indication as to what color results to expect from this film in comparison to other Lomography Color Negative Films - Lomography Color Negative ISO 400 and Lomography Color Negative ISO 800. Lomography Color Negative 400Lomography Color Negative 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This is the bit the Lab does but we encourage you to do your own development at home too! This Film requires C-41 processing. You can develop all your Lomogr",
+      "matchesDocumentId": "lomography_color_100"
+    },
+    {
+      "url": "https://cdn.downloads.lomography.com/downloads/color-negative-400-film-guide.pdf",
+      "sourceIds": [
+        "lomography-color-negative"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cdn.downloads.lomography.com/downloads/color-negative-400-film-guide.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 1676359,
+      "sha256": "09640b35d0e18be6a33d82241c28ac5d522422f10e9888ad20877fcbf09f4503",
+      "pageCount": 21,
+      "normalizedTextSha256": "175a3e90179a9b35db9b2ae2e74bea0f1052344257af5b2bac2fd8171d475b1d",
+      "identityExcerpt": "2 Color Negative ISO 400 Film Guide The go-to, all-around, no-fail film favored by Lomographers all over the world, Lomography Color Negative 400 film is one of the most versatile films you will ever use. It will dazzle you with bold colors and stunning sharpness under sunny or cloudy conditions! Color Negative ISO 400 Film is available in 35 mm and 120 formats. COLOR COMPARISON These color reference images give you an indication as to what color results to expect from this film in comparison to other Lomography Color Negative Films - Lomography Color Negative ISO 100 and Lomography Color Negative ISO 800. Lomography Color Negative 400Lomography Color Negative 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This is the bit the Lab does but we encourage you to do your own de",
+      "matchesDocumentId": "lomography_color_400"
+    },
+    {
+      "url": "https://cdn.downloads.lomography.com/downloads/color-negative-800-film-guide.pdf",
+      "sourceIds": [
+        "lomo-color-800-guide"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cdn.downloads.lomography.com/downloads/color-negative-800-film-guide.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 3006775,
+      "sha256": "388305584fc1be240efd3d364d9b668efb589154c0841bcdc95644dfa59d055f",
+      "pageCount": 21,
+      "normalizedTextSha256": "7f292e85993bd608e1d710b2142a1f9d5384051ebae6180fabb1cedb9694c967",
+      "identityExcerpt": "2 Color Negative ISO 800 Film Guide To all of you plastic and multi-lensers, dusk-til-dawners and hi-speed Lomographers \u2013 we\u2019ve got you covered with Lomography Color Negative 800 film! It guarantees amazing results even in low-lighting situations. Color Negative ISO 800 Film is available in 35 mm and 120 formats. COLOR COMPARISON These color reference images give you an indication as to what color results to expect from this film in comparison to other Lomography Color Negative Films - Lomography Color Negative ISO 100 and Lomography Color Negative ISO 400. Lomography Color Negative 400Lomography Color Negative 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This is the bit the Lab does but we encourage you to do your own development at home too! This Film requires C-41 pro",
+      "matchesDocumentId": "lomography_color_800"
+    },
+    {
+      "url": "https://cdn.downloads.lomography.com/downloads/lomochrome-metropolis-film-guide.pdf",
+      "sourceIds": [
+        "lomo-metropolis-guide"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cdn.downloads.lomography.com/downloads/lomochrome-metropolis-film-guide.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 1548539,
+      "sha256": "fedf51c1bcf86c6e1b4f23f3a669340e39ed5bf5b8d5b90bca3f9ece79c01c30",
+      "pageCount": 21,
+      "normalizedTextSha256": "93de992533b2dcdae6d227728742998d3b5231e2e347fcb89104ec316366470b",
+      "identityExcerpt": "2 LomoChrome Metropolis ISO 100-400 Film Guide The color-shifting master of muted tones and popping contrast, this dynamic film is super-versatile with an extended 100-400 ISO range so you can explore those bright lights and saturated shadows. Go deep and dark in the shade then desaturated and dreamlike in the sunshine. LomoChrome Metropolis Film is available in 35 mm, 120 and 110 formats. Heads Up! This is a Color Negative Film and should be developed with the C-41 process! COLOR COMPARISON This color reference image gives you an estimated indication of what color-shifting effects to expect with this film. Lomography Color Negative 100LomoChrome Metropolis PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This film requires C-41 processing. You can develop all your Lomography fi",
+      "matchesDocumentId": "lomochrome_metropolis"
+    },
+    {
+      "url": "https://cdn.downloads.lomography.com/downloads/lomochrome-purple-film-guide.pdf",
+      "sourceIds": [
+        "lomo-purple-guide"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cdn.downloads.lomography.com/downloads/lomochrome-purple-film-guide.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 2161252,
+      "sha256": "0fb98ef8d13ae7d289f0fc7a70553a281e533e987d6fe72d186d0389b3505ec9",
+      "pageCount": 21,
+      "normalizedTextSha256": "a7f3f5643d67867fa2c9e7ad5143e959c7fdc89a32f2064252baf79da38749c1",
+      "identityExcerpt": "2 LomoChrome Purple ISO 100-400 Film Guide A delicate balance of the finest photon reactive silver halide crystals and special color compounds, this trippy emulsion yields spectacular psychedelic scenes. Use LomoChrome Purple to craft a heady blend of earthy reds, crisp plums and velvety violet notes. LomoChrome Purple Film is available in 35 mm, 120 and 110 formats. Heads Up! This is a Color Negative Film and should be developed with the C-41 process! COLOR COMPARISON This color reference image gives you an estimated indication of what color-shifting effects to expect with this film. Lomography Color Negative 100LomoChrome Purple ISO 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This film requires C-41 processing. You can develop all your Lomography films at the Online L",
+      "matchesDocumentId": "lomochrome_purple"
+    },
+    {
+      "url": "https://cdn.downloads.lomography.com/downloads/turquoise-film-guide.pdf",
+      "sourceIds": [
+        "lomo-turquoise-guide"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cdn.downloads.lomography.com/downloads/turquoise-film-guide.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 2427118,
+      "sha256": "7dc765281a9b9ef2ee01fe1997104064f93b1104227b2a9a40f7ee7354173118",
+      "pageCount": 21,
+      "normalizedTextSha256": "80ae01f469dda4ce93e6b5d97d0afb06a81439461f54812a842b3050cf1f9c79",
+      "identityExcerpt": "2 LomoChrome Turquoise ISO 100\u2013400 Film Guide LomoChrome Turquoise bathes your photos in lustrous tones \u2013 lighter colors shift into varying shades of blue from aqua to cobalt, greens turn into deep emeralds and sparkling skies turn into shimmering golds! LomoChrome Turquoise Film is available in 35 mm, 120 and 110 formats. Heads Up! This is a Color Negative Film and should be developed with the C-41 process! COLOR COMPARISON This color reference image gives you an estimated indication of what color-shifting effects to expect with this film. Lomography Color Negative 100LomoChrome Turquoise ISO 100 PHOTOGRAPHIC DEVELOPMENT This is the chemical means by which photographic film is treated after you have taken a photo to produce a negative or positive image. This film requires C-41 processing. You can develop all your Lomography films at the Online LomoLab and other photo-labs across the wor",
+      "matchesDocumentId": "lomochrome_turquoise"
+    },
+    {
+      "url": "https://cinestillfilm.com/collections/800t-filmfamily",
+      "sourceIds": [
+        "cinestill-800t"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/collections/800t-filmfamily",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 194119,
+      "sha256": "61baf87c44dab5a039f45cc409a96d8316589aeac6ef567b6298451704b19cff",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://cinestillfilm.com/collections/product-catalog",
+      "sourceIds": [
+        "cinestill-catalog"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/collections/product-catalog",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 376402,
+      "sha256": "ad5ac932bd1c82711905b12b803afa11c252396fea0b7c5e5322d4ea74672126",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://cinestillfilm.com/collections/the-400d-film-family/products/400dynamic-35mm",
+      "sourceIds": [
+        "cinestill-400d"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/collections/the-400d-film-family/products/400dynamic-35mm",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 517222,
+      "sha256": "847d0a9c95236afd3865a674a47d476fd647ec01fbb4a8b5b0b3c679f0851b3c",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://cinestillfilm.com/pages/frequently-asked-questions",
+      "sourceIds": [
+        "cinestill-faq"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/pages/frequently-asked-questions",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 142350,
+      "sha256": "5fd18da549e044a4a434530f228d84223fdc08dec0e73740d6c5c67141424a8a",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://cinestillfilm.com/products/50daylight-36exp-135-fine-grain-color-film-35mm-roll",
+      "sourceIds": [
+        "cinestill-50d"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cinestillfilm.com/products/50daylight-36exp-135-fine-grain-color-film-35mm-roll",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 665471,
+      "sha256": "b00f4f0c1496d409872b06e846ca2a10b8a7e2c3f7c9473213111f857e258017",
+      "documentLinks": [
+        "https://cdn.shopify.com/s/files/1/0339/5113/files/Cs41_Liquid_Instructions.pdf?v=1786648892"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://filmotec.de/wp-content/uploads/2023/04/Datenblatt-Wolfen-NC500.pdf",
+      "sourceIds": [
+        "wolfen-nc500"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://filmotec.de/wp-content/uploads/2023/04/Datenblatt-Wolfen-NC500.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 497370,
+      "sha256": "11689146898a7c3e101c1cd9442cceef4598afbb6636e0c1787516caf604b150",
+      "pageCount": 2,
+      "normalizedTextSha256": "08f9982dfb77b3ca41601179b008e423e256b685ec29d4b7080b72bf3d41d7e6",
+      "identityExcerpt": "InovisCoat GmbH Rheinparkallee 3 www.inoviscoat.de 40786 Monheim am Rhein kontak@inoviscoat.de Tel. +49 (0)2173 101 4410 0,01,02,03,04,0-4,0 -3,0 -2,0 -1,0 0,0 1,0Dichtelog H Fotochemische Verarbeitung Als Negativfilm nach Kodak Prozess C-41. Eine Entwicklung im ECN2 Prozess resultiert in einer entsprechend flacheren Gradation. Charakteristische Kurve WOLFEN NC500 Belichtung: Tageslicht Prozess: C-41 Densitometer:Status M",
+      "matchesDocumentId": "wolfen_nc500"
+    },
+    {
+      "url": "https://filmotec.de/wp-content/uploads/2023/08/Datenblatt-Wolfen-NC400.pdf",
+      "sourceIds": [
+        "wolfen-nc400"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://filmotec.de/wp-content/uploads/2023/08/Datenblatt-Wolfen-NC400.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 494147,
+      "sha256": "084105d1ce137388c1b1cf2c556351ef9eab156b69a49502d0406a5b27f6ba44",
+      "pageCount": 2,
+      "normalizedTextSha256": "09d122e9495f9aaab4b729a660236fc3db9886f10231d1bd912b295661633c8a",
+      "identityExcerpt": "InovisCoat GmbH Rheinparkallee 3 www.inoviscoat.de 40786 Monheim am Rhein kontakt@inoviscoat.de Tel. +49 (0)2173 101 4410 0,01,02,03,04,0-4,0 -3,0 -2,0 -1,0 0,0 1,0Dichtelog H Fotochemische Verarbeitung Als Negativfilm nach Kodak Prozess C-41 verarbeiten. Charakteristische Kurve WOLFEN NC400 Belichtung: Tageslicht Prozess: C-41 Densitometer:Status M",
+      "matchesDocumentId": "wolfen_nc400"
+    },
+    {
+      "url": "https://flicfilm.ca/film-paper/",
+      "sourceIds": [
+        "flic-film-catalog"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://flicfilm.ca/film-paper/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 216633,
+      "sha256": "05932100adf034b2357ec3f17965723eee4a6a1fd48ca4fe9335bfcaa61e0c0f",
+      "documentLinks": [
+        "https://flicfilm.ca/wp-content/uploads/2023/11/UltraPan-200-Developing-Times.pdf",
+        "https://flicfilm.ca/wp-content/uploads/2025/11/UltraPan-100-400-Developing-Times.pdf"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://ilfocolor.com/ilfocolor-film/",
+      "sourceIds": [
+        "ilfocolor-catalog"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "outcome": "source-unavailable"
+    },
+    {
+      "url": "https://ilfocolor.com/product/ilfochrome-color-reversal-film-36-exp/",
+      "sourceIds": [
+        "ilfochrome-100"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "outcome": "source-unavailable"
+    },
+    {
+      "url": "https://ilford.co.jp/photo/product/ilfochrome100/",
+      "sourceIds": [
+        "ilfochrome-japan"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://ilford.co.jp/photo/product/ilfochrome100/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 364322,
+      "sha256": "398845525e4d419f93eb27e27054656ab86c2adedc78dc9d88a2fa230745f1d8",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://ilford.co.jp/photo/product/vintagetoneplus/",
+      "sourceIds": [
+        "ilfocolor-vintage-japan"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://ilford.co.jp/photo/product/vintagetoneplus/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 364192,
+      "sha256": "3c1ad6569b22bb5b2517ec90c1c0488213577a3b9e87b8ae2058400881098bc5",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://ilford.co.jp/photo/product/vivid400/",
+      "sourceIds": [
+        "ilfocolor-vivid-japan"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://ilford.co.jp/photo/product/vivid400/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 370746,
+      "sha256": "778e71da232cf0928f9122369eab990212092078426ae69095fd717eb1546fca",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://retoproject.com/products/amber-640t-ahu-film-35mm-27exp",
+      "sourceIds": [
+        "reto-amber-640t"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://retoproject.com/products/amber-640t-ahu-film-35mm-27exp",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 150123,
+      "sha256": "d41232105a3851ef010c3194917036c4c78c3cdeda607beedd3e9077a8f03860",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://santa1000.com/santacolor-100",
+      "sourceIds": [
+        "santacolor-100"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://santa1000.com/santacolor-100",
+      "contentType": "text/html;charset=utf-8",
+      "fileSizeBytes": 150603,
+      "sha256": "adbd1675afeea5739c872a4bf8af92f26b37873876f0ab7354a4bf86e55053e1",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+      "sourceIds": [
+        "lomography-lomochrome"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 353367,
+      "sha256": "b8d2b738accff68d5d2bf716872ff63ee5f91bed51937c9e5e5ca14ff2693e57",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://shop.lomography.com/us/lomochrome-classicolor-35-mm-iso-200",
+      "sourceIds": [
+        "lomo-classicolor"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://shop.lomography.com/us/lomochrome-classicolor-35-mm-iso-200",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 327035,
+      "sha256": "733281fa59f0a393e12e4c708cdb2d6135435108143165c7d1e4eda88d6b9064",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://shop.lomography.com/us/lomochrome-color-92-sun-kissed-35-mm-iso-400",
+      "sourceIds": [
+        "lomo-sunkissed"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://shop.lomography.com/us/lomochrome-color-92-sun-kissed-35-mm-iso-400",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 380599,
+      "sha256": "6c2cb59908b0f7bef11732ba807ae16b264d6978103eb53ad332731b5c988b21",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-100",
+      "sourceIds": [
+        "lomo-color-100"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-100",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 367936,
+      "sha256": "35059f4cdbf22ed36469110ad5b1d0301a3e9e0fd3788e8a680270e0656cffaa",
+      "documentLinks": [
+        "https://cdn.downloads.lomography.com/downloads/color-negative-100-film-guide.pdf"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-800",
+      "sourceIds": [
+        "lomo-color-800"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-800",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 362210,
+      "sha256": "6d39b3e1d6fd9a7f5a2c503a082314139bd3c8cf2914a8775ab47305fe456aee",
+      "documentLinks": [
+        "https://cdn.downloads.lomography.com/downloads/color-negative-800-film-guide.pdf"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://www.adox.de/adox-color-mission/",
+      "sourceIds": [
+        "adox-color-mission"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.adox.de/adox-color-mission/",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 141560,
+      "sha256": "e29035575966acb7cd290e91a9bb99f37c42b9bb21d2cb69536b995e13afdcd2",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.candidocollective.com/frequently-asked-questions",
+      "sourceIds": [
+        "candido-faq"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.candidocollective.com/frequently-asked-questions",
+      "contentType": "text/html;charset=utf-8",
+      "fileSizeBytes": 436880,
+      "sha256": "7237b15e9cb80f55a54d6af1c7d7f299abac80d062b35163f67054da085f58da",
+      "error": "sequence item 2: expected str instance, NoneType found",
+      "outcome": "source-unavailable-or-invalid"
+    },
+    {
+      "url": "https://www.fotoimpex.de/shop/images/products/media/30945_5_PDF-Datasheet.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.fotoimpex.de/shop/images/products/media/30945_5_PDF-Datasheet.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 750381,
+      "sha256": "061d6112e9ab64b40724e772284764f67c52ab46e2a7b4dcad661fa2325a8a95",
+      "pageCount": 6,
+      "normalizedTextSha256": "4bc659e3419840e5e360636781d6f2e17e6214adbc916383391417082c542c32",
+      "identityExcerpt": "cannot resolve as much as CMS 20. Therefore this value is theoretical. The film exceeds the possible image transfer of an optical system at a focal opening of 45\u03bc. CMS 20 is the highest resolution material known on earth. Reciprocity failure: 1 Sec. + 1/2 F-Stop, 10 Sec. + 1 F-Stop, 1/1000 Sec. + 1/2 F-Stop. Resolution: At a contrast ratio of 1000: 1 = 800 Lp / mm. Base 35mm/120: Clear PET 100 micron. Base sheet film: Clear PET 130 micron. EXPOSURE INSTRUCTIONS 1) Because of the characteristics of the clear base, light can penetrate through the film lash along the perforation into the 35mm cartridge and affect the first images. Therefore, the film should be stored in a black film container before and after being exposed. Load the film in subdued light. 2) The CMS 20 PRO II has a thinner emulsion layer compared to normal B&W-films. To make sure that there is enough depth of field, we reco",
+      "matchesDocumentId": "adox-cms20-current-sheet"
+    },
+    {
+      "url": "https://www.fujifilm.com/us/en/business/professional-photography/film/provia-100f",
+      "sourceIds": [
+        "fujifilm-reversal"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.fujifilm.com/us/en/business/professional-photography/film/provia-100f",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 46156,
+      "sha256": "50c027ad9170536c341e7c21cc0d47c85c01b709c4a59f41659ff1c6e299ce6f",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-100",
+      "sourceIds": [
+        "fujifilm-velvia-100"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-100",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 47019,
+      "sha256": "14fe73b3cb6f116bc0b019780c24fad0a77bbf23a931749202bd083258bb2a55",
+      "documentLinks": [
+        "https://asset.fujifilm.com/master/americas/files/2021-07/f7ce2a06ee24255524997417a77d6f34/FNAC_Velvia-100_SDS.pdf"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-50/specifications",
+      "sourceIds": [
+        "fujifilm-velvia-50"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-50/specifications",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 44682,
+      "sha256": "68321ea09d6f7a36ce2ff734e6ab47d1f89f70132e130b0e5d312500d1a4d14b",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-200/specifications",
+      "sourceIds": [
+        "fujifilm-200"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-200/specifications",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 42942,
+      "sha256": "1b8e442c32a76d69b9bbbfc56ff5391ae8a0dba7bfda2ffc6c28e4657aee5cbd",
+      "documentLinks": [
+        "https://asset.fujifilm.com/master/americas/files/2022-02/112b0a02e409bdf6b5429648695770a4/fujifilm-200-speed-film_data-sheet.pdf"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-400/specifications",
+      "sourceIds": [
+        "fujifilm-400"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-400/specifications",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 42963,
+      "sha256": "9329c897b072880bee054bc357db60283b4056f06dd485c6f69c79a7e27aeecd",
+      "documentLinks": [
+        "https://www.ishootfujifilm.com/uploads/SUPERIA%20400%20Data%20Sheet.pdf"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1963/product/2143/?___from_store=harman_photo_uk&___store=harman_photo_brochure",
+      "sourceIds": [
+        "harman-phoenix-original"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1963/product/2143/?___from_store=harman_photo_uk&___store=harman_photo_brochure",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 138931,
+      "sha256": "a1db5ae7e36558f56279b9fcdcda35b0d0aff94edb6b2553e659950acab666eb",
+      "pageCount": 7,
+      "normalizedTextSha256": "ae967918177c7f59a7c2e623efae97acfeba7d1edde7041baedf75c8fc9903c0",
+      "identityExcerpt": "Page 2 of 7 Sep 2024 HARMAN Phoenix 200 Technical Information SPECTRAL SENSITIVITY: Wedge spectrogram to tungsten light (2856K) Film contrast HARMAN Phoenix 200 negatives are higher contrast than most conventional colour films. Some bracketing of the exposure may therefore be required to correctly capture the scene\u2019s brightness, particularly on bright days. FILTER FACTORS: HARMAN Phoenix 200 film may be used with all types of filters (e.g., Polarising or neutral density filters) in the usual way. Follow the instructions given by the filter manufacturer. MAKING LONG EXPOSURES: For exposures between 1 and 1/10 000 second, no adjustments are needed for reciprocity law failure. When exposures longer than 1 second are given, HARMAN Phoenix 200, along with other films, needs to be given more exposure than indicated by a meter. Use the graph to calculate the increased exposure time which should",
+      "matchesDocumentId": "harman_phoenix_200"
+    },
+    {
+      "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1965/product/2170/",
+      "sourceIds": [
+        "harman-red-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1965/product/2170/?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 852813,
+      "sha256": "3c7328ae9b7b1ae6561d4dc9a60543e9819ec1b5db8514f1d89cf5dec7ad5053",
+      "pageCount": 5,
+      "normalizedTextSha256": "1a08ab37569db5a98a11ee7d91983743062d961b1a3ca054555ad8db711b220a",
+      "identityExcerpt": "Page 2 of 5 June 2025 HARMAN Red - Technical Information EI 250 (-1) EI 125 (0) EI 64 (+1) HARMAN Red can be used for any photographic subject with results dependent upon ambient lighting conditions, colour palette, and exposure accuracy. Best results are typically obtained with bold dramatic subjects, strong sunlight and shadows. HARMAN Red can be easily scanned on a range of commercial scanners, as this is an experimental type of film some density and colour balance corrections will be requi red to achieve the best results . You may wish to create custom settings for our Redscale film. HARMAN Red film can easily be processed in C41/CN16 chemicals NB Please see our processing section for important information on processing HARMAN Red HARMAN Red film is coated on 0.125mm/5-mil acetate base and is available in 36 exposure ISO 125 DX coded cassettes suitable for all 35mm cameras. EXPOSURE ",
+      "matchesDocumentId": "harman_red_125"
+    },
+    {
+      "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/",
+      "sourceIds": [
+        "harman-phoenix-ii-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 216845,
+      "sha256": "f457c14b97b980dac7b12d05fa40fc397095431188576cf32cc647b9b95c4cae",
+      "pageCount": 5,
+      "normalizedTextSha256": "c5c0754ede51cbd0899b709c770619ed1b6a5b129b1c898d3e6a82c2849b36fb",
+      "identityExcerpt": "Page 2 of 5 Jul 2025 HARMAN Phoenix II Technical Information SPECTRAL SENSITIVITY: Wedge spectrogram to daylight (D55) FILTER FACTORS: HARMAN Phoenix II film may be used with all types of filters (e.g., Polarising or neutral density filters) in the usual way. Follow the instructions given by the filter manufacturer. MAKING LONG EXPOSURES: For exposures between 1 and 1/10 000 second, no adjustments are needed for reciprocity law failure. When exposures longer than 1 second are given, HARMAN Phoenix II, along with other films, needs to be given more exposure than indicated by a meter. Use the graph to calculate the increased exposure time which should be given once the metered time is known. The graph is based on the formulae Ta = Tm1.31 Ta = Adjusted Time Tm = Metered Time",
+      "matchesDocumentId": "harman_phoenix_ii_200"
+    },
+    {
+      "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1969/product/2229/",
+      "sourceIds": [
+        "harman-azure-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1969/product/2229/?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 329217,
+      "sha256": "b3be5897eabe215180077633d793973b521b182c969a8419385d3f01b9d1122b",
+      "pageCount": 6,
+      "normalizedTextSha256": "501b292efaf7eca5b7cd8ab402ed582e5f7b615eb7886b915c5314eb6597e8ab",
+      "identityExcerpt": "Page 2 of 6 B26 HARMAN Switch Azure Technical Information EXPOSURE RATING: HARMAN Switch Azure film has a speed rating of ISO 125/22\u00b0 (125ASA, 22DIN, EI 125) to daylight. The speed rating was measured using standard C41 processing and the ISO standard method. Practical evaluations have also shown that the film works best at EI 125 although can be exposed anywhere in the range of EI50 \u2013 EI200. We recommend bracketing your exposures initially to find out the best settings that work for you. SPECTRAL SENSITIVITY: Wedge spectrogram to tungsten light. FILTER FACTORS: HARMAN Switch Azure film may be used with all types of filters (e.g., Polarising or neutral density filters) in the usual way. Follow the instructions given by the filter manufacturer. MAKING LONG EXPOSURES: For exposures between 1 and 1/10 000 second, no adjustments are needed for reciprocity law failure. When exposures longer t",
+      "matchesDocumentId": "harman_switch_azure_125"
+    },
+    {
+      "url": "https://www.harmanphoto.co.uk/harman-red-125-35mm",
+      "sourceIds": [
+        "harman-red-125"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.harmanphoto.co.uk/harman-red-125-35mm?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 99559,
+      "sha256": "13e575f3497e5fe35d088dc1a15c5ccdb0ab5971d4da3eeee417f7d090ba5f3e",
+      "documentLinks": [
+        "https://www.harmanphoto.co.uk/amfile/file/download/file/1965/product/2170/"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://www.harmanphoto.co.uk/harman-switch-azure-35mm",
+      "sourceIds": [
+        "harman-switch-azure"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.harmanphoto.co.uk/harman-switch-azure-35mm?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 97253,
+      "sha256": "360ff9f38f65f930414ac7582a14f15d46e679130f498a132d970a63a3ad0bab",
+      "documentLinks": [
+        "https://www.harmanphoto.co.uk/amfile/file/download/file/1969/product/2229/"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://www.harmanphoto.co.uk/scanning-tips/",
+      "sourceIds": [
+        "harman-scanning"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.harmanphoto.co.uk/scanning-tips/?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 80316,
+      "sha256": "24b2612b14a6aa6ad7b7b136c4ae3abe6bfea476387b16ea72d6b9ee93e3a264",
+      "documentLinks": [
+        "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/",
+        "https://www.harmanphoto.co.uk/wp/wp-content/uploads/sites/3/2024/10/Phoenix-Scanning-Parameters-011024.pdf"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://www.harmanphoto.co.uk/wp/wp-content/uploads/sites/3/2024/10/Phoenix-Scanning-Parameters-011024.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.harmanphoto.co.uk/wp/wp-content/uploads/sites/3/2024/10/Phoenix-Scanning-Parameters-011024.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 56370,
+      "sha256": "aadd52fc00e293c328d99c50cc786d49d203c83c654693babee4279b3a774a68",
+      "pageCount": 3,
+      "normalizedTextSha256": "5d92d9e2367f4381af2172779eca6af773f73c8e8b13074d3e2d5ea8cab09088",
+      "identityExcerpt": "Page 2 of 3 Oct 2024 HARMAN Phoenix 200 Technical Information 2. Recommended settings Scanned as Reversal on Fuji SP3000 and inverted in Adobe Photoshop or other software. Below is an alternate method for scanning on the Fuji SP3000 but requires the use of Adobe Photoshop or other software to invert and balance the images. The results are more normalised than a direct scanning method. NB Adjusting the carrier fixed feeding value will help with frame registration when scanning in reversal mode. Photoshop invert setting (assign to action for batch processing) Auto colour will generally work best for normally exposed negatives, whilst the \u201cAutotone\u201d function works better for underexposed or tungsten lighting. For normally exposed daylight negatives; Image / Adjustments / Invert Image / Autocolour For under exposed or tungsten negatives; Image / Adjustments / Invert Image / Autotone A workfl",
+      "matchesDocumentId": "harman_phoenix_200_scanning"
+    },
+    {
+      "url": "https://www.harmantechnology.com/the-journey-continues-harman-photo-launches-harman-phoenix-ii/",
+      "sourceIds": [
+        "harman-phoenix-ii"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.harmantechnology.com/the-journey-continues-harman-photo-launches-harman-phoenix-ii/?___store=harman_brochure&___from_store=harman_uk",
+      "contentType": "text/html; charset=UTF-8",
+      "fileSizeBytes": 129857,
+      "sha256": "2caf1c70e21a6c22cc1aadedb9304d574d9c9fe13a12a1898c0ca7fbe1f9f870",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.ishootfujifilm.com/uploads/SUPERIA%20400%20Data%20Sheet.pdf",
+      "sourceIds": [
+        "fuji-400-linked-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.ishootfujifilm.com/uploads/SUPERIA%20400%20Data%20Sheet.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 538554,
+      "sha256": "7bbbf25ef56eb83a3319999d00c015e7dceb74102c8c5553f5d139337fc031a2",
+      "pageCount": 6,
+      "normalizedTextSha256": "2dbd73079fb0a2d49489c2b95345b8eb724f2645c2e85be9c327489a87c9c8b8",
+      "identityExcerpt": "N\u00ba 2 4. EXPOSURE UNDER VARIOUS LIGHT CONDITIONS Daylight Even when exposed under morning or evening twilight conditions or when color temperatures are low, no special filter use is needed as color balancing can be done during printing. Electronic Flash \u2022 Electronic flash produces light similar to daylight, so filters are not needed. However, the possibility of undesirable effects on color balance, due to various factors (the type of flash used and amount of time used, etc.) should be taken into consideration. Test exposures are recommended. \u2022 If shutter speeds slower than 1/60 second are used, light from non-flash sources, such as room lighting, may cause color imbalances. Make test exposures. \u2022 The use of a flash meter is advisable, but the following formula can also be used to obtain satisfactory lens opening. \u2022 When using an auto flash unit, the ISO film speed setting should be set to",
+      "matchesDocumentId": "fujifilm_400"
+    },
+    {
+      "url": "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
+      "sourceIds": [
+        "kodak-aerocolor-iv"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 268593,
+      "sha256": "de0bbc31dcde97f53f8a736e1e5e7becf8ead15911613936410ed2d3a5287adf",
+      "pageCount": 6,
+      "normalizedTextSha256": "2a2a5c778cc5459ec4188b1fbed9c3dbe81ee12f2f951f92c4f0bf1d74210807",
+      "identityExcerpt": "2 KODAK AEROCOLOR IV Negative Film 2460 \u2022 AS-2652 T ypical Camera Exposure A typical exposure for this film, in an aerial camera with a 2X antivignetting filter, is approximately 1\u2044750 second at f\u20445.6. This exposure is based on a solar altitude of 40 degrees, a clear day, and an aircraft altitude of 5000 feet. Reciprocity Characteristics No filter correction or exposure adjustment is required for exposure times from 1\u204410,000 second to 1\u204410 second. IMAGE STRUCTURE * Granularity values read at a net green diffuse density of 1.0 with a 48-micrometre aperture. STORAGE For consistent results, all aerial films should be stored under fairly constant conditions. Kodak aerial films are \u201cusually\u201d packaged in equilibrium with 40 to 50 percent relative humidity. High temperatures or high humidity may produce undesirable changes in the film. Color films are more seriously affected by adverse storage ",
+      "matchesDocumentId": "kodak_aerocolor_iv_2460"
+    },
+    {
+      "url": "https://www.kodak.com/content/pdfs/motion/KODAK-VERITA-200D-5206-7206-technical-information.pdf",
+      "sourceIds": [
+        "kodak-verita-200d"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/content/pdfs/motion/KODAK-VERITA-200D-5206-7206-technical-information.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 250124,
+      "sha256": "aa5bfd899003cf4a0ae5a86a33325e0eac2ed16b9fca61c8894532de1458bae2",
+      "pageCount": 5,
+      "normalizedTextSha256": "249d261a5af08e5ecc0479c7cc17d3d6e9da60dce68b54c68a9c5f4a41817924",
+      "identityExcerpt": "KODAK VERITA 200D Color Negative Film 5206 / 7206 Exposure Table-Daylight Illumination At 24 frames per second (fps), 180-degree shutter opening, use this table for average subjects that contain a combination of light, medium, and dark colors: EXPOSURE TABLE FOR DAYLIGHT Lens Aperture f/1.4 f/2 f/2.8 f/4 f/5.6 f/8 f/11 f/16 Footcandles Required 13 25 50 100 200 400 800 1600 Reciprocity Characteristics You do not need to make any filter corrections or exposure adjustments for exposure times from 1/1000 of a second to 1 second. Processing Process in Process ECN-2. Most commercial motion-picture laboratories provide a processing service for these films. See KODAK Publication No. H-24.07, Processing KODAK Color Negative Motion Picture Films, Module 7 available online at www.kodak.com/go/h24, for more information on the solution formulas and the procedure for machine processing these films. T",
+      "matchesDocumentId": "kodak_verita_200d"
+    },
+    {
+      "url": "https://www.kodak.com/content/pdfs/motion/PCN082225-AHU-Cat-Number-Changes-WW.pdf",
+      "sourceIds": [
+        "kodak-ahu-notice"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/content/pdfs/motion/PCN082225-AHU-Cat-Number-Changes-WW.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 173651,
+      "sha256": "363ffb4d9ef49b584e04dadb827c0b692c7cfdfcd2e3ae4c34f3584518319745",
+      "pageCount": 2,
+      "normalizedTextSha256": "e8bdfffaf3720d6786b2c61eaf3e6b7d08e1e7c7d8811bec0f514be7faa05ae3",
+      "identityExcerpt": "Eastman Kodak Company | 343 State Street | Rochester, NY | 14650 \uf074 Finish-to-Order (FTO) catalog number. Sold only in specific minimum order quantities or multiples of the minimum order quantities; non- returnable. FTO quantities are stated based on yield \u2013 in some cases, less than the minimum quantity may result and orders will be changed to reflect actual yield. To Order Film and Other Items in the US and Canada: Call Kodak Customer Service, Monday - Friday, 8:00 am to 5:00 pm Eastern Time: (800) 356-3259, use prompt 3, then prompt 1. Email Orders: EIAmericas@kodak.com To Order Film and Other Items in the EU: Email Orders: ei-order@kodak.com For detailed information about KODAK Motion Picture Products visit our site on the Internet at www.kodak.com/go/motion. For technical information email us at: technical.motionpicture@kodak.com \u00a9 Kodak, 2025. Kodak, Vision and the Kodak logo are tra",
+      "matchesDocumentId": "kodak_vision3_ahu_spec"
+    },
+    {
+      "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-EKTACHROME-100D-5294-7294-technical-information.pdf",
+      "sourceIds": [
+        "kodak-ektachrome-100d-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-EKTACHROME-100D-5294-7294-technical-information.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 684290,
+      "sha256": "3662edeefc00be8a0233df493e424452e7aea2d8cd672354808b64d46fa76dd6",
+      "pageCount": 4,
+      "normalizedTextSha256": "6dd239603b890e2d0bda1b9a475a06334cbcc91e68faf714514642deef468386",
+      "identityExcerpt": "KODAK EKTACHROME 100D Color Reversal Film 5294 / 7294 Color Balance These films are balanced for exposure with daylight illumination (5500K). You can also expose them with tungsten lamps with the appropriate correction filters. Light Source KODAK Filters on Camera 1 Exposure Index Daylight (5500 K) None 100 Metal Halide None 100 H.M.I. None 100 KINO FLO KF55 None 100 Tungsten (3000 K) WRATTEN2 Optical No. 80A 25 Tungsten (3200 K) WRATTEN2 Optical No. 80A 25 KINO FLO KF29 WRATTEN2 Optical No. 80A 25 KINO FLO KF32 WRATTEN2 Optical No. 80A 25 Fluorescent, Warm White WRATTEN2 CC40B & CC05C 40 Fluorescent, Cool White WRATTEN2 CC20M 80 1These are approximate corrections only. Note: Consult the manufacturer of high-intensity ultraviolet lamps for safety information on ultraviolet radiation and ozone generation. Exposure Table-Daylight Illumination At 24 frames per second (fps), 170-degree shutt",
+      "matchesDocumentId": "kodak_ektachrome_100d"
+    },
+    {
+      "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-200T-5213-7213-technical-information.pdf",
+      "sourceIds": [
+        "kodak-vision3-200t-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-200T-5213-7213-technical-information.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 705407,
+      "sha256": "6208b3938416434bb74fc628d102b59cd60cb1704510202496b46197796ec624",
+      "pageCount": 4,
+      "normalizedTextSha256": "5ed69df956f62b47b18b79a5d0cf6209dab8adb5479b93a458af6b20bdb2e79a",
+      "identityExcerpt": "KODAK VISION3 200T Color Negative Film 5213 / 7213 Light Source KODAK Filters on Camera * Exposure Index Tungsten (3000 K) None 200 Tungsten (3200 K) None 200 KINO FLO 29 KINO FLO 32 None 200 Daylight (5500 K) WRATTEN 2 Optical Filter / 85 125 Metal Halide WRATTEN 2 Optical Filter / 85 125 H.M.I. WRATTEN 2 Optical Filter / 85 125 KINO FLO 55 WRATTEN 2 Optical Filter / 85 125 Fluorescent, Warm White \u2020 CC30R + CC05M 125 Fluorescent, Cool White \u2020 CC40R 64 * These are approximate corrections only. Make final corrections during printing. \u2020 These are starting-point recommendations for trial exposures. If the kind of lamp is unknown, a KODAK WRATTEN2 Color Compensating Filter CC30R + CC20Y can be used with an exposure index (EI) of 100. Note: Consult the manufacturer of high-intensity ultraviolet lamps for safety information on ultraviolet radiation and ozone generation. Exposure Table-Tungsten",
+      "matchesDocumentId": "kodak_vision3_200t"
+    },
+    {
+      "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-250D-5207-7207-technical-information.pdf",
+      "sourceIds": [
+        "kodak-vision3-250d-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-250D-5207-7207-technical-information.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 684722,
+      "sha256": "70adb298a7aabb285d986b720e07c87c27eb2361f0925aea2b15903c08282e16",
+      "pageCount": 4,
+      "normalizedTextSha256": "3bc5f99d9ca9ee033e4a10ef392c798521fc96c959e816d0facad3a524e67b1a",
+      "identityExcerpt": "KODAK VISION3 250D Color Negative Film 5207 / 7207 Light Source KODAK Filters on Camera * Exposure Index Daylight (5500 K) None 250 Metal Halide None 250 H.M.I. None 250 KINO FLO 55 None 250 Tungsten (3000 K) WRATTEN 2 Optical Filter / 80A 64 Tungsten (3200 K) WRATTEN 2 Optical Filter / 80A 64 KINO FLO 29 KINO FLO 32 WRATTEN 2 Optical Filter / 80A 64 Fluorescent, Warm White \u2020 Color Compensating CC20M + CC05R 125 Fluorescent, Cool White \u2020 Color Compensating CC40B 100 * These are approximate corrections only. Make final corrections during printing. \u2020 These are starting-point recommendations for trial exposures. If the kind of lamp is unknown, a KODAK Color Compensating Filter CC20M + CC10B can be used with an exposure index (EI) of 125. Note: Consult the manufacturer of high-intensity ultraviolet lamps for safety information on ultraviolet radiation and ozone generation. Exposure Table-Day",
+      "matchesDocumentId": "kodak_vision3_250d"
+    },
+    {
+      "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-50D-5203-7203-technical-information.pdf",
+      "sourceIds": [
+        "kodak-vision3-50d-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-50D-5203-7203-technical-information.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 701126,
+      "sha256": "b4613661abed641671329eff3bd7d5686b268eb26b954ef1c27ea68f363caca6",
+      "pageCount": 4,
+      "normalizedTextSha256": "ac0706224e8803b7f517d22efa3e3e09e91c8bf836060ebc87d32a7fba708b1c",
+      "identityExcerpt": "KODAK VISION3 50D Color Negative Film 5203 / 7203 Light Source KODAK Filters on Camera * Exposure Index Daylight (5500 K) None 50 Metal Halide None 50 H.M.I. None 50 KINO FLO 55 None 50 Tungsten (3000 K) WRATTEN 2 Optical Filter / 80A 12 Tungsten (3200 K) WRATTEN 2 Optical Filter / 80A 12 KINO FLO 29 KINO FLO 32 WRATTEN 2 Optical Filter / 80A 12 Fluorescent, Warm White \u2020 Color Compensating CC20M + CC05R 25 Fluorescent, Cool White \u2020 Color Compensating CC40B 20 * These are approximate corrections only. Make final corrections during printing. \u2020 These are starting-point recommendations for trial exposures. If the kind of lamp is unknown, a KODAK Color Compensating Filter CC20M + CC10B can be used with an exposure index (EI) of 25. Note: Consult the manufacturer of high-intensity ultraviolet lamps for safety information on ultraviolet radiation and ozone generation. Exposure Table-Daylight Il",
+      "matchesDocumentId": "kodak_vision3_50d"
+    },
+    {
+      "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-5219-7219-technical-information.pdf",
+      "sourceIds": [
+        "kodak-vision3-500t-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-5219-7219-technical-information.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 747860,
+      "sha256": "6d037d8090373ee50d10bedfff3df14777a575dd107c50edcafc7ec5862d0972",
+      "pageCount": 4,
+      "normalizedTextSha256": "710fe3fe9d25e97b18313b8e2f3549968ea5b3285d0687eb1696c29150904c1d",
+      "identityExcerpt": "KODAK VISION3 500T Color Negative Film 5219 / 7219 Light Source KODAK Filters on Camera * Exposure Index Tungsten (3000 K) None 500 Tungsten (3200 K) None 500 KINO FLO 29 KINO FLO 32 None 500 Daylight (5500 K) WRATTEN 2 Optical Filter / 85 320 Metal Halide WRATTEN 2 Optical Filter / 85 320 H.M.I. WRATTEN 2 Optical Filter / 85 320 KINO FLO 55 WRATTEN 2 Optical Filter / 85 320 Fluorescent, Warm White \u2020 CC30R + CC05M 320 Fluorescent, Cool White \u2020 CC40R 160 * These are approximate corrections only. Make final corrections during printing. \u2020 These are starting-point recommendations for trial exposures. If the kind of lamp is unknown, a KODAK WRATTEN2 Color Compensating Filter CC30R + CC20Y can be used with an exposure index (EI) of 250. Note: Consult the manufacturer of high-intensity ultraviolet lamps for safety information on ultraviolet radiation and ozone generation. Exposure Table-Tungste",
+      "matchesDocumentId": "kodak_vision3_500t"
+    },
+    {
+      "url": "https://www.kodak.com/en/motion/product/camera-films/ektachrome/",
+      "sourceIds": [
+        "kodak-ektachrome-100d"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/motion/product/camera-films/ektachrome/",
+      "contentType": "text/html",
+      "fileSizeBytes": 75690,
+      "sha256": "32c09965cba10c323a54e3ccb3164ed68d96e6cb2e1ab582cb7154611a45df15",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.kodak.com/en/motion/products/camera-films/",
+      "sourceIds": [
+        "kodak-vision3"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/motion/products/camera-films/",
+      "contentType": "text/html",
+      "fileSizeBytes": 83293,
+      "sha256": "62e4c8d692dc654d9c5c6ef2de8b281e2eb687cbe008ceee041144cbf25d85b6",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-100-film/",
+      "sourceIds": [
+        "kodak-kodacolor-100"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-100-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 68696,
+      "sha256": "61f69cf108c5343e9ebe72137885801610062c5b101c5e2b1a86c061f97e49ef",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-200-film/",
+      "sourceIds": [
+        "kodak-kodacolor-200"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-200-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 70088,
+      "sha256": "d1a921389789d23b4583eedb4c65bea4992e0f324bc23a7dafb602678465d3de",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-160-film/",
+      "sourceIds": [
+        "kodak-ektacolor-160"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-160-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 75677,
+      "sha256": "7a9816cd4e29317090e6c8212dfa349cb73293a3dd34cec5a227e2c801ba58fc",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-400-film/",
+      "sourceIds": [
+        "kodak-ektacolor-400"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-400-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 79197,
+      "sha256": "e3222750a3998d2fc52fe0366520cd1ce6641bd2b0ce43ef439d77f6dcf04c69",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-800-film/",
+      "sourceIds": [
+        "kodak-ektacolor-800"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-800-film/",
+      "contentType": "text/html",
+      "fileSizeBytes": 75650,
+      "sha256": "5fdf302bbc5f8203a9316222af642bad553833f50f3177941c34dcbe02fb570c",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/photographers/film",
+      "sourceIds": [
+        "kodak-professional-catalog"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/photographers/film",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 38558,
+      "sha256": "743165532ed8cd8048d9c4c8c7d3f91a6d1295b9f119ae47690f92db1bba9049",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/photographers/film/color",
+      "sourceIds": [
+        "kodak-current-color"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/photographers/film/color",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 70129,
+      "sha256": "59c4c22b168e0b99f9bf5f3ac6ddee5f19031eab434caace2db542f3782c42f2",
+      "documentLinks": [],
+      "outcome": "no-pdf-linked-on-this-page"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/photographers/film/color/filme-kodak-professional-ektachrome-e100/531",
+      "sourceIds": [
+        "kodak-ektachrome-e100"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/photographers/film/color/filme-kodak-professional-ektachrome-e100/531",
+      "contentType": "text/html; charset=utf-8",
+      "fileSizeBytes": 35099,
+      "sha256": "9e372770d5022aafc0d0d8820fbe3500f9f85a8085a13c449357d3c5d62895f8",
+      "documentLinks": [
+        "https://www.kodakprofessional.com/sites/default/files/wysiwyg/E100%20FAQs%20PDF%202024.pdf",
+        "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/e4000_ektachrome_100.pdf"
+      ],
+      "outcome": "linked-documents"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4040.pdf",
+      "sourceIds": [
+        "kodak-portra-800"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4040.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 426886,
+      "sha256": "13581198dffa01c5a2a38ab87d96a73cf2e2755b6514d55c65206fe621a60b5a",
+      "pageCount": 5,
+      "normalizedTextSha256": "8180e0a00c695397f7d42982de4b56b19161fe19fd945bc13a9c2255373a7511",
+      "identityExcerpt": "2 KODAK PROFESSIONAL PORTRA 800 Film \u2022 E-4040 EXPOSURE Film Speed Use the speed numbers in the tables below with cameras or meters marked for ISO, ASA, or DIN speeds or exposure indexes (EIs). Do not change the film-speed setting when metering through a filter. Metering through filters may affect light meter accuracy; see your meter or camera manual for specific information. For critical work, make a series of test exposures. * For best results without special printing. Daylight Use the exposures in the table below for average frontlit subjects from 2 hours after sunrise to 2 hours before sunset. \u2020 Use f/8 for backlit close-up subjects. \u2021 Subject shaded from the sun but lighted by a large area of sky. Adjustments for Long and Short Exposures No filter correction or exposure compensation is required for exposures from 1\u204410,000 second to 1 second. For critical applications with longer expo",
+      "matchesDocumentId": "kodak_portra_800"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4046.pdf",
+      "sourceIds": [
+        "kodak-ektar-100-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4046.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 328465,
+      "sha256": "38a41d47ad006cd563793033f83c8f9ef6cdd3c8300695c31facfc71d368f8db",
+      "pageCount": 4,
+      "normalizedTextSha256": "a13830c87b4d010249336338bd42b406b35377e2951327ef7d3c876d9f79189c",
+      "identityExcerpt": "2 KODAK PROFESSIONAL EKTAR 100 Film \u2022 E-4046 Daylight Use the exposures in the table below for average frontlit subjects from 2 hours after sunrise to 2 hours before sunset. * Use f/5.6 for backlit close-up subjects. \u2020 Use f/8 for backlit close-up subjects. \u2021 Subject shaded from the sun but lighted by a large area of sky. Adjustments for Long and Short Exposures No filter correction or exposure compensation is required for exposures from 1\u204410,000 second to 1 second. For critical applications with longer exposure times, make tests under your conditions. Electronic Flash Use the appropriate guide number in the table below as starting-point recommendations for your equipment. Select the unit output closest to the number given by your flash manufacturer. Then find the guide number for feet or metres. T o determine the lens opening, divide the guide number by the flash-to-subject distance. If",
+      "matchesDocumentId": "kodak_ektar_100"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf",
+      "sourceIds": [
+        "kodak-portra-400-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 359671,
+      "sha256": "70b15171673c5d01505f58ace448995ad72acbe5e401d1966563a61ac0712838",
+      "pageCount": 4,
+      "normalizedTextSha256": "50c1097e0920bc0841cca70393d76a0b01ef3b758cfcc011b7dbea873960b274",
+      "identityExcerpt": "2 KODAK PROFESSIONAL PORTRA 400 Film \u2022 E-4050 Daylight Use the exposures in the table below for average frontlit subjects from 2 hours after sunrise to 2 hours before sunset. * Use f/5.6 for backlit close-up subjects. \u2021 Subject shaded from the sun but lighted by a large area of sky. Adjustments for Long and Short Exposures No filter correction or exposure compensation is required for PORTRA 400 Film for exposures from 1\u204410,000 second to 1 second. For critical applications with longer exposure times, make tests under your conditions. Electronic Flash Use the appropriate guide number in the table below as starting-point recommendations for your equipment. Select the unit output closest to the number given by your flash manufacturer. Then find the guide number for feet or metres. T o determine the lens opening, divide the guide number by the flash-to-subject distance. If negatives are consi",
+      "matchesDocumentId": "kodak_portra_400"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4051.pdf",
+      "sourceIds": [
+        "kodak-portra-160-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4051.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 344440,
+      "sha256": "1f3430cd8e1b4ad370d8bbf8c648f6f5871a9911dfd5794613e9bbf3bbf9cb82",
+      "pageCount": 4,
+      "normalizedTextSha256": "aeaa8d8b6e4d0876373f8a7b0463bf42ff52ec8a8667bd88c0ca96da2972d93f",
+      "identityExcerpt": "2 KODAK PROFESSIONAL PORTRA 160 Film \u2022 E-4051 Daylight Use the exposures in the table below for average frontlit subjects from 2 hours after sunrise to 2 hours before sunset. * Use f/5.6 for backlit close-up subjects. \u2021 Subject shaded from the sun but lighted by a large area of sky. Adjustments for Long and Short Exposures No filter correction or exposure compensation is required for PORTRA 160 Film for exposures from 1/10,000 second to i second. For critical applications with longer exposure times, make tests under your conditions. Electronic Flash Use the appropriate guide number in the table below as starting-point recommendations for your equipment. Select the unit output closest to the number given by your flash manufacturer. Then find the guide number for feet or metres. T o determine the lens opening, divide the guide number by the flash-to-subject distance. If negatives are consi",
+      "matchesDocumentId": "kodak_portra_160"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7022_Gold_200.pdf",
+      "sourceIds": [
+        "kodak-gold-200-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7022_Gold_200.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 244442,
+      "sha256": "9f19012f258b5e61be9b043c554483f01d338d0a8aff28163cb4ef6d7ddbe7df",
+      "pageCount": 5,
+      "normalizedTextSha256": "10b7aecd868addf1de00050f53283d90824cbc41279786f371713342f9a81f4c",
+      "identityExcerpt": "2 KODAK GOLD 200 Film \u2022 E-7022 Electronic Flash Use the appropriate guide numbers in the table below as a starting point for your equipment. Select the unit output closest to the number given by your flash manufacturer. Then find the guide number for feet or meters. To determine the lens opening, divide the guide number by the flash-to-subject distance. If negatives are too dark (overexposed), use a higher guide number; if they are too light (underexposed), use a lower number. * BCPS = beam candlepower seconds Fluorescent and High-Intensity Discharge Lamps For best results without special printing, use the color-correction filters in the table below as starting points when you expose this film under fluorescent and high-intensity discharge lamps. Use exposure times of 1/60 second or longer to avoid the brightness and color variations that occur during a single alternating-current cycle. ",
+      "matchesDocumentId": "kodak_gold_200"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7023_max_400.pdf",
+      "sourceIds": [
+        "kodak-ultramax-400-sheet"
+      ],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7023_max_400.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 245282,
+      "sha256": "598f44c39c2cd420554d9e7395ce7213e8bf9f1815fbf550dadaeb625826c77d",
+      "pageCount": 4,
+      "normalizedTextSha256": "d1716bff7a35dd9e4b086613253bfbd5a68edcd17290f83a9a43d4911838d8f5",
+      "identityExcerpt": "2 KODAK ULTRA MAX 400 Film \u2022 E-7023 Electronic Flash: Use the appropriate guide number in the table below as a starting point for your equipment. Select the unit output closest to the number given by your flash manufacturer. Then find the guide number for feet or metres. To determine the lens opening, divide the guide number by the flash-to-subject distance. If negatives are too dark (overexposed), use a higher guide number; if they are too light (underexposed), use a lower number. *BCPS = beam candlepower seconds Automatic Flash Units: Set ISO / ASA selector to 400. Unit Output (BCPS)* Guide Number Distance in Feet Distance in Meters 350 85 26 500 100 30 700 120 36 1000 140 42 1400 170 50 2000 200 60 2800 240 70 4000 280 85 5600 340 105 8000 400 120 Fluorescent and High-Intensity Discharge Lights For best results without special printing, use the color-correction filters in the table be",
+      "matchesDocumentId": "kodak_ultramax_400"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/e4000_ektachrome_100.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/e4000_ektachrome_100.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 188792,
+      "sha256": "d6e6fa1497c4fc16010997b1a8510d9df3b4692e34c48599c8a4338d5768fab6",
+      "pageCount": 4,
+      "normalizedTextSha256": "c49b5050507ca0679ff69297d24df651adb23fc69f062efdbd591f6b14f34e5f",
+      "identityExcerpt": "2 KODAK PROFESSIONAL EKTACHROME Film E100 \u2022 E-4000 Electronic Flash Use the appropriate guide number in the table below as a starting point for your equipment. First select the unit output closest to the number given by your flash manufacturer, then find the guide number in either English or Metric units. Calculating the Correct Aperture T o determine the recommended lens aperture (f/ number), divide the guide number by the flash-to-subject distance. That is, f/# = GN / Subject Distance. For example, if measuring in English units the flash has a Guide Number of 100, and the flash to subject distance is 9 feet, the recommended aperture setting is: f# = 100 feet / 9 feet = 11. In metric units, this would be: f/# = 30 metres / 2.75metres = 11. If transparencies are consistently too thin (overexposed), use a higher guide number; if they are too dense (underexposed), use a lower number. \u2020 BCP",
+      "matchesDocumentId": "kodak_ektachrome_e100"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4016_TMax_100.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4016_TMax_100.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 547354,
+      "sha256": "00518d7d1e296d6065f6e41ea3db999e5d8714679fb3d2b76d9a49eb207113be",
+      "pageCount": 9,
+      "normalizedTextSha256": "5b07339934f7f71751fbf61beb8930e2f040c4a5007eea2b7c49f3c98451277f",
+      "identityExcerpt": "2 KODAK PROFESSIONAL T-MAX 100 Film \u2022 F-4016 Adjustments for Long and Short Exposures At the exposure times in the table below, compensate for the reciprocity characteristics of these films by increasing the exposure as shown. Filter Corrections Increase exposure by the filter factor or the number of stops indicated when you use filters. For greatest exposure accuracy with a through-the-lens meter, take the meter reading without the filter over the lens, and then increase your exposure as shown in the table. Daylight Illumination T ungsten illumination Note: Filter factors for other Kodak black-and-white films are different. If Indicated Exposure Time Is (Seconds) Use This Lens-Aperture Adjustment OR This Adjusted Exposure Time (Seconds) 1/10,000 +1/3 stop Change Aperture 1/1,000 None None 1/100 None None 1/10 None None 1+ 1 / 3 s t o p Change Aperture 10 +1/2 stop 15 100 +1 stop 200 KOD",
+      "matchesDocumentId": "kodak-tmax-100-sheet"
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4043_TMax_400.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4043_TMax_400.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 510102,
+      "sha256": "9bd252fdcf37019dc4fb73f40f4d316b28b814190a333b28e7d6c339689c9171",
+      "pageCount": 9,
+      "normalizedTextSha256": "981c463cb7fab6eadc0bdf1faae311defcece1f08b08ab8c4e1730dd23d515b1",
+      "identityExcerpt": "2 KODAK PROFESSIONAL T-MAX 400 Film \u2022 F-4043 The developer you use to process this film affects the exposure index. Set your camera or meter (marked for ISO\u2044ASA or ISO\u2044DIN speeds) at the speed for your developer given in the table. Note: The developers and exposure indexes in bold type are the primary recommendations. Under most conditions, you\u2019ll obtain highest quality with normal exposure at the rated exposure index and normal development. For high-contrast scenes, you\u2019ll obtain highest quality if you increase exposure by one or two stops and process the film normally. If normal development produces negatives that are consistently too low in contrast, increase the development time slightly (10 to 15 percent). If negatives are too contrasty, decrease the development time slightly (10 to 15 percent). See \u201cAdjusting Film Contrast.\u201d If your negatives are too thin, increase exposure by usin",
+      "matchesDocumentId": "kodak-tmax-400-sheet"
+    }
+  ],
+  "additionalCandidates": [
+    {
+      "url": "https://asset.fujifilm.com/master/americas/files/2021-07/f7ce2a06ee24255524997417a77d6f34/FNAC_Velvia-100_SDS.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://asset.fujifilm.com/master/americas/files/2021-07/f7ce2a06ee24255524997417a77d6f34/FNAC_Velvia-100_SDS.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 133424,
+      "sha256": "7562c27c4fec9188568be430d39e562c0974123d511122296a9f6f2a7cd26526",
+      "pageCount": 9,
+      "normalizedTextSha256": "2cca46d030ff1c278f857502d1ac9c6238938b5b59a9a025497af9ad01340913",
+      "identityExcerpt": "_____________________________________________________________________________________________ - FUJICHROME Velvia 100 Professional [RVP100] Revision Date 28-Jun-2021 2. HAZARDS IDENTIFICATION Classification Not a dangerous substance or mixture according to the Globally Harmonized System (GHS). GHS Label elements, including precautionary statements Not classified Precautionary Statements PreventionNot applicable ResponseNot applicable StorageNot applicable DisposalNot applicable Hazards not otherwise classified (HNOC)Not classified 3. COMPOSITION/INFORMATION ON INGREDIENTS Chemical name CAS No Weight-% Cellulose triacetate 9012-09-3 65-85% Gelatin 9000-70-8 7-13% Additives Proprietary 3-7% Silver halides (unprocessed film) Proprietary 3-7% Phenol, isopropylated, phosphate [PIP (3:1)] 68937-41-7 <0.0003 *The exact percentage (concentration) of composition has been withheld as a trade secre",
+      "matchesDocumentId": null,
+      "reviewRequired": "Check film, speed, generation, process and publisher; never infer identity from the URL or filename.",
+      "reviewDecision": "Not a matching datasheet for a missing catalog film; not promoted to a film download."
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0339/5113/files/Cs41_Liquid_Instructions.pdf?v=1786648892",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://cdn.shopify.com/s/files/1/0339/5113/files/Cs41_Liquid_Instructions.pdf?v=1786648892",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 262870,
+      "sha256": "32dad669dd7972647362e43b87f28c9062e59efd97921cffbde25e18e4f86a43",
+      "pageCount": 2,
+      "normalizedTextSha256": "dd06d00ca6cf070ab2e5d0abc971b486c177b4cad1f1e7a3fb81d8c33c1c5ee9",
+      "identityExcerpt": "Mixing Chemicals\u2020 Developer \u2022 Place the recommended amount of water* into a clean glass or plastic container. \u2022 While circulating, add the contents of the bottle marked Developer Part A . Mix well. \u2022 While circulating, add the contents of the bottle marked Developer Part B . Mix well. \u2022 While circulating, add the contents of the bottle marked \u2022 Use a clean plastic stir stick or the TCS-1000 to circulate the liquid. Developer Part C . Mix well. *Water Temperature: 120\u00baF (49\u00baC) Blix \u2022 Place the recommended amount of water* into a clean glass or plastic container. \u2022 While circulating, add the contents of the bottle marked Blix Part A . Mix well. \u2022 While circulating, add the contents of the bottle marked Blix Part B . Mix well. \u2022 While circulating, add the contents of the bottle marked Blix Part C . Mix well. *Water Temperature: 125\u00baF (51.7\u00baC) \u2022 Use a clean plastic stir stick or the TCS-1000",
+      "matchesDocumentId": null,
+      "reviewRequired": "Check film, speed, generation, process and publisher; never infer identity from the URL or filename.",
+      "reviewDecision": "Not a matching datasheet for a missing catalog film; not promoted to a film download."
+    },
+    {
+      "url": "https://flicfilm.ca/wp-content/uploads/2023/11/UltraPan-200-Developing-Times.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://flicfilm.ca/wp-content/uploads/2023/11/UltraPan-200-Developing-Times.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 53221,
+      "sha256": "1ff2a21b411b11a428921ca77a8b3725d5de551f2a3556e34d5d9fcd52816b1b",
+      "pageCount": 1,
+      "normalizedTextSha256": "e42f981efafba4dad9ef61a030c2d7d181a891a91f364052a388e6663632c11f",
+      "identityExcerpt": "FLIC FILM ULTRAPAN 200 DEVELOPING TIMES DEVELOPER DILUTION TIME TEMPERATURE BLACK/WHITE & GREEN Stock 10 20C D-76/Classic MQ Stock 5-6 20C D-76/Classic MQ 1+1 8-9 20C D-76/Classic MQ 1+3 12-13 20C HC-110 B 3.5 20C HC-110 E 5.5 20C HC-110 H 9 20C ID-11 Stock 5-6 20C ID-11 1+1 8-9 20C ID-11 1+3 12-13 20C Ilfosol 3 1+14 6 20C Rodinal 1+25 3.5 20C Rodinal 1+50 8-10 20C Rodinal 1+100 18 20C Xtol Stock 6 20C Xtol 1+1 8.5 20C",
+      "matchesDocumentId": null,
+      "reviewRequired": "Check film, speed, generation, process and publisher; never infer identity from the URL or filename.",
+      "reviewDecision": "Not a matching datasheet for a missing catalog film; not promoted to a film download."
+    },
+    {
+      "url": "https://flicfilm.ca/wp-content/uploads/2025/11/UltraPan-100-400-Developing-Times.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://flicfilm.ca/wp-content/uploads/2025/11/UltraPan-100-400-Developing-Times.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 120383,
+      "sha256": "c006588131dc80ad9c1168c287c1ef6db59b412ca6c1b87a3839e865fce1e473",
+      "pageCount": 1,
+      "normalizedTextSha256": "74c137756201e20d1e606ffd91cb7e5bcb9166ca74023dff5ee8228699166eb6",
+      "identityExcerpt": "Sheet1 Page 1 Developer Dilution Time Temperature Stock 6-7 20c 1+1 10 20c Stock 11.75 20c ID-11 Stock 6-7 20c 1+9 5 20c 1+14 7.5 20c HC-110 B 6 20c HC-110 F 12 20c HC-110 H 9 20c 1+50 8-9 20c 1+100 18 20c Stock 5-6 20c 1+1 8 20c Developer Dilution Time Temperature Stock 7-8 20c 1+1 20c Stock 11-12 13.5 20c ID-11 Stock 7-8 20c ID-11 1+1 11-12 1+9 8.5 20c HC-110 B 7 20c HC-110 H 13 20c 1+50 11.75 20c 1+100 30 20c Stock 7 20c 1+1 9.5 20c UltraPan 100 Developing times D76/Flic Classic MQ D76/Flic Classic MQ Flic B/W & Green Ilfosol 3 Ilfosol 3 Rodinal Rodinal Xtol Xtol UltraPan 400 Developing times D76/Flic Classic MQ D76/Flic Classic MQ Flic B/W & Green Ilfosol 3 Rodinal Rodinal Xtol Xtol",
+      "matchesDocumentId": null,
+      "reviewRequired": "Check film, speed, generation, process and publisher; never infer identity from the URL or filename.",
+      "reviewDecision": "Not a matching datasheet for a missing catalog film; not promoted to a film download."
+    },
+    {
+      "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/E100%20FAQs%20PDF%202024.pdf",
+      "sourceIds": [],
+      "checkedAt": "2026-10-02T22:05:32.638825+00:00",
+      "status": 200,
+      "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/E100%20FAQs%20PDF%202024.pdf",
+      "contentType": "application/pdf",
+      "fileSizeBytes": 41048,
+      "sha256": "99e8575764ed4ce5b2bee57b0adfd15408789cf8e827307bac2a2ad7c91c0f6e",
+      "pageCount": 2,
+      "normalizedTextSha256": "7e7f3b4e47b7b8b83abae6999f4de3a1c953874f561a43922d52631f69d98730",
+      "identityExcerpt": "Confidential Q. What are the process requirements for E100 film? A. Process this film in E-6 chemistry. Q. Is there anything I need to know about scanning E100 film? A. The key point is to use a transmission scanner, not a reflective scanner. Beyond that, use the color reversal / slide film scanner setting. The dye sets used in new E100 are no different than those found in older EKTACHROME films, so existing scanner terms will work fine. \u00a9 2023 Kodak Alaris Inc. The Kodak, Kodak Professional, ESTAR, and Ektachrome Trademarks are used under license from Eastman Kodak Company",
+      "matchesDocumentId": null,
+      "reviewRequired": "Check film, speed, generation, process and publisher; never infer identity from the URL or filename.",
+      "reviewDecision": "Not a matching datasheet for a missing catalog film; not promoted to a film download."
+    }
+  ],
+  "scope": "Catalog specification sources and all 41 registered document URLs. Extensionless camera-manual links excluded. Manufacturer index also checked for exact product names.",
+  "warning": "Unavailable pages and pages with no links are not proof of document nonexistence."
+}

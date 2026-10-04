@@ -7,7 +7,8 @@ export type { Language } from './translations';
 // Get initial language from localStorage or browser preference
 function getInitialLanguage(): Language {
     if (browser) {
-        const stored = localStorage.getItem('language') as Language;
+        let stored: Language | null = null;
+        try { stored = localStorage.getItem('language') as Language; } catch {}
         if (stored && ['en', 'es', 'fr'].includes(stored)) {
             return stored;
         }
@@ -26,7 +27,8 @@ export const language = writable<Language>(getInitialLanguage());
 // Persist language changes to localStorage
 if (browser) {
     language.subscribe((value) => {
-        localStorage.setItem('language', value);
+        try { localStorage.setItem('language', value); } catch {}
+        document.documentElement.lang = value;
     });
 }
 

@@ -1,0 +1,2753 @@
+{
+  "checkedAt": "2026-10-02",
+  "scope": "60 current site catalog entries; T-MAX 400 from repository photos/FilmBench and article-only films are separately listed in published-resolving-power.json.",
+  "cameraEquivalencePolicy": "The user-supplied formula is implemented as labeled calculated megapixel equivalents in calculation-inputs.json. The separate equivalentCameraMegapixels field is reserved for an independently established camera-system comparison and does not limit the calculated equivalents.",
+  "summary": {
+    "catalogFilms": 60,
+    "mappedSiteDownloads": 40,
+    "documentKinds": {
+      "product-page-or-identity-only": 20,
+      "technical-data": 29,
+      "historical-manufacturer-sheet": 1,
+      "product-guide": 6,
+      "family-guide": 2,
+      "underlying-stock-reference": 2
+    },
+    "resolutionEvidence": {
+      "no-quantitative-resolution-located": 38,
+      "approximate-MTF50-from-manufacturer-curve": 12,
+      "published-resolving-power": 8,
+      "underlying-stock-MTF-only": 2
+    },
+    "calculationReadiness": {
+      "matching-PDF-not-available": 20,
+      "ready-MTF50": 12,
+      "PDF-lacks-spatial-resolution-input": 18,
+      "ready-published-resolving-power": 8,
+      "ready-base-stock-proxy": 2
+    },
+    "catalogMTF50Inputs": 18
+  },
+  "films": [
+    {
+      "filmId": "cinestill_50d",
+      "name": "CineStill 50D",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "cinestill-catalog",
+          "title": "CineStill Color Film",
+          "url": "https://cinestillfilm.com/collections/product-catalog",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "cinestill-50d",
+          "title": "CineStill 50D product and processing guidance",
+          "url": "https://cinestillfilm.com/products/50daylight-36exp-135-fine-grain-color-film-35mm-roll",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "cinestill-faq",
+          "title": "CineStill technical FAQ",
+          "url": "https://cinestillfilm.com/pages/frequently-asked-questions",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "cinestill-resource-downloads",
+          "title": "CineStill manufacturer resource and technical-download index",
+          "url": "https://cinestill.film/pages/resources",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current CineStill product page and FAQ describe its own preparation/process. Do not equate this C-41 retail stock with a Kodak ECN-2 base-film MTF.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_ektar_100",
+      "name": "Kodak Ektar 100",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "sheet"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK PROFESSIONAL EKTAR 100 Film Technical Data",
+          "publisher": "Kodak Alaris",
+          "publicationCode": "E-4046",
+          "repositoryPath": "static/datasheets/kodak_ektar_100.pdf",
+          "sourceUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4046.pdf",
+          "bytes": 328465,
+          "sha256": "38a41d47ad006cd563793033f83c8f9ef6cdd3c8300695c31facfc71d368f8db",
+          "pageCount": 4,
+          "scopeNote": "Official technical data highlighting ultra-fine grain, high saturation, and characteristic curves."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-professional-catalog",
+          "title": "KODAK Professional Film Catalog",
+          "url": "https://www.kodakprofessional.com/photographers/film",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-ektar-100-sheet",
+          "title": "EKTAR 100 technical data E-4046",
+          "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4046.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-current-color",
+          "title": "KODAK Professional color film catalog",
+          "url": "https://www.kodakprofessional.com/photographers/film/color",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_ektar_100-mtf50"
+      ]
+    },
+    {
+      "filmId": "film_onehundred_100",
+      "name": "Film Onehundred 100",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "hundred-film-product",
+          "title": "1Hundred Film product specifications and shooting guidance",
+          "url": "https://hundred.film/onehundredfilm",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        },
+        {
+          "sourceId": "hundred-film-home",
+          "title": "Hundred Film respooling and product FAQ",
+          "url": "https://hundred.film/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Supplier/product identity resolved as Hundred Film 1Hundred: official branding matches the repository image, and product/FAQ pages describe the stock. No downloadable film PDF located. North American emulsion origin and retailer Aerocolor claims do not establish a named base stock.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_pro_image_100",
+      "name": "Kodak Pro Image 100",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "historical-manufacturer-sheet",
+      "documents": [
+        {
+          "kind": "historical-manufacturer-sheet",
+          "title": "KODAK PROFESSIONAL PRO IMAGE 100 Film Technical Data (historical mirror)",
+          "publisher": "Eastman Kodak Company",
+          "publicationCode": "E-4L",
+          "repositoryPath": "static/datasheets/kodak_pro_image_100.pdf",
+          "sourceUrl": "https://analogfilm.space/assets/kodak-proimage-100.n3IH3y40.pdf",
+          "bytes": 50830,
+          "sha256": "f2d1a1faa32bbbc96ab4f69ffa5ee7d99f8bc554392dcec42f715fb934d92700",
+          "pageCount": 4,
+          "scopeNote": "Manufacturer-authored July 1997 sheet retrieved from a third-party archive. Historical guidance; does not prove the present coating is unchanged. No MTF or numeric resolving-power specification located."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-professional-catalog",
+          "title": "KODAK Professional Film Catalog",
+          "url": "https://www.kodakprofessional.com/photographers/film",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-proimage-archive",
+          "title": "KODAK PROFESSIONAL PRO IMAGE 100 Film Technical Data (historical mirror)",
+          "url": "https://analogfilm.space/assets/kodak-proimage-100.n3IH3y40.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "July 1997 manufacturer sheet is available from a mirror. Historical guidance only; PGI is not resolution.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_portra_160",
+      "name": "Kodak Portra 160",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "sheet"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK PROFESSIONAL PORTRA 160 Film Technical Data",
+          "publisher": "Kodak Alaris",
+          "publicationCode": "E-4051",
+          "repositoryPath": "static/datasheets/kodak_portra_160.pdf",
+          "sourceUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4051.pdf",
+          "bytes": 344440,
+          "sha256": "1f3430cd8e1b4ad370d8bbf8c648f6f5871a9911dfd5794613e9bbf3bbf9cb82",
+          "pageCount": 4,
+          "scopeNote": "Official technical data covering exposure, processing, sensitometric curves, and spectral response."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-professional-catalog",
+          "title": "KODAK Professional Film Catalog",
+          "url": "https://www.kodakprofessional.com/photographers/film",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-portra-160-sheet",
+          "title": "PORTRA 160 technical data E-4051",
+          "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4051.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_portra_160-mtf50"
+      ]
+    },
+    {
+      "filmId": "kodak_colorplus_200",
+      "name": "Kodak ColorPlus 200",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "kodak-professional-catalog",
+          "title": "KODAK Professional Film Catalog",
+          "url": "https://www.kodakprofessional.com/photographers/film",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-film-resource-index",
+          "title": "Kodak Alaris professional film technical-publication index",
+          "url": "https://www.kodakprofessional.com/photographers/resources",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Kodak catalog documents ColorPlus 200. A stock-specific technical PDF with MTF or resolving power was not located. Gold and historical Kodacolor VR are not substitutes.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_gold_200",
+      "name": "Kodak Gold 200",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK GOLD 200 Film Technical Data",
+          "publisher": "Kodak Alaris",
+          "publicationCode": "E-7022",
+          "repositoryPath": "static/datasheets/kodak_gold_200.pdf",
+          "sourceUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7022_Gold_200.pdf",
+          "bytes": 244442,
+          "sha256": "9f19012f258b5e61be9b043c554483f01d338d0a8aff28163cb4ef6d7ddbe7df",
+          "pageCount": 5,
+          "scopeNote": "Official technical data covering exposure latitude, storage, processing, and sensitometric curves."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-professional-catalog",
+          "title": "KODAK Professional Film Catalog",
+          "url": "https://www.kodakprofessional.com/photographers/film",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-gold-200-sheet",
+          "title": "GOLD 200 technical data E-7022",
+          "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7022_Gold_200.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Print Grain Index and sensitometric curves are supplied; neither is a spatial-resolution number.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "fujifilm_200",
+      "name": "Fujifilm 200",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "FUJIFILM 200 Data Sheet",
+          "publisher": "Fujifilm Corporation",
+          "publicationCode": "AF3-0261E",
+          "repositoryPath": "static/datasheets/fujifilm_200.pdf",
+          "sourceUrl": "https://asset.fujifilm.com/master/americas/files/2022-02/112b0a02e409bdf6b5429648695770a4/fujifilm-200-speed-film_data-sheet.pdf",
+          "bytes": 537460,
+          "sha256": "afd2ef317d21e119545b4401f10b6438312f61dcab82e28ee609724a8b0dcc02",
+          "pageCount": 5,
+          "scopeNote": "February 2022 product-specific sheet. Current US page separately specifies 125 lines/mm at 1000:1. No low-contrast number transferred from historical C200."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "fujifilm-200",
+          "title": "FUJIFILM 200 Specifications",
+          "url": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-200/specifications",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "fujifilm-200-sheet",
+          "title": "FUJIFILM 200 Data Sheet",
+          "url": "https://asset.fujifilm.com/master/americas/files/2022-02/112b0a02e409bdf6b5429648695770a4/fujifilm-200-speed-film_data-sheet.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "published-resolving-power",
+      "resolutionRecords": [
+        "published-resolving-power.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current US specification page publishes 125 lines/mm at 1000:1; stock-specific sheet retrieved. No low-contrast figure borrowed from older C200/Superia.",
+      "calculationStatus": "ready-published-resolving-power",
+      "calculatedMegapixelEquivalentInputIds": [
+        "fujifilm_200-target-1000-1"
+      ]
+    },
+    {
+      "filmId": "harman_phoenix_200",
+      "name": "Harman Phoenix 200",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "HARMAN Phoenix 200 Technical Data Sheet",
+          "publisher": "HARMAN Technology",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/harman_phoenix_200.pdf",
+          "sourceUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1963/product/2143/?___from_store=harman_photo_uk&___store=harman_photo_brochure",
+          "bytes": 138931,
+          "sha256": "a1db5ae7e36558f56279b9fcdcda35b0d0aff94edb6b2553e659950acab666eb",
+          "pageCount": 7,
+          "scopeNote": "Official technical data sheet for the first-generation experimental Phoenix emulsion, covering ISO range and reciprocity.",
+          "revision": "September 2024"
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "harman-phoenix-ii",
+          "title": "HARMAN PHOTO launches Phoenix II",
+          "url": "https://www.harmantechnology.com/the-journey-continues-harman-photo-launches-harman-phoenix-ii/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "harman-phoenix-original",
+          "title": "Original PHOENIX 200 technical data",
+          "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1963/product/2143/?___from_store=harman_photo_uk&___store=harman_photo_brochure",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "harman-scanning",
+          "title": "HARMAN color-film scanning guidance",
+          "url": "https://www.harmanphoto.co.uk/scanning-tips/",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Original Phoenix sheet is distinct from Phoenix II. No quantitative sharpness or MTF found.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_portra_400",
+      "name": "Kodak Portra 400",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "sheet"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK PROFESSIONAL PORTRA 400 Film Technical Data",
+          "publisher": "Kodak Alaris",
+          "publicationCode": "E-4050",
+          "repositoryPath": "static/datasheets/kodak_portra_400.pdf",
+          "sourceUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf",
+          "bytes": 359671,
+          "sha256": "70b15171673c5d01505f58ace448995ad72acbe5e401d1966563a61ac0712838",
+          "pageCount": 4,
+          "scopeNote": "Official technical data covering exposure, processing, sensitometric curves, and spectral sensitivity."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-professional-catalog",
+          "title": "KODAK Professional Film Catalog",
+          "url": "https://www.kodakprofessional.com/photographers/film",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-portra-400-sheet",
+          "title": "PORTRA 400 technical data E-4050",
+          "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_portra_400-mtf50"
+      ]
+    },
+    {
+      "filmId": "kodak_ultramax_400",
+      "name": "Kodak UltraMax 400",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK ULTRAMAX 400 Film Technical Data",
+          "publisher": "Kodak Alaris",
+          "publicationCode": "E-7023",
+          "repositoryPath": "static/datasheets/kodak_ultramax_400.pdf",
+          "sourceUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7023_max_400.pdf",
+          "bytes": 245282,
+          "sha256": "598f44c39c2cd420554d9e7395ce7213e8bf9f1815fbf550dadaeb625826c77d",
+          "pageCount": 4,
+          "scopeNote": "Official technical data covering versatile daylight speed, flash range, and processing."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-professional-catalog",
+          "title": "KODAK Professional Film Catalog",
+          "url": "https://www.kodakprofessional.com/photographers/film",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-ultramax-400-sheet",
+          "title": "ULTRAMAX 400 technical data E-7023",
+          "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7023_max_400.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Print Grain Index and sensitometric curves are supplied; neither is a spatial-resolution number.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "lomography_color_400",
+      "name": "Lomography Color Negative 400",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "product-guide",
+      "documents": [
+        {
+          "kind": "product-guide",
+          "title": "Lomography Color Negative 400 Film Guide",
+          "publisher": "Lomography",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/lomography_color_400.pdf",
+          "sourceUrl": "https://cdn.downloads.lomography.com/downloads/color-negative-400-film-guide.pdf",
+          "bytes": 1676359,
+          "sha256": "09640b35d0e18be6a33d82241c28ac5d522422f10e9888ad20877fcbf09f4503",
+          "pageCount": 21,
+          "scopeNote": "Manufacturer product guide detailing daylight/flash exposure, push processing, and characteristic look."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "lomography-color-negative",
+          "title": "Lomography Color Negative 400 Film Guide",
+          "url": "https://cdn.downloads.lomography.com/downloads/color-negative-400-film-guide.pdf",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Manufacturer guidance retrieved; no quantitative spatial resolution located.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "lomochrome_color_92",
+      "name": "LomoChrome Color \u201992",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "110"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "lomography-lomochrome",
+          "title": "LomoChrome Films",
+          "url": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "lomography-download-index",
+          "title": "Lomography official downloadable manuals and film guides",
+          "url": "https://cdn.downloads.lomography.com/downloads/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        },
+        {
+          "sourceId": "lomochrome-92-official-guide",
+          "title": "Lomography guide to original Color 92 and Sun-kissed film",
+          "url": "https://www.lomography.com/magazine/355137-guide-to-lomography-s-color-shifting-film-stocks-lomochrome-color-92",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Product/family page retrieved; a generation-specific technical sheet with numeric resolution or MTF was not located.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "candido_800t",
+      "name": "Candido 800T",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "family-guide",
+      "documents": [
+        {
+          "kind": "family-guide",
+          "title": "Candido 800 Reserve \u2014 C-41 Technical Data Sheet (current version reference)",
+          "publisher": "Candido",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/candido_800_reserve_c41.pdf",
+          "sourceUrl": "https://www.candidocollective.com/s/Candido-800-Reserve-C-41-Technical-Data-Sheet.pdf",
+          "bytes": 86717,
+          "sha256": "c652ed1e4233a59ed855f1c0316af92b4762f2347ec920679a130646322f4f4f",
+          "pageCount": 3,
+          "scopeNote": "Current Candido 800 Reserve C-41 technical sheet, with a separate ECN-2 sheet in supplemental downloads. Current-version reference: same coating generation as the earlier tested Candido 800T is unconfirmed. No spatial MTF or resolving-power value appears in either sheet.",
+          "revision": null
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "candido-faq",
+          "title": "Candido manufacturing and processing FAQ",
+          "url": "https://www.candidocollective.com/frequently-asked-questions",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "candido-800-reserve-product",
+          "title": "Candido 800 Reserve product and technical-sheet download hub",
+          "url": "https://www.candidocollective.com/products/candido-800-reserve-colour-film",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        },
+        {
+          "sourceId": "candido-800-reserve-c41-sheet",
+          "title": "Candido 800 Reserve \u2014 C-41 Technical Data Sheet (current version reference)",
+          "url": "https://www.candidocollective.com/s/Candido-800-Reserve-C-41-Technical-Data-Sheet.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        },
+        {
+          "sourceId": "candido-800-reserve-ecn2-sheet",
+          "title": "Candido 800 Reserve \u2014 ECN-2 Technical Data Sheet (current version reference)",
+          "url": "https://www.candidocollective.com/s/Candido-800-Reserve-ECN-2-Technical-Data-Sheet.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current Candido 800 Reserve C-41 technical sheet, with a separate ECN-2 sheet in supplemental downloads. Current-version reference: same coating generation as the earlier tested Candido 800T is unconfirmed. No spatial MTF or resolving-power value appears in either sheet.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_portra_800",
+      "name": "Kodak Portra 800",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK PROFESSIONAL PORTRA 800 Film Technical Data",
+          "publisher": "Kodak Alaris",
+          "publicationCode": "E-4040",
+          "repositoryPath": "static/datasheets/kodak_portra_800.pdf",
+          "sourceUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4040.pdf",
+          "bytes": 426886,
+          "sha256": "13581198dffa01c5a2a38ab87d96a73cf2e2755b6514d55c65206fe621a60b5a",
+          "pageCount": 5,
+          "scopeNote": "Official technical data covering exposure, push processing, sensitometry, and spectral dye density."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-portra-800",
+          "title": "KODAK PROFESSIONAL PORTRA 800 Film",
+          "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4040.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_portra_800-mtf50"
+      ]
+    },
+    {
+      "filmId": "cinestill_400d",
+      "name": "CineStill 400Dynamic",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "4\u00d75"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "cinestill-400d",
+          "title": "400Dynamic Versatile Color Negative Film",
+          "url": "https://cinestillfilm.com/collections/the-400d-film-family/products/400dynamic-35mm",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "cinestill-resource-downloads",
+          "title": "CineStill manufacturer resource and technical-download index",
+          "url": "https://cinestill.film/pages/resources",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current CineStill product page and FAQ describe its own preparation/process. Do not equate this C-41 retail stock with a Kodak ECN-2 base-film MTF.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "fujifilm_400",
+      "name": "Fujifilm 400",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "FUJIFILM 400 Color Negative Film Data Sheet",
+          "publisher": "Fujifilm Corporation",
+          "publicationCode": "AF3-0262E",
+          "repositoryPath": "static/datasheets/fujifilm_400.pdf",
+          "sourceUrl": "https://www.ishootfujifilm.com/uploads/SUPERIA%20400%20Data%20Sheet.pdf",
+          "bytes": 538554,
+          "sha256": "7bbbf25ef56eb83a3319999d00c015e7dceb74102c8c5553f5d139337fc031a2",
+          "pageCount": 6,
+          "scopeNote": "Current Fujifilm US specification page links this document. Despite the download filename mentioning SUPERIA, its cover identifies FUJIFILM 400. No historical Superia low-contrast value transferred."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "fujifilm-400",
+          "title": "FUJIFILM 400 Specifications",
+          "url": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-400/specifications",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "fuji-400-linked-sheet",
+          "title": "FUJIFILM 400 Color Negative Film Data Sheet",
+          "url": "https://www.ishootfujifilm.com/uploads/SUPERIA%20400%20Data%20Sheet.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "published-resolving-power",
+      "resolutionRecords": [
+        "published-resolving-power.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current US specification page publishes 125 lines/mm at 1000:1; stock-specific sheet retrieved. No low-contrast figure borrowed from older C200/Superia.",
+      "calculationStatus": "ready-published-resolving-power",
+      "calculatedMegapixelEquivalentInputIds": [
+        "fujifilm_400-target-1000-1"
+      ]
+    },
+    {
+      "filmId": "harman_phoenix_ii_200",
+      "name": "Harman Phoenix II 200",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "HARMAN Phoenix II Data Sheet",
+          "publisher": "HARMAN Technology",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/harman_phoenix_ii_200.pdf",
+          "sourceUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/",
+          "bytes": 216845,
+          "sha256": "f457c14b97b980dac7b12d05fa40fc397095431188576cf32cc647b9b95c4cae",
+          "pageCount": 5,
+          "scopeNote": "Manufacturer-linked July 2025 Phoenix II sheet; distinct from original Phoenix. No numeric resolving-power or MTF specification located.",
+          "revision": "July 2025"
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "harman-phoenix-ii",
+          "title": "HARMAN PHOTO launches Phoenix II",
+          "url": "https://www.harmantechnology.com/the-journey-continues-harman-photo-launches-harman-phoenix-ii/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "harman-phoenix-ii-sheet",
+          "title": "HARMAN Phoenix II Data Sheet",
+          "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Improvement claims and characteristic curves are not numeric resolving-power measurements.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "harman_red_125",
+      "name": "Harman Red 125",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "HARMAN Red 125 Technical Data Sheet",
+          "publisher": "HARMAN Technology",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/harman_red_125.pdf",
+          "sourceUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1965/product/2170/",
+          "bytes": 852813,
+          "sha256": "3c7328ae9b7b1ae6561d4dc9a60543e9819ec1b5db8514f1d89cf5dec7ad5053",
+          "pageCount": 5,
+          "scopeNote": "Official technical datasheet covering redscale exposure range, creative contrast, and C-41 processing.",
+          "revision": "June 2025"
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "harman-red-125",
+          "title": "HARMAN Red 125",
+          "url": "https://www.harmanphoto.co.uk/harman-red-125-35mm",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "harman-red-sheet",
+          "title": "RED 125 technical data",
+          "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1965/product/2170/",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Redscale exposure/processing guidance; altered orientation does not justify importing normal Phoenix resolution.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "harman_switch_azure_125",
+      "name": "Harman Switch Azure 125",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "HARMAN Switch Azure 125 Data Sheet",
+          "publisher": "HARMAN Technology",
+          "publicationCode": "B26",
+          "repositoryPath": "static/datasheets/harman_switch_azure_125.pdf",
+          "sourceUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1969/product/2229/",
+          "bytes": 329217,
+          "sha256": "b3be5897eabe215180077633d793973b521b182c969a8419385d3f01b9d1122b",
+          "pageCount": 6,
+          "scopeNote": "Official technical datasheet covering false-color experimental shift characteristics and exposure behavior."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "harman-switch-azure",
+          "title": "HARMAN Switch Azure",
+          "url": "https://www.harmanphoto.co.uk/harman-switch-azure-35mm",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "harman-azure-sheet",
+          "title": "SWITCH AZURE 125 technical data",
+          "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1969/product/2229/",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "False-color processing guidance; spectral and characteristic curves are not spatial MTF.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_ektachrome_e100",
+      "name": "Kodak Ektachrome E100",
+      "process": "E-6",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "sheet"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK PROFESSIONAL EKTACHROME Film E100 Technical Data",
+          "publisher": "Kodak Alaris",
+          "publicationCode": "E-4000",
+          "repositoryPath": "static/datasheets/kodak_ektachrome_e100.pdf",
+          "sourceUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/e4000_ektachrome_100.pdf",
+          "bytes": 188792,
+          "sha256": "d6e6fa1497c4fc16010997b1a8510d9df3b4692e34c48599c8a4338d5768fab6",
+          "pageCount": 4,
+          "scopeNote": "Official reversal film technical data covering Process E-6, neutral color scale, and MTF curves."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-ektachrome-e100",
+          "title": "KODAK PROFESSIONAL EKTACHROME Film E100",
+          "url": "https://www.kodakprofessional.com/photographers/film/color/filme-kodak-professional-ektachrome-e100/531",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "mtf-estimates.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_ektachrome_e100-mtf50",
+        "kodak_ektachrome_e100-mtf10"
+      ]
+    },
+    {
+      "filmId": "fujichrome_provia_100f",
+      "name": "Fujichrome Provia 100F",
+      "process": "E-6",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "sheet"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "FUJICHROME Provia 100F Data Sheet",
+          "publisher": "Fujifilm Corporation",
+          "publicationCode": "AF3-036E",
+          "repositoryPath": "static/datasheets/fujichrome_provia_100f.pdf",
+          "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/4ca5dfc19ecbea6b26c635b5079d6ff3/films_provia-100f_datasheet_01.pdf",
+          "bytes": 215262,
+          "sha256": "e28d54e76e8fcdf44c8ffacc930b5b8f2ea54a7cdaeedfcc91790e68eb599de8",
+          "pageCount": 6,
+          "scopeNote": "Professional color reversal film datasheet featuring faithful color reproduction and push/pull processing."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "fujifilm-reversal",
+          "title": "FUJICHROME Provia 100F",
+          "url": "https://www.fujifilm.com/us/en/business/professional-photography/film/provia-100f",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "fuji-provia-sheet",
+          "title": "PROVIA 100F data sheet",
+          "url": "https://asset.fujifilm.com/www/pl/files/2019-09/4ca5dfc19ecbea6b26c635b5079d6ff3/films_provia-100f_datasheet_01.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "published-resolving-power",
+      "resolutionRecords": [
+        "published-resolving-power.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "additionalUndigitizedMtfPages": [
+        6
+      ],
+      "calculationStatus": "ready-published-resolving-power",
+      "calculatedMegapixelEquivalentInputIds": [
+        "fujichrome_provia_100f-target-1.6-1",
+        "fujichrome_provia_100f-target-1000-1",
+        "fujichrome_provia_100f-mtf50"
+      ]
+    },
+    {
+      "filmId": "fujichrome_velvia_50",
+      "name": "Fujichrome Velvia 50",
+      "process": "E-6",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "FUJICHROME Velvia 50 Data Sheet",
+          "publisher": "Fujifilm Corporation",
+          "publicationCode": "AF3-0221E2",
+          "repositoryPath": "static/datasheets/fujichrome_velvia_50.pdf",
+          "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/3d88b84d7cbd43d8c3a32ca72d107ae4/films_velvia-50_datasheet_01.pdf",
+          "bytes": 538337,
+          "sha256": "668844e4cf81d5d234645c90d0b3217ed81c3be925a063b4752f7a71c3954d4c",
+          "pageCount": 8,
+          "scopeNote": "Manufacturer datasheet detailing ultra-high saturation, super-fine grain, and Process E-6 characteristics."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "fujifilm-velvia-50",
+          "title": "FUJICHROME Velvia 50 Specifications",
+          "url": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-50/specifications",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "fuji-velvia50-sheet",
+          "title": "VELVIA 50 data sheet",
+          "url": "https://asset.fujifilm.com/www/pl/files/2019-09/3d88b84d7cbd43d8c3a32ca72d107ae4/films_velvia-50_datasheet_01.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "published-resolving-power",
+      "resolutionRecords": [
+        "published-resolving-power.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "additionalUndigitizedMtfPages": [
+        8
+      ],
+      "calculationStatus": "ready-published-resolving-power",
+      "calculatedMegapixelEquivalentInputIds": [
+        "fujichrome_velvia_50-target-1.6-1",
+        "fujichrome_velvia_50-target-1000-1",
+        "fujichrome_velvia_50-mtf50"
+      ]
+    },
+    {
+      "filmId": "fujichrome_velvia_100",
+      "name": "Fujichrome Velvia 100",
+      "process": "E-6",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "sheet"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "FUJICHROME Velvia 100 Data Sheet",
+          "publisher": "Fujifilm Corporation",
+          "publicationCode": "AF3-202E",
+          "repositoryPath": "static/datasheets/fujichrome_velvia_100.pdf",
+          "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/0eb6f2c8057e9e186e6975edf8d493ae/films_velvia-100_datasheet_01.pdf",
+          "bytes": 442939,
+          "sha256": "4c57a27b978311ca2ef819f2bf2d74c757639d27f9f0bd94e5f49c4b1c3d5902",
+          "pageCount": 8,
+          "scopeNote": "Manufacturer datasheet detailing vivid color reproduction, RMS granularity 8, and color balance curves."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "fujifilm-velvia-100",
+          "title": "FUJICHROME Velvia 100 Specifications and US lifecycle notice",
+          "url": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-100",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "fuji-velvia100-sheet",
+          "title": "VELVIA 100 data sheet",
+          "url": "https://asset.fujifilm.com/www/pl/files/2019-09/0eb6f2c8057e9e186e6975edf8d493ae/films_velvia-100_datasheet_01.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "published-resolving-power",
+      "resolutionRecords": [
+        "published-resolving-power.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "additionalUndigitizedMtfPages": [
+        8
+      ],
+      "calculationStatus": "ready-published-resolving-power",
+      "calculatedMegapixelEquivalentInputIds": [
+        "fujichrome_velvia_100-target-1.6-1",
+        "fujichrome_velvia_100-target-1000-1",
+        "fujichrome_velvia_100-mtf50"
+      ]
+    },
+    {
+      "filmId": "lomography_color_100",
+      "name": "Lomography Color Negative 100",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "product-guide",
+      "documents": [
+        {
+          "kind": "product-guide",
+          "title": "Lomography Color Negative 100 Film Guide",
+          "publisher": "Lomography",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/lomography_color_100.pdf",
+          "sourceUrl": "https://cdn.downloads.lomography.com/downloads/color-negative-100-film-guide.pdf",
+          "bytes": 2068270,
+          "sha256": "750a0fa6002fcbaa64c91f7a6bac4909900c9cae7ffa925b8e48c438833a9a07",
+          "pageCount": 21,
+          "scopeNote": "Manufacturer exposure and processing guide; not a quantitative resolution specification."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "lomo-color-100",
+          "title": "Lomography Color Negative 100",
+          "url": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-100",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "lomo-color-100-guide",
+          "title": "Lomography Color Negative 100 Film Guide",
+          "url": "https://cdn.downloads.lomography.com/downloads/color-negative-100-film-guide.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Manufacturer guidance retrieved; no quantitative spatial resolution located.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "lomography_color_800",
+      "name": "Lomography Color Negative 800",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "product-guide",
+      "documents": [
+        {
+          "kind": "product-guide",
+          "title": "Lomography Color Negative 800 Film Guide",
+          "publisher": "Lomography",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/lomography_color_800.pdf",
+          "sourceUrl": "https://cdn.downloads.lomography.com/downloads/color-negative-800-film-guide.pdf",
+          "bytes": 3006775,
+          "sha256": "388305584fc1be240efd3d364d9b668efb589154c0841bcdc95644dfa59d055f",
+          "pageCount": 21,
+          "scopeNote": "Manufacturer exposure and processing guide; not a quantitative resolution specification."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "lomo-color-800",
+          "title": "Lomography Color Negative 800",
+          "url": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-800",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "lomo-color-800-guide",
+          "title": "Lomography Color Negative 800 Film Guide",
+          "url": "https://cdn.downloads.lomography.com/downloads/color-negative-800-film-guide.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Manufacturer guidance retrieved; no quantitative spatial resolution located.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "lomochrome_classicolor_200",
+      "name": "LomoChrome Classicolor 200",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "110"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "lomography-lomochrome",
+          "title": "LomoChrome Films",
+          "url": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "lomo-classicolor",
+          "title": "LomoChrome Classicolor 200",
+          "url": "https://shop.lomography.com/us/lomochrome-classicolor-35-mm-iso-200",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "lomography-download-index",
+          "title": "Lomography official downloadable manuals and film guides",
+          "url": "https://cdn.downloads.lomography.com/downloads/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Product/family page retrieved; a generation-specific technical sheet with numeric resolution or MTF was not located.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "lomochrome_metropolis",
+      "name": "LomoChrome Metropolis",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "110"
+      ],
+      "documentationStatus": "product-guide",
+      "documents": [
+        {
+          "kind": "product-guide",
+          "title": "LomoChrome Metropolis Film Guide",
+          "publisher": "Lomography",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/lomochrome_metropolis.pdf",
+          "sourceUrl": "https://cdn.downloads.lomography.com/downloads/lomochrome-metropolis-film-guide.pdf",
+          "bytes": 1548539,
+          "sha256": "fedf51c1bcf86c6e1b4f23f3a669340e39ed5bf5b8d5b90bca3f9ece79c01c30",
+          "pageCount": 21,
+          "scopeNote": "Manufacturer family guide; no quantitative resolution specification or coating-generation equivalence established."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "lomography-lomochrome",
+          "title": "LomoChrome Films",
+          "url": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "lomo-metropolis-guide",
+          "title": "LomoChrome Metropolis Film Guide",
+          "url": "https://cdn.downloads.lomography.com/downloads/lomochrome-metropolis-film-guide.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Manufacturer guidance retrieved; no quantitative spatial resolution located.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "lomochrome_purple",
+      "name": "LomoChrome Purple P\u00e9tillant",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "110"
+      ],
+      "documentationStatus": "family-guide",
+      "documents": [
+        {
+          "kind": "family-guide",
+          "title": "LomoChrome Purple Film Guide (family reference)",
+          "publisher": "Lomography",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/lomochrome_purple.pdf",
+          "sourceUrl": "https://cdn.downloads.lomography.com/downloads/lomochrome-purple-film-guide.pdf",
+          "bytes": 2161252,
+          "sha256": "0fb98ef8d13ae7d289f0fc7a70553a281e533e987d6fe72d186d0389b3505ec9",
+          "pageCount": 21,
+          "scopeNote": "Purple family guide; a P\u00e9tillant-specific coating generation is not established by this PDF. Do not transfer generation-specific measurements."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "lomography-lomochrome",
+          "title": "LomoChrome Films",
+          "url": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "lomo-purple-guide",
+          "title": "LomoChrome Purple Film Guide (family reference)",
+          "url": "https://cdn.downloads.lomography.com/downloads/lomochrome-purple-film-guide.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "The retrieved guide identifies the Purple family; it does not establish the catalog P\u00e9tillant coating generation. Family reference only.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "lomochrome_turquoise",
+      "name": "LomoChrome Turquoise",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "110"
+      ],
+      "documentationStatus": "product-guide",
+      "documents": [
+        {
+          "kind": "product-guide",
+          "title": "LomoChrome Turquoise Film Guide",
+          "publisher": "Lomography",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/lomochrome_turquoise.pdf",
+          "sourceUrl": "https://cdn.downloads.lomography.com/downloads/turquoise-film-guide.pdf",
+          "bytes": 2427118,
+          "sha256": "7dc765281a9b9ef2ee01fe1997104064f93b1104227b2a9a40f7ee7354173118",
+          "pageCount": 21,
+          "scopeNote": "Manufacturer exposure and processing guide; no quantitative resolution specification located."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "lomography-lomochrome",
+          "title": "LomoChrome Films",
+          "url": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "lomo-turquoise-guide",
+          "title": "LomoChrome Turquoise Film Guide",
+          "url": "https://cdn.downloads.lomography.com/downloads/turquoise-film-guide.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Manufacturer guidance retrieved; no quantitative spatial resolution located.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "wolfen_nc400",
+      "name": "WOLFEN NC400",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "WOLFEN NC400 Color Negative Film Datasheet",
+          "publisher": "InovisCoat GmbH (WOLFEN / ORWO)",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/wolfen_nc400.pdf",
+          "sourceUrl": "https://filmotec.de/wp-content/uploads/2023/08/Datenblatt-Wolfen-NC400.pdf",
+          "bytes": 494147,
+          "sha256": "084105d1ce137388c1b1cf2c556351ef9eab156b69a49502d0406a5b27f6ba44",
+          "pageCount": 2,
+          "scopeNote": "Official manufacturer datasheet from Filmotec/ORWO specifying exposure, C-41 processing, and sensitometry."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "wolfen-nc400",
+          "title": "WOLFEN NC400 Datasheet",
+          "url": "https://filmotec.de/wp-content/uploads/2023/08/Datenblatt-Wolfen-NC400.pdf",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Manufacturer exposure and sensitometry sheet; no numeric resolving power or spatial MTF located.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "wolfen_nc500",
+      "name": "WOLFEN NC500",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "WOLFEN NC500 Color Negative Film Datasheet",
+          "publisher": "InovisCoat GmbH (WOLFEN / ORWO)",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/wolfen_nc500.pdf",
+          "sourceUrl": "https://filmotec.de/wp-content/uploads/2023/04/Datenblatt-Wolfen-NC500.pdf",
+          "bytes": 497370,
+          "sha256": "11689146898a7c3e101c1cd9442cceef4598afbb6636e0c1787516caf604b150",
+          "pageCount": 2,
+          "scopeNote": "Official manufacturer datasheet specifying ISO 400/27\u00b0 rating, unique color palette, and C-41 processing."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "wolfen-nc500",
+          "title": "WOLFEN NC500",
+          "url": "https://filmotec.de/wp-content/uploads/2023/04/Datenblatt-Wolfen-NC500.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Manufacturer sheet specifies ISO 400/27, despite the NC500 name. No numeric resolving power or spatial MTF located.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "adox_color_mission_200",
+      "name": "ADOX Color Mission 200",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "adox-color-mission",
+          "title": "ADOX COLOR MISSION",
+          "url": "https://www.adox.de/adox-color-mission/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "adox-color-mission-fotoimpex",
+          "title": "ADOX Color Mission 200 \u2014 manufacturer-designated Fotoimpex product page",
+          "url": "https://www.fotoimpex.de/shop/filme/adox-color-mission-200.html",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Original Color Mission 200 announcement and manufacturer-designated Fotoimpex product page checked; no exact-film PDF located. Linked m.adoxphoto.com microsite could not be inspected because certificate verification failed. Helios is a separate product.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "ilfocolor_vintage_400_plus",
+      "name": "ILFOCOLOR Vintage Tone 400 Plus",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "ILFORD ILFOCOLOR Vintage Tone 400+ Technical Data Sheet (V2)",
+          "publisher": "ILFORD Imaging Europe GmbH",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/ilfocolor_vintage_400_plus.pdf",
+          "sourceUrl": "https://ilfocolor.com/wp-content/uploads/2024/09/datasheet_ILFORD_VintageTone400_V2.pdf",
+          "bytes": 2033951,
+          "sha256": "2246613b6614a139fab9b489f372c05b24d877af902e240b4142e70ae7cf86cc",
+          "pageCount": 1,
+          "scopeNote": "Exact 10 September 2024 V2 manufacturer sheet downloaded through the browser and visually/content verified. It has a density/log-exposure characteristic curve, not spatial MTF or a resolving-power value.",
+          "revision": "10 September 2024 V2"
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "ilfocolor-catalog",
+          "title": "ILFOCOLOR Film",
+          "url": "https://ilfocolor.com/ilfocolor-film/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": "HTTP Error 403: Forbidden"
+        },
+        {
+          "sourceId": "ilfocolor-vintage-japan",
+          "title": "ILFORD Japan Vintage Tone 400 Plus",
+          "url": "https://ilford.co.jp/photo/product/vintagetoneplus/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "ilfocolor-vintage-global",
+          "title": "ILFOCOLOR Vintage Tone 400 Plus global product and technical download",
+          "url": "https://ilfocolor.com/products/ilford-ilfocolor-vintage-tone-400-plus-36-exp/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        },
+        {
+          "sourceId": "ilfocolor-vintage-v2-sheet",
+          "title": "ILFORD ILFOCOLOR Vintage Tone 400+ Technical Data Sheet (V2)",
+          "url": "https://ilfocolor.com/wp-content/uploads/2024/09/datasheet_ILFORD_VintageTone400_V2.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "browser-download"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Exact 10 September 2024 V2 manufacturer sheet downloaded through the browser and visually/content verified. It has a density/log-exposure characteristic curve, not spatial MTF or a resolving-power value.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "ilfocolor_vivid_400",
+      "name": "ILFOCOLOR Vivid 400",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "ilfocolor-catalog",
+          "title": "ILFOCOLOR Film",
+          "url": "https://ilfocolor.com/ilfocolor-film/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": "HTTP Error 403: Forbidden"
+        },
+        {
+          "sourceId": "ilfocolor-vivid-japan",
+          "title": "ILFORD Japan Vivid 400 product specification",
+          "url": "https://ilford.co.jp/photo/product/vivid400/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "ilfocolor-vivid-release",
+          "title": "ILFORD Japan ILFOCOLOR Vivid 400 launch announcement",
+          "url": "https://ilford.co.jp/photo/post-1930/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Global catalog inspected successfully in the browser; Japanese product and launch pages checked. No exact Vivid 400 technical PDF located. Vintage Tone 400+ is a different product and is not substituted.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "ilfochrome_100",
+      "name": "ILFOCHROME 100",
+      "process": "E-6",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "underlying-stock-reference",
+      "documents": [
+        {
+          "kind": "underlying-stock-reference",
+          "title": "KODAK EKTACHROME 100D 5294/7294",
+          "publisher": "Eastman Kodak Company",
+          "repositoryPath": "static/datasheets/kodak_ektachrome_100d.pdf",
+          "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-EKTACHROME-100D-5294-7294-technical-information.pdf",
+          "bytes": 684290,
+          "sha256": "3662edeefc00be8a0233df493e424452e7aea2d8cd672354808b64d46fa76dd6",
+          "pageCount": 4,
+          "scopeNote": "ILFORD Japan explicitly identifies Eastman 5294. EKTACHROME 100D sheet can guide the underlying stock; retail respool performance remains unmeasured. Not still-camera E100 or historical Ilfochrome print media."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "ilfochrome-100",
+          "title": "ILFOCHROME Color Reversal Film 36 EXP",
+          "url": "https://ilfocolor.com/product/ilfochrome-color-reversal-film-36-exp/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": "HTTP Error 403: Forbidden"
+        },
+        {
+          "sourceId": "ilfochrome-japan",
+          "title": "ILFORD Japan ILFOCHROME 100 / Eastman 5294",
+          "url": "https://ilford.co.jp/photo/product/ilfochrome100/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-ektachrome-100d-sheet",
+          "title": "KODAK EKTACHROME 100D 5294/7294 Technical Information",
+          "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-EKTACHROME-100D-5294-7294-technical-information.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "underlying-stock-MTF-only",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "ILFORD Japan explicitly identifies Eastman 5294. EKTACHROME 100D sheet can guide the underlying stock; retail respool performance remains unmeasured. Not still-camera E100 or historical Ilfochrome print media.",
+      "calculationStatus": "ready-base-stock-proxy",
+      "calculatedMegapixelEquivalentInputIds": [
+        "ilfochrome_100-mtf50",
+        "ilfochrome_100-mtf10-partial-layer"
+      ]
+    },
+    {
+      "filmId": "kodak_vision3_50d",
+      "name": "Kodak VISION3 50D",
+      "process": "ECN-2",
+      "catalogFormats": [
+        "35mm bulk",
+        "16mm",
+        "65mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK VISION3 50D 5203/7203 Technical Information",
+          "publisher": "Eastman Kodak Company",
+          "publicationCode": "H1-5203",
+          "repositoryPath": "static/datasheets/kodak_vision3_50d.pdf",
+          "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-50D-5203-7203-technical-information.pdf",
+          "bytes": 701126,
+          "sha256": "b4613661abed641671329eff3bd7d5686b268eb26b954ef1c27ea68f363caca6",
+          "pageCount": 4,
+          "scopeNote": "March 2026 AHU-generation technical information; ECN-2, MTF and sensitometry. Not the former shared backing-transition notice."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-vision3",
+          "title": "KODAK Motion Picture Camera Films",
+          "url": "https://www.kodak.com/en/motion/products/camera-films/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-ahu-notice",
+          "title": "VISION3 anti-halation-undercoat product change notice",
+          "url": "https://www.kodak.com/content/pdfs/motion/PCN082225-AHU-Cat-Number-Changes-WW.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-vision3-50d-sheet",
+          "title": "KODAK VISION3 50D 5203/7203 Technical Information",
+          "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-50D-5203-7203-technical-information.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "raster-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "March 2026 AHU-generation ECN-2 sheet with RGB MTF. Do not apply to an unidentified remjet generation or C-41 respool.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_vision3_50d-mtf50"
+      ]
+    },
+    {
+      "filmId": "kodak_vision3_200t",
+      "name": "Kodak VISION3 200T",
+      "process": "ECN-2",
+      "catalogFormats": [
+        "35mm bulk",
+        "16mm",
+        "65mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK VISION3 200T 5213/7213 Technical Information",
+          "publisher": "Eastman Kodak Company",
+          "publicationCode": "H1-5213",
+          "repositoryPath": "static/datasheets/kodak_vision3_200t.pdf",
+          "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-200T-5213-7213-technical-information.pdf",
+          "bytes": 705407,
+          "sha256": "6208b3938416434bb74fc628d102b59cd60cb1704510202496b46197796ec624",
+          "pageCount": 4,
+          "scopeNote": "March 2026 AHU-generation technical information; ECN-2, MTF and sensitometry."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-vision3",
+          "title": "KODAK Motion Picture Camera Films",
+          "url": "https://www.kodak.com/en/motion/products/camera-films/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-ahu-notice",
+          "title": "VISION3 anti-halation-undercoat product change notice",
+          "url": "https://www.kodak.com/content/pdfs/motion/PCN082225-AHU-Cat-Number-Changes-WW.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-vision3-200t-sheet",
+          "title": "KODAK VISION3 200T 5213/7213 Technical Information",
+          "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-200T-5213-7213-technical-information.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "raster-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "March 2026 AHU-generation ECN-2 sheet with RGB MTF. Do not apply to an unidentified remjet generation or C-41 respool.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_vision3_200t-mtf50"
+      ]
+    },
+    {
+      "filmId": "kodak_vision3_250d",
+      "name": "Kodak VISION3 250D",
+      "process": "ECN-2",
+      "catalogFormats": [
+        "35mm bulk",
+        "16mm",
+        "65mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK VISION3 250D 5207/7207 Technical Information",
+          "publisher": "Eastman Kodak Company",
+          "publicationCode": "H1-5207",
+          "repositoryPath": "static/datasheets/kodak_vision3_250d.pdf",
+          "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-250D-5207-7207-technical-information.pdf",
+          "bytes": 684722,
+          "sha256": "70adb298a7aabb285d986b720e07c87c27eb2361f0925aea2b15903c08282e16",
+          "pageCount": 4,
+          "scopeNote": "March 2026 AHU-generation technical information; ECN-2, MTF and sensitometry."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-vision3",
+          "title": "KODAK Motion Picture Camera Films",
+          "url": "https://www.kodak.com/en/motion/products/camera-films/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-ahu-notice",
+          "title": "VISION3 anti-halation-undercoat product change notice",
+          "url": "https://www.kodak.com/content/pdfs/motion/PCN082225-AHU-Cat-Number-Changes-WW.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-vision3-250d-sheet",
+          "title": "KODAK VISION3 250D 5207/7207 Technical Information",
+          "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-250D-5207-7207-technical-information.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "raster-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "March 2026 AHU-generation ECN-2 sheet with RGB MTF. Do not apply to an unidentified remjet generation or C-41 respool.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_vision3_250d-mtf50"
+      ]
+    },
+    {
+      "filmId": "kodak_vision3_500t",
+      "name": "Kodak VISION3 500T",
+      "process": "ECN-2",
+      "catalogFormats": [
+        "35mm bulk",
+        "16mm",
+        "65mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK VISION3 500T 5219/7219 Technical Information",
+          "publisher": "Eastman Kodak Company",
+          "publicationCode": "H1-5219",
+          "repositoryPath": "static/datasheets/kodak_vision3_500t.pdf",
+          "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-5219-7219-technical-information.pdf",
+          "bytes": 747860,
+          "sha256": "6d037d8090373ee50d10bedfff3df14777a575dd107c50edcafc7ec5862d0972",
+          "pageCount": 4,
+          "scopeNote": "March 2026 AHU-generation technical information; ECN-2, MTF and sensitometry."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-vision3",
+          "title": "KODAK Motion Picture Camera Films",
+          "url": "https://www.kodak.com/en/motion/products/camera-films/",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-ahu-notice",
+          "title": "VISION3 anti-halation-undercoat product change notice",
+          "url": "https://www.kodak.com/content/pdfs/motion/PCN082225-AHU-Cat-Number-Changes-WW.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-vision3-500t-sheet",
+          "title": "KODAK VISION3 500T 5219/7219 Technical Information",
+          "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-5219-7219-technical-information.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "raster-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "March 2026 AHU-generation ECN-2 sheet with RGB MTF. Do not apply to an unidentified remjet generation or C-41 respool.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_vision3_500t-mtf50"
+      ]
+    },
+    {
+      "filmId": "kodak_aerocolor_iv_2460",
+      "name": "Kodak AEROCOLOR IV 2460",
+      "process": "C-41 / lab dependent",
+      "catalogFormats": [
+        "aerial bulk roll"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK AEROCOLOR IV Negative Film 2460 Technical Data",
+          "publisher": "Eastman Kodak Company",
+          "publicationCode": "AS-2652",
+          "repositoryPath": "static/datasheets/kodak_aerocolor_iv_2460.pdf",
+          "sourceUrl": "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
+          "bytes": 268593,
+          "sha256": "de0bbc31dcde97f53f8a736e1e5e7becf8ead15911613936410ed2d3a5287adf",
+          "pageCount": 6,
+          "scopeNote": "Manufacturer technical datasheet detailing ESTAR base, aerial exposure guidance, and spectral sensitivity."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-aerocolor-iv",
+          "title": "KODAK AEROCOLOR IV Negative Film 2460",
+          "url": "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "mtf-estimates.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "October 2009 AS-2652 aerial-film sheet, AN-6 guidance. Ground-photography C-41, exposure and respooling can differ; current supply not established by this sheet.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_aerocolor_iv_2460-mtf50",
+        "kodak_aerocolor_iv_2460-mtf10"
+      ]
+    },
+    {
+      "filmId": "cinestill_800t",
+      "name": "CineStill 800T",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "cinestill-800t",
+          "title": "CineStill 800T product family",
+          "url": "https://cinestillfilm.com/collections/800t-filmfamily",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "cinestill-faq",
+          "title": "CineStill technical FAQ",
+          "url": "https://cinestillfilm.com/pages/frequently-asked-questions",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "cinestill-resource-downloads",
+          "title": "CineStill manufacturer resource and technical-download index",
+          "url": "https://cinestill.film/pages/resources",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current CineStill product page and FAQ describe its own preparation/process. Do not equate this C-41 retail stock with a Kodak ECN-2 base-film MTF.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_ektacolor_pro_160",
+      "name": "Kodak EKTACOLOR PRO 160",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "4x5",
+        "8x10"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "kodak-ektacolor-160",
+          "title": "EKTACOLOR PRO 160",
+          "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-160-film/",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-film-resource-index",
+          "title": "Kodak Alaris professional film technical-publication index",
+          "url": "https://www.kodakprofessional.com/photographers/resources",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current Kodak product page retrieved; a product-specific quantitative technical sheet was not located. Do not assume equality with Portra.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_ektacolor_pro_400",
+      "name": "Kodak EKTACOLOR PRO 400",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "4x5",
+        "8x10"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "kodak-ektacolor-400",
+          "title": "EKTACOLOR PRO 400",
+          "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-400-film/",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-film-resource-index",
+          "title": "Kodak Alaris professional film technical-publication index",
+          "url": "https://www.kodakprofessional.com/photographers/resources",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current Kodak product page retrieved; a product-specific quantitative technical sheet was not located. Do not assume equality with Portra.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_ektacolor_pro_800",
+      "name": "Kodak EKTACOLOR PRO 800",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "kodak-ektacolor-800",
+          "title": "EKTACOLOR PRO 800",
+          "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-800-film/",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-film-resource-index",
+          "title": "Kodak Alaris professional film technical-publication index",
+          "url": "https://www.kodakprofessional.com/photographers/resources",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current Kodak product page retrieved; a product-specific quantitative technical sheet was not located. Do not assume equality with Portra.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_kodacolor_100",
+      "name": "Kodak KODACOLOR 100",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "kodak-kodacolor-100",
+          "title": "KODACOLOR 100",
+          "url": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-100-film/",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-film-resource-index",
+          "title": "Kodak Alaris professional film technical-publication index",
+          "url": "https://www.kodakprofessional.com/photographers/resources",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current Kodak product page retrieved; a product-specific quantitative technical sheet was not located. Do not assume equality with Pro Image or ColorPlus.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_kodacolor_200",
+      "name": "Kodak KODACOLOR 200",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "kodak-kodacolor-200",
+          "title": "KODACOLOR 200",
+          "url": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-200-film/",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-film-resource-index",
+          "title": "Kodak Alaris professional film technical-publication index",
+          "url": "https://www.kodakprofessional.com/photographers/resources",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current Kodak product page retrieved; a product-specific quantitative technical sheet was not located. Do not assume equality with Pro Image or ColorPlus.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "kodak_verita_200d",
+      "name": "Kodak VERITA 200D 5206/7206",
+      "process": "ECN-2",
+      "catalogFormats": [
+        "16mm",
+        "35mm bulk",
+        "65mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK VERITA 200D 5206 / 7206 Technical Information",
+          "publisher": "Eastman Kodak Company",
+          "publicationCode": "H1-5206",
+          "repositoryPath": "static/datasheets/kodak_verita_200d.pdf",
+          "sourceUrl": "https://www.kodak.com/content/pdfs/motion/KODAK-VERITA-200D-5206-7206-technical-information.pdf",
+          "bytes": 250124,
+          "sha256": "aa5bfd899003cf4a0ae5a86a33325e0eac2ed16b9fca61c8894532de1458bae2",
+          "pageCount": 5,
+          "scopeNote": "Official technical information covering daylight balance, ECN-2 processing, and sensitometric curves."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-verita-200d",
+          "title": "VERITA 200D 5206/7206 technical information",
+          "url": "https://www.kodak.com/content/pdfs/motion/KODAK-VERITA-200D-5206-7206-technical-information.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "mtf-estimates.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_verita_200d-mtf50",
+        "kodak_verita_200d-mtf10"
+      ]
+    },
+    {
+      "filmId": "kodak_ektachrome_100d",
+      "name": "Kodak EKTACHROME 100D 5294/7294",
+      "process": "E-6",
+      "catalogFormats": [
+        "35mm bulk",
+        "16mm",
+        "Super 8"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "KODAK EKTACHROME 100D 5294/7294 Technical Information",
+          "publisher": "Eastman Kodak Company",
+          "publicationCode": "H1-5294",
+          "repositoryPath": "static/datasheets/kodak_ektachrome_100d.pdf",
+          "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-EKTACHROME-100D-5294-7294-technical-information.pdf",
+          "bytes": 684290,
+          "sha256": "3662edeefc00be8a0233df493e424452e7aea2d8cd672354808b64d46fa76dd6",
+          "pageCount": 4,
+          "scopeNote": "March 2026 motion-picture reversal stock sheet. Separate from still-camera E100."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "kodak-ektachrome-100d",
+          "title": "EKTACHROME 100D motion-picture film",
+          "url": "https://www.kodak.com/en/motion/product/camera-films/ektachrome/",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "kodak-ektachrome-100d-sheet",
+          "title": "KODAK EKTACHROME 100D 5294/7294 Technical Information",
+          "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-EKTACHROME-100D-5294-7294-technical-information.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "approximate-MTF50-from-manufacturer-curve",
+      "resolutionRecords": [
+        "raster-mtf-estimates.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "calculationStatus": "ready-MTF50",
+      "calculatedMegapixelEquivalentInputIds": [
+        "kodak_ektachrome_100d-mtf50",
+        "kodak_ektachrome_100d-mtf10"
+      ]
+    },
+    {
+      "filmId": "fujicolor_c200",
+      "name": "Fujicolor C200 (historical)",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "FUJICOLOR C200 Data Sheet",
+          "publisher": "Fujifilm Corporation",
+          "publicationCode": "AF3-0249E",
+          "repositoryPath": "static/datasheets/fujicolor_c200.pdf",
+          "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/cce1e1943550fc3e76c22411066f0100/films_c200_datasheet_01.pdf",
+          "bytes": 687244,
+          "sha256": "fe9a94fb0adc8817e77156517ab8cfe60fe7ce1f6275cc223686db664d6f2629",
+          "pageCount": 6,
+          "scopeNote": "Manufacturer datasheet containing characteristic curves, spectral sensitivity curves, and reciprocity data."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "fuji-c200-sheet",
+          "title": "FUJICOLOR C200 data sheet",
+          "url": "https://asset.fujifilm.com/www/pl/files/2019-09/cce1e1943550fc3e76c22411066f0100/films_c200_datasheet_01.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "published-resolving-power",
+      "resolutionRecords": [
+        "published-resolving-power.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "additionalUndigitizedMtfPages": [
+        6
+      ],
+      "calculationStatus": "ready-published-resolving-power",
+      "calculatedMegapixelEquivalentInputIds": [
+        "fujicolor_c200-target-1.6-1",
+        "fujicolor_c200-target-1000-1",
+        "fujicolor_c200-mtf50"
+      ]
+    },
+    {
+      "filmId": "fujicolor_superia_xtra_400",
+      "name": "Fujicolor Superia X-TRA 400 (historical)",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "FUJICOLOR SUPERIA X-TRA 400 Data Sheet",
+          "publisher": "Fujifilm Corporation",
+          "publicationCode": "AF3-0217E",
+          "repositoryPath": "static/datasheets/fujicolor_superia_xtra_400.pdf",
+          "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/af234c58ab3d3b67b41cde22b1155309/films_superia-xtra400_datasheet_01.pdf",
+          "bytes": 354373,
+          "sha256": "7e77f9c3bd3001e40f8cafea55c73cdfda09fd1980b55b73862d6da87f6a11b2",
+          "pageCount": 6,
+          "scopeNote": "Manufacturer datasheet detailing 4th color layer technology, spectral curves, and fine Sigma grain."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "fuji-superia-sheet",
+          "title": "SUPERIA X-TRA 400 data sheet",
+          "url": "https://asset.fujifilm.com/www/pl/files/2019-09/af234c58ab3d3b67b41cde22b1155309/films_superia-xtra400_datasheet_01.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "published-resolving-power",
+      "resolutionRecords": [
+        "published-resolving-power.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "additionalUndigitizedMtfPages": [
+        6
+      ],
+      "calculationStatus": "ready-published-resolving-power",
+      "calculatedMegapixelEquivalentInputIds": [
+        "fujicolor_superia_xtra_400-target-1.6-1",
+        "fujicolor_superia_xtra_400-target-1000-1",
+        "fujicolor_superia_xtra_400-mtf50"
+      ]
+    },
+    {
+      "filmId": "fujicolor_pro_400h",
+      "name": "Fujicolor PRO 400H (historical)",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120"
+      ],
+      "documentationStatus": "technical-data",
+      "documents": [
+        {
+          "kind": "technical-data",
+          "title": "FUJICOLOR PRO 400H Data Sheet",
+          "publisher": "Fujifilm Corporation",
+          "publicationCode": "AF3-176E",
+          "repositoryPath": "static/datasheets/fujicolor_pro_400h.pdf",
+          "sourceUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/d68b00b13f1b6234629342317be9cf2b/films_pro-400h_datasheet_01.pdf",
+          "bytes": 444569,
+          "sha256": "9a2ca2d506cf57c7747ae5b9557d34a6102a76c009b2bb4eaedde829615205d6",
+          "pageCount": 8,
+          "scopeNote": "Professional color negative technical datasheet covering 4th color-sensitive layer and skin tone balance."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "fuji-pro400h-sheet",
+          "title": "FUJICOLOR PRO 400H data sheet",
+          "url": "https://asset.fujifilm.com/www/pl/files/2019-09/d68b00b13f1b6234629342317be9cf2b/films_pro-400h_datasheet_01.pdf",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "published-resolving-power",
+      "resolutionRecords": [
+        "published-resolving-power.json",
+        "additional-mtf-estimates.json"
+      ],
+      "equivalentCameraMegapixels": null,
+      "notes": "See source-specific contrast or approximate MTF record; this is film-only evidence.",
+      "additionalUndigitizedMtfPages": [
+        8
+      ],
+      "calculationStatus": "ready-published-resolving-power",
+      "calculatedMegapixelEquivalentInputIds": [
+        "fujicolor_pro_400h-target-1.6-1",
+        "fujicolor_pro_400h-target-1000-1",
+        "fujicolor_pro_400h-mtf50"
+      ]
+    },
+    {
+      "filmId": "lomochrome_color_92_sunkissed",
+      "name": "LomoChrome Color '92 Sun-kissed",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm",
+        "120",
+        "110"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "lomo-sunkissed",
+          "title": "LomoChrome Color '92 Sun-kissed 400",
+          "url": "https://shop.lomography.com/us/lomochrome-color-92-sun-kissed-35-mm-iso-400",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "lomography-download-index",
+          "title": "Lomography official downloadable manuals and film guides",
+          "url": "https://cdn.downloads.lomography.com/downloads/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        },
+        {
+          "sourceId": "lomochrome-92-official-guide",
+          "title": "Lomography guide to original Color 92 and Sun-kissed film",
+          "url": "https://www.lomography.com/magazine/355137-guide-to-lomography-s-color-shifting-film-stocks-lomochrome-color-92",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Product/family page retrieved; a generation-specific technical sheet with numeric resolution or MTF was not located.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "flic_chrome_100",
+      "name": "Flic Film Chrome 100",
+      "process": "E-6",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "flic-film-catalog",
+          "title": "Flic Film film and paper catalog",
+          "url": "https://flicfilm.ca/film-paper/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": "HTTP Error 404: Not Found"
+        },
+        {
+          "sourceId": "flic-home-download-research",
+          "title": "Flic Film manufacturer homepage and current film references",
+          "url": "https://flicfilm.ca/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Specific current first-party technical sheet not located. Retailers identify a slide stock; unconfirmed base-stock measurements not transferred.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "flic_elektra_100",
+      "name": "Flic Film Elektra 100",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "underlying-stock-reference",
+      "documents": [
+        {
+          "kind": "underlying-stock-reference",
+          "title": "KODAK AEROCOLOR IV 2460 (Elektra underlying-stock reference)",
+          "publisher": "Eastman Kodak Company",
+          "publicationCode": "AS-2652",
+          "repositoryPath": "static/datasheets/kodak_aerocolor_iv_2460.pdf",
+          "sourceUrl": "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
+          "bytes": 268593,
+          "sha256": "de0bbc31dcde97f53f8a736e1e5e7becf8ead15911613936410ed2d3a5287adf",
+          "pageCount": 6,
+          "scopeNote": "Flic Film explicitly identifies Elektra as respoolled KODAK Aerocolor IV on its current catalog page. This historical Kodak aerial sheet is base-stock guidance, not an independent Elektra performance measurement."
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "flic-film-catalog",
+          "title": "Flic Film film and paper catalog",
+          "url": "https://flicfilm.ca/film-paper/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": "HTTP Error 404: Not Found"
+        },
+        {
+          "sourceId": "kodak-aerocolor-iv",
+          "title": "KODAK AEROCOLOR IV Negative Film 2460",
+          "url": "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
+          "lastAccessedInCatalog": "2026-08-13",
+          "fetchStatus": 200
+        }
+      ],
+      "resolutionEvidence": "underlying-stock-MTF-only",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current Flic catalog explicitly identifies respoolled Kodak Aerocolor IV. Historical base-stock sheet is not a separate measurement of Elektra in a still-photo C-41 workflow.",
+      "calculationStatus": "ready-base-stock-proxy",
+      "calculatedMegapixelEquivalentInputIds": [
+        "flic_elektra_100-mtf50",
+        "flic_elektra_100-mtf10-partial-layer"
+      ]
+    },
+    {
+      "filmId": "flic_aurora_400",
+      "name": "Flic Film Aurora 400",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "flic-film-catalog",
+          "title": "Flic Film film and paper catalog",
+          "url": "https://flicfilm.ca/film-paper/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": "HTTP Error 404: Not Found"
+        },
+        {
+          "sourceId": "flic-home-download-research",
+          "title": "Flic Film manufacturer homepage and current film references",
+          "url": "https://flicfilm.ca/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current Flic page mentions Aurora generically; stock-specific Aurora 400 documentation and generation not established.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "flic_apollo_18",
+      "name": "Flic Film Apollo 18",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "flic-film-catalog",
+          "title": "Flic Film film and paper catalog",
+          "url": "https://flicfilm.ca/film-paper/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": "HTTP Error 404: Not Found"
+        },
+        {
+          "sourceId": "flic-home-download-research",
+          "title": "Flic Film manufacturer homepage and current film references",
+          "url": "https://flicfilm.ca/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Current Flic catalog describes ISO 400 C-41 and 18 full-frame / 36 half-frame exposures. No technical PDF or MTF located.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "flic_psychedelic_400",
+      "name": "Flic Film Psychedelic 400",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "flic-film-catalog",
+          "title": "Flic Film film and paper catalog",
+          "url": "https://flicfilm.ca/film-paper/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": "HTTP Error 404: Not Found"
+        },
+        {
+          "sourceId": "flic-home-download-research",
+          "title": "Flic Film manufacturer homepage and current film references",
+          "url": "https://flicfilm.ca/",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Specific current first-party technical sheet not located. Historical catalog identity retained; absence from current page is not proof of discontinuation.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "santacolor_100",
+      "name": "SantaColor 100",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-guide",
+      "documents": [
+        {
+          "kind": "product-guide",
+          "title": "SantaColor 100 Professional \u2014 Polyphoto distributor specification guide",
+          "publisher": "Polyphoto SpA (Italian distributor)",
+          "publicationCode": null,
+          "repositoryPath": "static/datasheets/santacolor_100_distributor_guide.pdf",
+          "sourceUrl": "https://fotospina.com/wp-content/uploads/2023/07/SantaFilm_SchedaTecnica.pdf",
+          "bytes": 344480,
+          "sha256": "6e641693d31b92eac39db0ad241890fb82a10f3f0421479cc56a09fc03d9c2f9",
+          "pageCount": 1,
+          "scopeNote": "Exact SantaColor 100 Professional specification guide issued by Italian distributor Polyphoto and hosted by Fotospina. Distributor guidance, not a manufacturer resolution measurement. It does not name Aerocolor IV 2460; the rejected base-stock substitution remains excluded.",
+          "revision": null
+        }
+      ],
+      "referencePages": [
+        {
+          "sourceId": "santacolor-100",
+          "title": "SantaColor 100 product and scanning information",
+          "url": "https://santa1000.com/santacolor-100",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "santacolor-polyphoto-guide",
+          "title": "SantaColor 100 Professional \u2014 Polyphoto distributor specification guide",
+          "url": "https://fotospina.com/wp-content/uploads/2023/07/SantaFilm_SchedaTecnica.pdf",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Exact SantaColor 100 Professional specification guide issued by Italian distributor Polyphoto and hosted by Fotospina. Distributor guidance, not a manufacturer resolution measurement. It does not name Aerocolor IV 2460; the rejected base-stock substitution remains excluded.",
+      "calculationStatus": "PDF-lacks-spatial-resolution-input",
+      "calculatedMegapixelEquivalentInputIds": []
+    },
+    {
+      "filmId": "reto_amber_t640_ahu",
+      "name": "RETO AMBER T640 AHU",
+      "process": "C-41",
+      "catalogFormats": [
+        "35mm"
+      ],
+      "documentationStatus": "product-page-or-identity-only",
+      "documents": [],
+      "referencePages": [
+        {
+          "sourceId": "reto-amber-640t",
+          "title": "RETO AMBER T640 AHU",
+          "url": "https://retoproject.com/products/amber-640t-ahu-film-35mm-27exp",
+          "lastAccessedInCatalog": "2026-09-15",
+          "fetchStatus": 200
+        },
+        {
+          "sourceId": "reto-support-index",
+          "title": "RETO Project help and support index",
+          "url": "https://retoproject.com/pages/faq",
+          "lastAccessedInCatalog": "2026-10-02",
+          "fetchStatus": 200,
+          "retrievalMethod": "public-source-review"
+        }
+      ],
+      "resolutionEvidence": "no-quantitative-resolution-located",
+      "resolutionRecords": [],
+      "equivalentCameraMegapixels": null,
+      "notes": "Supplier differentiates C-41 EI 640 and ECN-2 EI 500. Processing-specific guidance is not resolution evidence.",
+      "calculationStatus": "matching-PDF-not-available",
+      "calculatedMegapixelEquivalentInputIds": []
+    }
+  ],
+  "calculationDefinition": "Approximate digital megapixel equivalent under the user-supplied spatial sampling formula, at the stated resolving-power target or MTF response threshold.",
+  "calculationInputLedger": "calculation-inputs.json",
+  "calculationFormula": "MP = widthMm * heightMm * (2 * cyclesPerMm)^2 / 1e6"
+}

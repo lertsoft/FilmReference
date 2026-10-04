@@ -4,14 +4,17 @@
 	"version": "1.0.0",
 	"type": "module",
 	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
+		"dev": "bun run prepare:research && vite dev",
+		"build": "bun run prepare:research && bun run validate:data && vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"validate:data": "bun run scripts/validate-film-data.ts",
-		"test": "bun run validate:data && bun run check",
+		"validate:pdfs": "bun run scripts/run-pdf-audit.ts",
+		"restore:datasheets": "bun run scripts/run-pdf-audit.ts --restore",
+		"test": "bun run prepare:research && bun run validate:data && bun test scripts/validate-datasheets.test.ts scripts/film-research.test.ts && bun run check",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"prepare:research": "bun run scripts/prepare-research-assets.ts"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-vercel": "^6.3.1",

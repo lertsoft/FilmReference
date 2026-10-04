@@ -1,0 +1,992 @@
+[
+  {
+    "id": "kodak-professional-catalog",
+    "url": "https://www.kodakprofessional.com/photographers/film",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/photographers/film",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 38558,
+    "sha256": "f8f4586329f44b9ea392f0ae1ef02fcf9840c872b6e635a376a301cabadf9102",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-portra-800",
+    "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4040.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4040.pdf",
+    "contentType": "application/pdf",
+    "bytes": 426886,
+    "sha256": "13581198dffa01c5a2a38ab87d96a73cf2e2755b6514d55c65206fe621a60b5a"
+  },
+  {
+    "id": "kodak-ektachrome-e100",
+    "url": "https://www.kodakprofessional.com/photographers/film/color/filme-kodak-professional-ektachrome-e100/531",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/photographers/film/color/filme-kodak-professional-ektachrome-e100/531",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 35099,
+    "sha256": "322eb5d0b256bdf347b4594bb2df39da66a9c7a9e3f67dfee2c993a915e8bbfc",
+    "documentLinks": [
+      "https://www.kodakprofessional.com/sites/default/files/wysiwyg/E100%20FAQs%20PDF%202024.pdf",
+      "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/e4000_ektachrome_100.pdf"
+    ]
+  },
+  {
+    "id": "kodak-vision3",
+    "url": "https://www.kodak.com/en/motion/products/camera-films/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/en/motion/products/camera-films/",
+    "contentType": "text/html",
+    "bytes": 83293,
+    "sha256": "62e4c8d692dc654d9c5c6ef2de8b281e2eb687cbe008ceee041144cbf25d85b6",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-aerocolor-iv",
+    "url": "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
+    "contentType": "application/pdf",
+    "bytes": 268593,
+    "sha256": "de0bbc31dcde97f53f8a736e1e5e7becf8ead15911613936410ed2d3a5287adf"
+  },
+  {
+    "id": "cinestill-catalog",
+    "url": "https://cinestillfilm.com/collections/product-catalog",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cinestillfilm.com/collections/product-catalog",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 376402,
+    "sha256": "1a75932bbd8fdc141a40ec678248545c59ddcdac6b675890400abd01b5736a2f",
+    "documentLinks": []
+  },
+  {
+    "id": "cinestill-400d",
+    "url": "https://cinestillfilm.com/collections/the-400d-film-family/products/400dynamic-35mm",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cinestillfilm.com/collections/the-400d-film-family/products/400dynamic-35mm",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 517222,
+    "sha256": "7b87bde4df2cd698b02501105620399e58bd3c14240942deae0f77effcb48760",
+    "documentLinks": []
+  },
+  {
+    "id": "fujifilm-200",
+    "url": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-200/specifications",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-200/specifications",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 42942,
+    "sha256": "1b8e442c32a76d69b9bbbfc56ff5391ae8a0dba7bfda2ffc6c28e4657aee5cbd",
+    "documentLinks": [
+      "https://asset.fujifilm.com/master/americas/files/2022-02/112b0a02e409bdf6b5429648695770a4/fujifilm-200-speed-film_data-sheet.pdf"
+    ]
+  },
+  {
+    "id": "fujifilm-400",
+    "url": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-400/specifications",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.fujifilm.com/us/en/consumer/films/consumer-film/fujifilm-400/specifications",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 42963,
+    "sha256": "9329c897b072880bee054bc357db60283b4056f06dd485c6f69c79a7e27aeecd",
+    "documentLinks": [
+      "https://www.ishootfujifilm.com/uploads/SUPERIA%20400%20Data%20Sheet.pdf"
+    ]
+  },
+  {
+    "id": "fujifilm-reversal",
+    "url": "https://www.fujifilm.com/us/en/business/professional-photography/film/provia-100f",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.fujifilm.com/us/en/business/professional-photography/film/provia-100f",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 46156,
+    "sha256": "50c027ad9170536c341e7c21cc0d47c85c01b709c4a59f41659ff1c6e299ce6f",
+    "documentLinks": []
+  },
+  {
+    "id": "fujifilm-velvia-50",
+    "url": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-50/specifications",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-50/specifications",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 44682,
+    "sha256": "68321ea09d6f7a36ce2ff734e6ab47d1f89f70132e130b0e5d312500d1a4d14b",
+    "documentLinks": []
+  },
+  {
+    "id": "fujifilm-velvia-100",
+    "url": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-100",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.fujifilm.com/us/en/business/professional-photography/film/velvia-100",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 47019,
+    "sha256": "14fe73b3cb6f116bc0b019780c24fad0a77bbf23a931749202bd083258bb2a55",
+    "documentLinks": [
+      "https://asset.fujifilm.com/master/americas/files/2021-07/f7ce2a06ee24255524997417a77d6f34/FNAC_Velvia-100_SDS.pdf"
+    ]
+  },
+  {
+    "id": "harman-phoenix-ii",
+    "url": "https://www.harmantechnology.com/the-journey-continues-harman-photo-launches-harman-phoenix-ii/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.harmantechnology.com/the-journey-continues-harman-photo-launches-harman-phoenix-ii/?___store=harman_brochure&___from_store=harman_uk",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 129857,
+    "sha256": "8022d91ef18ce1abda40ec179113ea45b16d9926729050e3ca2ac00b4bd0efe6",
+    "documentLinks": []
+  },
+  {
+    "id": "harman-red-125",
+    "url": "https://www.harmanphoto.co.uk/harman-red-125-35mm",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.harmanphoto.co.uk/harman-red-125-35mm?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 99559,
+    "sha256": "cd55d991834cb07b1d282f19a8cdbfdd9f1ef009b799998e107ca4f8254fe9e5",
+    "documentLinks": [
+      "https://www.harmanphoto.co.uk/amfile/file/download/file/1965/product/2170/"
+    ]
+  },
+  {
+    "id": "harman-switch-azure",
+    "url": "https://www.harmanphoto.co.uk/harman-switch-azure-35mm",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.harmanphoto.co.uk/harman-switch-azure-35mm?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 97253,
+    "sha256": "734880b9edc41f9d0d52c8237ccba3c65419b0337cbd519c76e0321223ba8d55",
+    "documentLinks": [
+      "https://www.harmanphoto.co.uk/amfile/file/download/file/1969/product/2229/"
+    ]
+  },
+  {
+    "id": "lomography-color-negative",
+    "url": "https://cdn.downloads.lomography.com/downloads/color-negative-400-film-guide.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cdn.downloads.lomography.com/downloads/color-negative-400-film-guide.pdf",
+    "contentType": "application/pdf",
+    "bytes": 1676359,
+    "sha256": "09640b35d0e18be6a33d82241c28ac5d522422f10e9888ad20877fcbf09f4503"
+  },
+  {
+    "id": "lomography-lomochrome",
+    "url": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://shop.lomography.com/us/film/lomochrome-film?film_size=5443",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 353367,
+    "sha256": "f5c39d09e84ccb088fb60d93ecb92fec0a2628e94eb13626ebd815a633c963d5",
+    "documentLinks": []
+  },
+  {
+    "id": "wolfen-nc400",
+    "url": "https://filmotec.de/wp-content/uploads/2023/08/Datenblatt-Wolfen-NC400.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://filmotec.de/wp-content/uploads/2023/08/Datenblatt-Wolfen-NC400.pdf",
+    "contentType": "application/pdf",
+    "bytes": 494147,
+    "sha256": "084105d1ce137388c1b1cf2c556351ef9eab156b69a49502d0406a5b27f6ba44"
+  },
+  {
+    "id": "wolfen-nc500",
+    "url": "https://filmotec.de/wp-content/uploads/2023/04/Datenblatt-Wolfen-NC500.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://filmotec.de/wp-content/uploads/2023/04/Datenblatt-Wolfen-NC500.pdf",
+    "contentType": "application/pdf",
+    "bytes": 497370,
+    "sha256": "11689146898a7c3e101c1cd9442cceef4598afbb6636e0c1787516caf604b150"
+  },
+  {
+    "id": "adox-color-mission",
+    "url": "https://www.adox.de/adox-color-mission/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.adox.de/adox-color-mission/",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 141560,
+    "sha256": "e29035575966acb7cd290e91a9bb99f37c42b9bb21d2cb69536b995e13afdcd2",
+    "documentLinks": []
+  },
+  {
+    "id": "ilfocolor-catalog",
+    "url": "https://ilfocolor.com/ilfocolor-film/",
+    "checkedAt": "2026-10-02",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "ilfochrome-100",
+    "url": "https://ilfocolor.com/product/ilfochrome-color-reversal-film-36-exp/",
+    "checkedAt": "2026-10-02",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "lomo-color-100",
+    "url": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-100",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-100",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 367936,
+    "sha256": "69ec02f659ec0599ece6cfc64750e06d738464ca8580523470baad4b31a4d567",
+    "documentLinks": [
+      "https://cdn.downloads.lomography.com/downloads/color-negative-100-film-guide.pdf"
+    ]
+  },
+  {
+    "id": "lomo-color-800",
+    "url": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-800",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://shop.lomography.com/us/lomography-color-negative-35-mm-iso-800",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 362210,
+    "sha256": "6bfc69f044bbc353fb00be7c53dfb92f981cd764be040e31094947d34814d514",
+    "documentLinks": [
+      "https://cdn.downloads.lomography.com/downloads/color-negative-800-film-guide.pdf"
+    ]
+  },
+  {
+    "id": "kodak-portra-160-sheet",
+    "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4051.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4051.pdf",
+    "contentType": "application/pdf",
+    "bytes": 344440,
+    "sha256": "1f3430cd8e1b4ad370d8bbf8c648f6f5871a9911dfd5794613e9bbf3bbf9cb82"
+  },
+  {
+    "id": "kodak-portra-400-sheet",
+    "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf",
+    "contentType": "application/pdf",
+    "bytes": 359671,
+    "sha256": "70b15171673c5d01505f58ace448995ad72acbe5e401d1966563a61ac0712838"
+  },
+  {
+    "id": "kodak-ektar-100-sheet",
+    "url": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4046.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/sites/default/files/2025-07/e4046.pdf",
+    "contentType": "application/pdf",
+    "bytes": 328465,
+    "sha256": "38a41d47ad006cd563793033f83c8f9ef6cdd3c8300695c31facfc71d368f8db"
+  },
+  {
+    "id": "kodak-gold-200-sheet",
+    "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7022_Gold_200.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7022_Gold_200.pdf",
+    "contentType": "application/pdf",
+    "bytes": 244442,
+    "sha256": "9f19012f258b5e61be9b043c554483f01d338d0a8aff28163cb4ef6d7ddbe7df"
+  },
+  {
+    "id": "kodak-ultramax-400-sheet",
+    "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7023_max_400.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7023_max_400.pdf",
+    "contentType": "application/pdf",
+    "bytes": 245282,
+    "sha256": "598f44c39c2cd420554d9e7395ce7213e8bf9f1815fbf550dadaeb625826c77d"
+  },
+  {
+    "id": "kodak-current-color",
+    "url": "https://www.kodakprofessional.com/photographers/film/color",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/photographers/film/color",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 70129,
+    "sha256": "5f9af27338743f59e7721bb68d5f2b47c4c376b76ee1b32f50fcc0a7b485585d",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-ektacolor-160",
+    "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-160-film/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-160-film/",
+    "contentType": "text/html",
+    "bytes": 75677,
+    "sha256": "7a9816cd4e29317090e6c8212dfa349cb73293a3dd34cec5a227e2c801ba58fc",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-ektacolor-400",
+    "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-400-film/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-400-film/",
+    "contentType": "text/html",
+    "bytes": 79197,
+    "sha256": "e3222750a3998d2fc52fe0366520cd1ce6641bd2b0ce43ef439d77f6dcf04c69",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-ektacolor-800",
+    "url": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-800-film/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/en/still-film/product/professional/ektacolor/ektacolor-pro-800-film/",
+    "contentType": "text/html",
+    "bytes": 75650,
+    "sha256": "5fdf302bbc5f8203a9316222af642bad553833f50f3177941c34dcbe02fb570c",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-kodacolor-100",
+    "url": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-100-film/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-100-film/",
+    "contentType": "text/html",
+    "bytes": 68696,
+    "sha256": "61f69cf108c5343e9ebe72137885801610062c5b101c5e2b1a86c061f97e49ef",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-kodacolor-200",
+    "url": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-200-film/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/en/still-film/product/consumer/kodacolor-200-film/",
+    "contentType": "text/html",
+    "bytes": 70088,
+    "sha256": "d1a921389789d23b4583eedb4c65bea4992e0f324bc23a7dafb602678465d3de",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-verita-200d",
+    "url": "https://www.kodak.com/content/pdfs/motion/KODAK-VERITA-200D-5206-7206-technical-information.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/content/pdfs/motion/KODAK-VERITA-200D-5206-7206-technical-information.pdf",
+    "contentType": "application/pdf",
+    "bytes": 250124,
+    "sha256": "aa5bfd899003cf4a0ae5a86a33325e0eac2ed16b9fca61c8894532de1458bae2"
+  },
+  {
+    "id": "kodak-ektachrome-100d",
+    "url": "https://www.kodak.com/en/motion/product/camera-films/ektachrome/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/en/motion/product/camera-films/ektachrome/",
+    "contentType": "text/html",
+    "bytes": 75690,
+    "sha256": "32c09965cba10c323a54e3ccb3164ed68d96e6cb2e1ab582cb7154611a45df15",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-ahu-notice",
+    "url": "https://www.kodak.com/content/pdfs/motion/PCN082225-AHU-Cat-Number-Changes-WW.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/content/pdfs/motion/PCN082225-AHU-Cat-Number-Changes-WW.pdf",
+    "contentType": "application/pdf",
+    "bytes": 173651,
+    "sha256": "363ffb4d9ef49b584e04dadb827c0b692c7cfdfcd2e3ae4c34f3584518319745"
+  },
+  {
+    "id": "fuji-c200-sheet",
+    "url": "https://asset.fujifilm.com/www/pl/files/2019-09/cce1e1943550fc3e76c22411066f0100/films_c200_datasheet_01.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/cce1e1943550fc3e76c22411066f0100/films_c200_datasheet_01.pdf",
+    "contentType": "application/pdf",
+    "bytes": 687244,
+    "sha256": "fe9a94fb0adc8817e77156517ab8cfe60fe7ce1f6275cc223686db664d6f2629"
+  },
+  {
+    "id": "fuji-superia-sheet",
+    "url": "https://asset.fujifilm.com/www/pl/files/2019-09/af234c58ab3d3b67b41cde22b1155309/films_superia-xtra400_datasheet_01.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/af234c58ab3d3b67b41cde22b1155309/films_superia-xtra400_datasheet_01.pdf",
+    "contentType": "application/pdf",
+    "bytes": 354373,
+    "sha256": "7e77f9c3bd3001e40f8cafea55c73cdfda09fd1980b55b73862d6da87f6a11b2"
+  },
+  {
+    "id": "fuji-pro400h-sheet",
+    "url": "https://asset.fujifilm.com/www/pl/files/2019-09/d68b00b13f1b6234629342317be9cf2b/films_pro-400h_datasheet_01.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/d68b00b13f1b6234629342317be9cf2b/films_pro-400h_datasheet_01.pdf",
+    "contentType": "application/pdf",
+    "bytes": 444569,
+    "sha256": "9a2ca2d506cf57c7747ae5b9557d34a6102a76c009b2bb4eaedde829615205d6"
+  },
+  {
+    "id": "fuji-velvia50-sheet",
+    "url": "https://asset.fujifilm.com/www/pl/files/2019-09/3d88b84d7cbd43d8c3a32ca72d107ae4/films_velvia-50_datasheet_01.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/3d88b84d7cbd43d8c3a32ca72d107ae4/films_velvia-50_datasheet_01.pdf",
+    "contentType": "application/pdf",
+    "bytes": 538337,
+    "sha256": "668844e4cf81d5d234645c90d0b3217ed81c3be925a063b4752f7a71c3954d4c"
+  },
+  {
+    "id": "fuji-velvia100-sheet",
+    "url": "https://asset.fujifilm.com/www/pl/files/2019-09/0eb6f2c8057e9e186e6975edf8d493ae/films_velvia-100_datasheet_01.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/0eb6f2c8057e9e186e6975edf8d493ae/films_velvia-100_datasheet_01.pdf",
+    "contentType": "application/pdf",
+    "bytes": 442939,
+    "sha256": "4c57a27b978311ca2ef819f2bf2d74c757639d27f9f0bd94e5f49c4b1c3d5902"
+  },
+  {
+    "id": "fuji-provia-sheet",
+    "url": "https://asset.fujifilm.com/www/pl/files/2019-09/4ca5dfc19ecbea6b26c635b5079d6ff3/films_provia-100f_datasheet_01.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://asset.fujifilm.com/www/pl/files/2019-09/4ca5dfc19ecbea6b26c635b5079d6ff3/films_provia-100f_datasheet_01.pdf",
+    "contentType": "application/pdf",
+    "bytes": 215262,
+    "sha256": "e28d54e76e8fcdf44c8ffacc930b5b8f2ea54a7cdaeedfcc91790e68eb599de8"
+  },
+  {
+    "id": "fuji-historical-guide",
+    "url": "https://asset.fujifilm.com/www/us/files/2020-03/d52487c5c6f84e7f935c299491c5c1ff/ProfessionalFilmDataGuide.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://asset.fujifilm.com/www/us/files/2020-03/d52487c5c6f84e7f935c299491c5c1ff/ProfessionalFilmDataGuide.pdf",
+    "contentType": "application/pdf",
+    "bytes": 1740769,
+    "sha256": "64c6455651b9f13f5cd190219e4928d1fdf13ecf33859c4691d830bced8d3d36"
+  },
+  {
+    "id": "harman-phoenix-original",
+    "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1963/product/2143/?___from_store=harman_photo_uk&___store=harman_photo_brochure",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1963/product/2143/?___from_store=harman_photo_uk&___store=harman_photo_brochure",
+    "contentType": "application/pdf",
+    "bytes": 138931,
+    "sha256": "a1db5ae7e36558f56279b9fcdcda35b0d0aff94edb6b2553e659950acab666eb"
+  },
+  {
+    "id": "harman-red-sheet",
+    "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1965/product/2170/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1965/product/2170/?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+    "contentType": "application/pdf",
+    "bytes": 852813,
+    "sha256": "3c7328ae9b7b1ae6561d4dc9a60543e9819ec1b5db8514f1d89cf5dec7ad5053"
+  },
+  {
+    "id": "harman-azure-sheet",
+    "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1969/product/2229/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1969/product/2229/?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+    "contentType": "application/pdf",
+    "bytes": 329217,
+    "sha256": "b3be5897eabe215180077633d793973b521b182c969a8419385d3f01b9d1122b"
+  },
+  {
+    "id": "harman-scanning",
+    "url": "https://www.harmanphoto.co.uk/scanning-tips/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.harmanphoto.co.uk/scanning-tips/?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 80316,
+    "sha256": "6164ff3c1e62fbc0c0630e03ffd522f634d30b51a2d4f193281265d2a5790a6f",
+    "documentLinks": [
+      "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/",
+      "https://www.harmanphoto.co.uk/wp/wp-content/uploads/sites/3/2024/10/Phoenix-Scanning-Parameters-011024.pdf"
+    ]
+  },
+  {
+    "id": "cinestill-50d",
+    "url": "https://cinestillfilm.com/products/50daylight-36exp-135-fine-grain-color-film-35mm-roll",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cinestillfilm.com/products/50daylight-36exp-135-fine-grain-color-film-35mm-roll",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 665471,
+    "sha256": "82f16573631e7e524142a357795e194616575ab2b5a4b55e9a08186965033ca9",
+    "documentLinks": [
+      "https://cdn.shopify.com/s/files/1/0339/5113/files/Cs41_Liquid_Instructions.pdf?v=1786648892"
+    ]
+  },
+  {
+    "id": "cinestill-800t",
+    "url": "https://cinestillfilm.com/collections/800t-filmfamily",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cinestillfilm.com/collections/800t-filmfamily",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 194119,
+    "sha256": "2dbedceb145072b99a01becf66df867c16a86e9f1cff68a65eaf1222d6230da7",
+    "documentLinks": []
+  },
+  {
+    "id": "cinestill-faq",
+    "url": "https://cinestillfilm.com/pages/frequently-asked-questions",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cinestillfilm.com/pages/frequently-asked-questions",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 142350,
+    "sha256": "3255f6433beca6ec84b77b890a0318c4cc278396992277289b587e216aebf34b",
+    "documentLinks": []
+  },
+  {
+    "id": "lomo-sunkissed",
+    "url": "https://shop.lomography.com/us/lomochrome-color-92-sun-kissed-35-mm-iso-400",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://shop.lomography.com/us/lomochrome-color-92-sun-kissed-35-mm-iso-400",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 380599,
+    "sha256": "764456d22ad952a43227f882f3c810d96c6960b356c71233534d7287597679b8",
+    "documentLinks": []
+  },
+  {
+    "id": "lomo-classicolor",
+    "url": "https://shop.lomography.com/us/lomochrome-classicolor-35-mm-iso-200",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://shop.lomography.com/us/lomochrome-classicolor-35-mm-iso-200",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 327035,
+    "sha256": "85645f99dfa326aa60c168620f15409071007482e66c2a85a6b660db803798da",
+    "documentLinks": []
+  },
+  {
+    "id": "flic-film-catalog",
+    "url": "https://flicfilm.ca/film-and-paper/",
+    "checkedAt": "2026-10-02",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "santacolor-100",
+    "url": "https://santa1000.com/santacolor-100",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://santa1000.com/santacolor-100",
+    "contentType": "text/html;charset=utf-8",
+    "bytes": 150603,
+    "sha256": "adbd1675afeea5739c872a4bf8af92f26b37873876f0ab7354a4bf86e55053e1",
+    "documentLinks": []
+  },
+  {
+    "id": "reflx-500t",
+    "url": "https://reflxlab.com/products/reflx-lab-500t-color-negative-film-120",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://reflxlab.com/products/reflx-lab-500t-color-negative-film-120",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 338948,
+    "sha256": "3c0732769b840bbbd296c3cedbbae17916dd297ecf20e71e15e105a21da7a633",
+    "documentLinks": []
+  },
+  {
+    "id": "reflx-250d",
+    "url": "https://reflxlab.com/products/reflx-lab-250d-daylight-35mm-color-negative-film-ecn-2",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://reflxlab.com/products/reflx-lab-250d-daylight-35mm-color-negative-film-ecn-2",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 364024,
+    "sha256": "e63e602261959e0108d468cab9eb764d080def5f742b7328c9f4f9e3f061776a",
+    "documentLinks": []
+  },
+  {
+    "id": "reto-amber-640t",
+    "url": "https://retoproject.com/products/amber-640t-ahu-film-35mm-27exp",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://retoproject.com/products/amber-640t-ahu-film-35mm-27exp",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 150123,
+    "sha256": "eac10efcd2c477fec844733af6d624cc7b58a5a71f3d9b477750428aa39378f7",
+    "documentLinks": []
+  },
+  {
+    "id": "datacolor-checkr24",
+    "url": "https://www.datacolor.com/spyder/wp-content/uploads/2023/05/Spyder-Checkr-24-UserGuide.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.datacolor.com/spyder/wp-content/uploads/2023/05/Spyder-Checkr-24-UserGuide.pdf",
+    "contentType": "application/pdf",
+    "bytes": 1082147,
+    "sha256": "cc45a23537e67141eb00fc6b2d82d7c276de59a05e582d9434bacc83f11328d9"
+  },
+  {
+    "id": "kodak-vision3-50d-sheet",
+    "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-50D-5203-7203-technical-information.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-50D-5203-7203-technical-information.pdf",
+    "contentType": "application/pdf",
+    "bytes": 701126,
+    "sha256": "b4613661abed641671329eff3bd7d5686b268eb26b954ef1c27ea68f363caca6"
+  },
+  {
+    "id": "kodak-vision3-200t-sheet",
+    "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-200T-5213-7213-technical-information.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-200T-5213-7213-technical-information.pdf",
+    "contentType": "application/pdf",
+    "bytes": 705407,
+    "sha256": "6208b3938416434bb74fc628d102b59cd60cb1704510202496b46197796ec624"
+  },
+  {
+    "id": "kodak-vision3-250d-sheet",
+    "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-250D-5207-7207-technical-information.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-250D-5207-7207-technical-information.pdf",
+    "contentType": "application/pdf",
+    "bytes": 684722,
+    "sha256": "70adb298a7aabb285d986b720e07c87c27eb2361f0925aea2b15903c08282e16"
+  },
+  {
+    "id": "kodak-vision3-500t-sheet",
+    "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-5219-7219-technical-information.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-5219-7219-technical-information.pdf",
+    "contentType": "application/pdf",
+    "bytes": 747860,
+    "sha256": "6d037d8090373ee50d10bedfff3df14777a575dd107c50edcafc7ec5862d0972"
+  },
+  {
+    "id": "kodak-ektachrome-100d-sheet",
+    "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-EKTACHROME-100D-5294-7294-technical-information.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-EKTACHROME-100D-5294-7294-technical-information.pdf",
+    "contentType": "application/pdf",
+    "bytes": 684290,
+    "sha256": "3662edeefc00be8a0233df493e424452e7aea2d8cd672354808b64d46fa76dd6"
+  },
+  {
+    "id": "fujifilm-200-sheet",
+    "url": "https://asset.fujifilm.com/master/americas/files/2022-02/112b0a02e409bdf6b5429648695770a4/fujifilm-200-speed-film_data-sheet.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://asset.fujifilm.com/master/americas/files/2022-02/112b0a02e409bdf6b5429648695770a4/fujifilm-200-speed-film_data-sheet.pdf",
+    "contentType": "application/pdf",
+    "bytes": 537460,
+    "sha256": "afd2ef317d21e119545b4401f10b6438312f61dcab82e28ee609724a8b0dcc02"
+  },
+  {
+    "id": "fuji-400-linked-sheet",
+    "url": "https://www.ishootfujifilm.com/uploads/SUPERIA%20400%20Data%20Sheet.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.ishootfujifilm.com/uploads/SUPERIA%20400%20Data%20Sheet.pdf",
+    "contentType": "application/pdf",
+    "bytes": 538554,
+    "sha256": "7bbbf25ef56eb83a3319999d00c015e7dceb74102c8c5553f5d139337fc031a2"
+  },
+  {
+    "id": "lomo-color-100-guide",
+    "url": "https://cdn.downloads.lomography.com/downloads/color-negative-100-film-guide.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cdn.downloads.lomography.com/downloads/color-negative-100-film-guide.pdf",
+    "contentType": "application/pdf",
+    "bytes": 2068270,
+    "sha256": "750a0fa6002fcbaa64c91f7a6bac4909900c9cae7ffa925b8e48c438833a9a07"
+  },
+  {
+    "id": "lomo-color-800-guide",
+    "url": "https://cdn.downloads.lomography.com/downloads/color-negative-800-film-guide.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cdn.downloads.lomography.com/downloads/color-negative-800-film-guide.pdf",
+    "contentType": "application/pdf",
+    "bytes": 3006775,
+    "sha256": "388305584fc1be240efd3d364d9b668efb589154c0841bcdc95644dfa59d055f"
+  },
+  {
+    "id": "lomo-metropolis-guide",
+    "url": "https://cdn.downloads.lomography.com/downloads/lomochrome-metropolis-film-guide.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cdn.downloads.lomography.com/downloads/lomochrome-metropolis-film-guide.pdf",
+    "contentType": "application/pdf",
+    "bytes": 1548539,
+    "sha256": "fedf51c1bcf86c6e1b4f23f3a669340e39ed5bf5b8d5b90bca3f9ece79c01c30"
+  },
+  {
+    "id": "lomo-purple-guide",
+    "url": "https://cdn.downloads.lomography.com/downloads/lomochrome-purple-film-guide.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cdn.downloads.lomography.com/downloads/lomochrome-purple-film-guide.pdf",
+    "contentType": "application/pdf",
+    "bytes": 2161252,
+    "sha256": "0fb98ef8d13ae7d289f0fc7a70553a281e533e987d6fe72d186d0389b3505ec9"
+  },
+  {
+    "id": "lomo-turquoise-guide",
+    "url": "https://cdn.downloads.lomography.com/downloads/turquoise-film-guide.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cdn.downloads.lomography.com/downloads/turquoise-film-guide.pdf",
+    "contentType": "application/pdf",
+    "bytes": 2427118,
+    "sha256": "7dc765281a9b9ef2ee01fe1997104064f93b1104227b2a9a40f7ee7354173118"
+  },
+  {
+    "id": "kodak-proimage-mirror",
+    "url": "https://www.bhphotovideo.com/lit_files/519169.pdf",
+    "checkedAt": "2026-10-02",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "kodak-tmax-100-sheet",
+    "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4016_TMax_100.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4016_TMax_100.pdf",
+    "contentType": "application/pdf",
+    "bytes": 547354,
+    "sha256": "00518d7d1e296d6065f6e41ea3db999e5d8714679fb3d2b76d9a49eb207113be"
+  },
+  {
+    "id": "kodak-tmax-400-sheet",
+    "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4043_TMax_400.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/f4043_TMax_400.pdf",
+    "contentType": "application/pdf",
+    "bytes": 510102,
+    "sha256": "9bd252fdcf37019dc4fb73f40f4d316b28b814190a333b28e7d6c339689c9171"
+  },
+  {
+    "id": "kodak-reference-guide",
+    "url": "https://www.kodak.com/content/products-brochures/Film/kodak-essential-reference-guide-for-filmmakers.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodak.com/content/products-brochures/Film/kodak-essential-reference-guide-for-filmmakers.pdf",
+    "contentType": "application/pdf",
+    "bytes": 4405620,
+    "sha256": "9287c8980eeba96d5d2d794e4a90824da07d36a05926b624ba3333ff911b89d4"
+  },
+  {
+    "id": "vitale-resolution-paper",
+    "url": "https://cool.culturalheritage.org/videopreservation/library/estimating_on-film_image_resolution_v8.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cool.culturalheritage.org/videopreservation/library/estimating_on-film_image_resolution_v8.pdf",
+    "contentType": "application/pdf",
+    "bytes": 2316750,
+    "sha256": "73f23645692e819a89bd24f0c0e7cd23e757cc02aa2399e20bbe33121dde44c8",
+    "documentLinks": []
+  },
+  {
+    "id": "adox-cms20",
+    "url": "https://www.adoxphoto.com/Photo/films/cms20ii-en/",
+    "checkedAt": "2026-10-02",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1010)>"
+  },
+  {
+    "id": "candido-faq",
+    "url": "https://www.candidocollective.com/frequently-asked-questions",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.candidocollective.com/frequently-asked-questions",
+    "contentType": "text/html;charset=utf-8",
+    "bytes": 436880,
+    "sha256": "7237b15e9cb80f55a54d6af1c7d7f299abac80d062b35163f67054da085f58da",
+    "documentLinks": []
+  },
+  {
+    "id": "lomo-downloads",
+    "url": "https://cdn.downloads.lomography.com/downloads/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://cdn.downloads.lomography.com/downloads/",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 89127,
+    "sha256": "4801fcf2aef73e6c09ba43a9cfbe1a198d81bc72fca2fa61e19a58482a64324a",
+    "documentLinks": []
+  },
+  {
+    "id": "flic-home",
+    "url": "https://flicfilm.ca/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://flicfilm.ca/",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 73737,
+    "sha256": "3619940f7301c6e1518ad2025e1d26e482a40c94541d7592de99c913bad827ae",
+    "documentLinks": []
+  },
+  {
+    "id": "image-engineering-resolution",
+    "url": "https://www.image-engineering.de/en/resources/image-quality/resolution/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.image-engineering.de/en/resolution",
+    "contentType": "text/html; charset=utf-8",
+    "bytes": 315975,
+    "sha256": "f589695b6e00af5056eba74a94aacffcc79cf3f6c28c3a1c60168bac5267ac37",
+    "documentLinks": [
+      "https://www.image-engineering.de/content/library/conference_papers/before_2009/resolution_measurement.pdf"
+    ]
+  },
+  {
+    "id": "flic-film-catalog-current",
+    "url": "https://flicfilm.ca/film-paper/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://flicfilm.ca/film-paper/",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 216633,
+    "sha256": "05932100adf034b2357ec3f17965723eee4a6a1fd48ca4fe9335bfcaa61e0c0f",
+    "documentLinks": [
+      "https://flicfilm.ca/wp-content/uploads/2023/11/UltraPan-200-Developing-Times.pdf",
+      "https://flicfilm.ca/wp-content/uploads/2025/11/UltraPan-100-400-Developing-Times.pdf"
+    ]
+  },
+  {
+    "id": "harman-phoenix-ii-product",
+    "url": "https://www.harmanphoto.co.uk/harman-phoenix-ii-35mm",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.harmanphoto.co.uk/harman-phoenix-ii-35mm?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 97843,
+    "sha256": "bcccd8c5c3c1b92be695abde576c6b0a3b4bc856da4722e5b4c1b9fca7de2197",
+    "documentLinks": [
+      "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/"
+    ]
+  },
+  {
+    "id": "kodak-proimage-mirror2",
+    "url": "https://analogfilm.space/datasheets/kodak-proimage-100.pdf",
+    "checkedAt": "2026-10-02",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "adox-cms20-official",
+    "url": "https://www.adox.de/Technical_Informations/CMS20_ADOTECHII_instructions.pdf",
+    "checkedAt": "2026-10-02",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "harman-phoenix-ii-sheet",
+    "url": "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/?___store=harman_photo_brochure&___from_store=harman_photo_uk",
+    "contentType": "application/pdf",
+    "bytes": 216845,
+    "sha256": "f457c14b97b980dac7b12d05fa40fc397095431188576cf32cc647b9b95c4cae"
+  },
+  {
+    "id": "ilfocolor-vintage-product",
+    "url": "https://ilfocolor.com/products/ilford-ilfocolor-vintage-tone-400-plus-36-exp/",
+    "checkedAt": "2026-10-02",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "ilfocolor-vivid-japan",
+    "url": "https://ilford.co.jp/photo/product/vivid400/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://ilford.co.jp/photo/product/vivid400/",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 370746,
+    "sha256": "778e71da232cf0928f9122369eab990212092078426ae69095fd717eb1546fca",
+    "documentLinks": []
+  },
+  {
+    "id": "ilfochrome-japan",
+    "url": "https://ilford.co.jp/photo/product/ilfochrome100/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://ilford.co.jp/photo/product/ilfochrome100/",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 364322,
+    "sha256": "398845525e4d419f93eb27e27054656ab86c2adedc78dc9d88a2fa230745f1d8",
+    "documentLinks": []
+  },
+  {
+    "id": "kodak-proimage-archive",
+    "url": "https://analogfilm.space/assets/kodak-proimage-100.n3IH3y40.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://analogfilm.space/assets/kodak-proimage-100.n3IH3y40.pdf",
+    "contentType": "application/pdf",
+    "bytes": 50830,
+    "sha256": "f2d1a1faa32bbbc96ab4f69ffa5ee7d99f8bc554392dcec42f715fb934d92700"
+  },
+  {
+    "id": "adox-cms20-current",
+    "url": "https://www.adox.de/films/cms20ii-en/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.adox.de/films/cms20ii-en/",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 126737,
+    "sha256": "fe30fb2e6ac97838091d49be167bd593a8c68e22f80466188f274cf4ae45f561"
+  },
+  {
+    "id": "adox-cms20-current-sheet",
+    "url": "https://www.fotoimpex.de/shop/images/products/media/30945_5_PDF-Datasheet.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.fotoimpex.de/shop/images/products/media/30945_5_PDF-Datasheet.pdf",
+    "contentType": "application/pdf",
+    "bytes": 750381,
+    "sha256": "061d6112e9ab64b40724e772284764f67c52ab46e2a7b4dcad661fa2325a8a95"
+  },
+  {
+    "id": "ilfocolor-vintage-japan",
+    "url": "https://ilford.co.jp/photo/product/vintagetoneplus/",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://ilford.co.jp/photo/product/vintagetoneplus/",
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 364192,
+    "sha256": "3c1ad6569b22bb5b2517ec90c1c0488213577a3b9e87b8ae2058400881098bc5"
+  },
+  {
+    "id": "kodak-ektachrome-e100-sheet",
+    "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/e4000_ektachrome_100.pdf",
+    "checkedAt": "2026-10-02",
+    "status": 200,
+    "finalUrl": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/e4000_ektachrome_100.pdf",
+    "contentType": "application/pdf",
+    "bytes": 188792,
+    "sha256": "d6e6fa1497c4fc16010997b1a8510d9df3b4692e34c48599c8a4338d5768fab6"
+  }
+]

@@ -1,0 +1,394 @@
+[
+  {
+    "filmId": "kodak_portra_160",
+    "sourceFile": "static/datasheets/kodak_portra_160.pdf",
+    "sourceSha256": "1f3430cd8e1b4ad370d8bbf8c648f6f5871a9911dfd5794613e9bbf3bbf9cb82",
+    "page": 4,
+    "derivation": "graph-digitized-vector",
+    "thresholdPercent": 50,
+    "uncertainty": null,
+    "rangeMeaning": "Minimum and maximum across the three plotted color-layer curves; not a confidence interval.",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        349,
+        350,
+        552,
+        504
+      ],
+      "x10": 421.814,
+      "x100": 494.677,
+      "y50": 390.482
+    },
+    "curveReadings": [
+      {
+        "intersectionPdfPoints": [
+          476.765384,
+          390.482
+        ],
+        "cyclesPerMm": 56.77721
+      },
+      {
+        "intersectionPdfPoints": [
+          481.492468,
+          390.482
+        ],
+        "cyclesPerMm": 65.925038
+      },
+      {
+        "intersectionPdfPoints": [
+          461.492184,
+          390.482
+        ],
+        "cyclesPerMm": 35.039569
+      }
+    ],
+    "cyclesPerMmRange": [
+      35.039569,
+      65.925038
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "minimumSamplingMegapixels35mmRange": [
+      4.243178,
+      15.020158
+    ],
+    "mtf10": null,
+    "mtf10Reason": "MTF10 not extracted in this audit; no extrapolated limiting-resolution figure supplied.",
+    "warning": "Approximate film-only response threshold. Not limiting resolution, not independently measured, and not equivalent camera detail."
+  },
+  {
+    "filmId": "kodak_portra_400",
+    "sourceFile": "static/datasheets/kodak_portra_400.pdf",
+    "sourceSha256": "70b15171673c5d01505f58ace448995ad72acbe5e401d1966563a61ac0712838",
+    "page": 4,
+    "derivation": "graph-digitized-vector",
+    "thresholdPercent": 50,
+    "uncertainty": null,
+    "rangeMeaning": "Minimum and maximum across the three plotted color-layer curves; not a confidence interval.",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        348,
+        345,
+        552,
+        512
+      ],
+      "x10": 421.598,
+      "x100": 494.715,
+      "y50": 388.866
+    },
+    "curveReadings": [
+      {
+        "intersectionPdfPoints": [
+          484.48439,
+          388.866
+        ],
+        "cyclesPerMm": 72.456761
+      },
+      {
+        "intersectionPdfPoints": [
+          478.79937,
+          388.866
+        ],
+        "cyclesPerMm": 60.57962
+      },
+      {
+        "intersectionPdfPoints": [
+          465.310848,
+          388.866
+        ],
+        "cyclesPerMm": 39.613931
+      }
+    ],
+    "cyclesPerMmRange": [
+      39.613931,
+      72.456761
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "minimumSamplingMegapixels35mmRange": [
+      5.423375,
+      18.143939
+    ],
+    "mtf10": null,
+    "mtf10Reason": "MTF10 not extracted in this audit; no extrapolated limiting-resolution figure supplied.",
+    "warning": "Approximate film-only response threshold. Not limiting resolution, not independently measured, and not equivalent camera detail."
+  },
+  {
+    "filmId": "kodak_portra_800",
+    "sourceFile": "static/datasheets/kodak_portra_800.pdf",
+    "sourceSha256": "13581198dffa01c5a2a38ab87d96a73cf2e2755b6514d55c65206fe621a60b5a",
+    "page": 5,
+    "derivation": "graph-digitized-vector",
+    "thresholdPercent": 50,
+    "uncertainty": null,
+    "rangeMeaning": "Minimum and maximum across the three plotted color-layer curves; not a confidence interval.",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        71,
+        345,
+        275,
+        500
+      ],
+      "x10": 144.481,
+      "x100": 217.337,
+      "y50": 385.724
+    },
+    "curveReadings": [
+      {
+        "intersectionPdfPoints": [
+          207.333831,
+          385.724
+        ],
+        "cyclesPerMm": 72.895287
+      },
+      {
+        "intersectionPdfPoints": [
+          198.317726,
+          385.724
+        ],
+        "cyclesPerMm": 54.821012
+      },
+      {
+        "intersectionPdfPoints": [
+          183.047445,
+          385.724
+        ],
+        "cyclesPerMm": 33.83387
+      }
+    ],
+    "cyclesPerMmRange": [
+      33.83387,
+      72.895287
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "minimumSamplingMegapixels35mmRange": [
+      3.95619,
+      18.364226
+    ],
+    "mtf10": null,
+    "mtf10Reason": "MTF10 not extracted in this audit; no extrapolated limiting-resolution figure supplied.",
+    "warning": "Approximate film-only response threshold. Not limiting resolution, not independently measured, and not equivalent camera detail."
+  },
+  {
+    "filmId": "kodak_ektar_100",
+    "sourceFile": "static/datasheets/kodak_ektar_100.pdf",
+    "sourceSha256": "38a41d47ad006cd563793033f83c8f9ef6cdd3c8300695c31facfc71d368f8db",
+    "page": 4,
+    "derivation": "graph-digitized-vector",
+    "thresholdPercent": 50,
+    "uncertainty": null,
+    "rangeMeaning": "Minimum and maximum across the three plotted color-layer curves; not a confidence interval.",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        347,
+        358,
+        551,
+        512
+      ],
+      "x10": 420.478,
+      "x100": 493.326,
+      "y50": 398.269
+    },
+    "curveReadings": [
+      {
+        "intersectionPdfPoints": [
+          474.544706,
+          398.269
+        ],
+        "cyclesPerMm": 55.231289
+      },
+      {
+        "intersectionPdfPoints": [
+          473.256613,
+          398.269
+        ],
+        "cyclesPerMm": 53.027756
+      },
+      {
+        "intersectionPdfPoints": [
+          460.664671,
+          398.269
+        ],
+        "cyclesPerMm": 35.616479
+      }
+    ],
+    "cyclesPerMmRange": [
+      35.616479,
+      55.231289
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "minimumSamplingMegapixels35mmRange": [
+      4.384052,
+      10.542512
+    ],
+    "mtf10": null,
+    "mtf10Reason": "MTF10 not extracted in this audit; no extrapolated limiting-resolution figure supplied.",
+    "warning": "Approximate film-only response threshold. Not limiting resolution, not independently measured, and not equivalent camera detail."
+  },
+  {
+    "filmId": "kodak_ektachrome_e100",
+    "sourceFile": "static/datasheets/kodak_ektachrome_e100.pdf",
+    "sourceSha256": "d6e6fa1497c4fc16010997b1a8510d9df3b4692e34c48599c8a4338d5768fab6",
+    "page": 3,
+    "derivation": "graph-digitized-vector",
+    "thresholdPercent": 50,
+    "uncertainty": null,
+    "rangeMeaning": "Minimum and maximum across the three plotted color-layer curves; not a confidence interval.",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        357,
+        126,
+        561,
+        280
+      ],
+      "x10": 430.53,
+      "x100": 503.369,
+      "y50": 166.886
+    },
+    "curveReadings": [
+      {
+        "intersectionPdfPoints": [
+          478.457563,
+          166.886
+        ],
+        "cyclesPerMm": 45.498089
+      },
+      {
+        "intersectionPdfPoints": [
+          472.513116,
+          166.886
+        ],
+        "cyclesPerMm": 37.703562
+      },
+      {
+        "intersectionPdfPoints": [
+          463.790494,
+          166.886
+        ],
+        "cyclesPerMm": 28.617408
+      }
+    ],
+    "cyclesPerMmRange": [
+      28.617408,
+      45.498089
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "minimumSamplingMegapixels35mmRange": [
+      2.830312,
+      7.154183
+    ],
+    "mtf10": null,
+    "mtf10Reason": "MTF10 not extracted in this audit; no extrapolated limiting-resolution figure supplied.",
+    "warning": "Approximate film-only response threshold. Not limiting resolution, not independently measured, and not equivalent camera detail."
+  },
+  {
+    "filmId": "kodak_aerocolor_iv_2460",
+    "sourceFile": "static/datasheets/kodak_aerocolor_iv_2460.pdf",
+    "sourceSha256": "de0bbc31dcde97f53f8a736e1e5e7becf8ead15911613936410ed2d3a5287adf",
+    "page": 5,
+    "derivation": "graph-digitized-vector",
+    "thresholdPercent": 50,
+    "uncertainty": null,
+    "rangeMeaning": "Minimum and maximum across the three plotted color-layer curves; not a confidence interval.",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        359,
+        77,
+        563,
+        231
+      ],
+      "x10": 432.413,
+      "x100": 505.265,
+      "y50": 117.693
+    },
+    "curveReadings": [
+      {
+        "intersectionPdfPoints": [
+          459.519383,
+          117.693
+        ],
+        "cyclesPerMm": 23.554542
+      },
+      {
+        "intersectionPdfPoints": [
+          475.378077,
+          117.693
+        ],
+        "cyclesPerMm": 38.882875
+      },
+      {
+        "intersectionPdfPoints": [
+          463.264912,
+          117.693
+        ],
+        "cyclesPerMm": 26.514748
+      }
+    ],
+    "cyclesPerMmRange": [
+      23.554542,
+      38.882875
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "minimumSamplingMegapixels35mmRange": [
+      1.917446,
+      5.22505
+    ],
+    "mtf10": null,
+    "mtf10Reason": "MTF10 not extracted in this audit; no extrapolated limiting-resolution figure supplied.",
+    "warning": "Approximate film-only response threshold. Not limiting resolution, not independently measured, and not equivalent camera detail."
+  },
+  {
+    "filmId": "kodak_verita_200d",
+    "sourceFile": "static/datasheets/kodak_verita_200d.pdf",
+    "sourceSha256": "aa5bfd899003cf4a0ae5a86a33325e0eac2ed16b9fca61c8894532de1458bae2",
+    "page": 3,
+    "derivation": "graph-digitized-vector",
+    "thresholdPercent": 50,
+    "uncertainty": null,
+    "rangeMeaning": "Minimum and maximum across the three plotted color-layer curves; not a confidence interval.",
+    "calibrationPdfPoints": {
+      "plotBounds": [
+        68,
+        229,
+        270,
+        366
+      ],
+      "x10": 169.1145712,
+      "x100": 269.684596,
+      "y50": 288.3916181
+    },
+    "curveReadings": [
+      {
+        "intersectionPdfPoints": [
+          227.012041,
+          288.3916181
+        ],
+        "cyclesPerMm": 37.64377
+      },
+      {
+        "intersectionPdfPoints": [
+          234.267614,
+          288.3916181
+        ],
+        "cyclesPerMm": 44.446503
+      },
+      {
+        "intersectionPdfPoints": [
+          217.737817,
+          288.3916181
+        ],
+        "cyclesPerMm": 30.442234
+      }
+    ],
+    "cyclesPerMmRange": [
+      30.442234,
+      44.446503
+    ],
+    "unitInterpretation": "Published axis explicitly states cycles/mm; one cycle is one line pair.",
+    "minimumSamplingMegapixels35mmRange": [
+      3.202778,
+      6.827299
+    ],
+    "mtf10": null,
+    "mtf10Reason": "MTF10 not extracted in this audit; no extrapolated limiting-resolution figure supplied.",
+    "warning": "Approximate film-only response threshold. Not limiting resolution, not independently measured, and not equivalent camera detail."
+  }
+]

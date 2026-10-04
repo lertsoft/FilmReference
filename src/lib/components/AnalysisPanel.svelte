@@ -5,9 +5,16 @@
   import { sourceById } from "$lib/data/sources";
   import { getAssumptionProfile } from "$lib/data/assumptionProfiles";
   import { getFilmDatasheet } from "$lib/data/datasheets";
+  import {
+    getFilmDocumentation,
+    documentationLabels,
+  } from "$lib/data/datasheetAudit";
   import { t } from "$lib/i18n";
+  import ResearchSummary from "./ResearchSummary.svelte";
 
-  interface Props { selectedFilms: FilmStock[]; }
+  interface Props {
+    selectedFilms: FilmStock[];
+  }
   let { selectedFilms }: Props = $props();
   const colors = ["#ef4444", "#f59e0b", "#8b5cf6"];
 </script>
@@ -15,16 +22,36 @@
 <div class="analysis-container">
   <header class="analysis-header">
     <div class="header-icon" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path
+          d="M2 12l10 5 10-5"
+        />
       </svg>
     </div>
-    <div class="header-text"><h2>{$t.smartAnalysis}</h2><span class="header-badge">{$t.colorScience}</span></div>
+    <div class="header-text">
+      <h2>{$t.smartAnalysis}</h2>
+      <span class="header-badge">{$t.colorScience}</span>
+    </div>
   </header>
   {#if selectedFilms.length === 0}
     <div class="empty-state">
       <div class="empty-icon" aria-hidden="true">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" /></svg>
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          ><circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" /></svg
+        >
       </div>
       <p>{$t.selectFilmPrompt}</p>
     </div>
@@ -32,7 +59,14 @@
     {#if selectedFilms.length > 1}
       <div class="comparison-summary">
         <div class="summary-title">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
             <path d="M18 20V10" /><path d="M12 20V4" /><path d="M6 20v-6" />
           </svg>
           <span>{$t.reportedDeltaTitle} (Comparison)</span>
@@ -41,10 +75,16 @@
           {#each selectedFilms as film, idx}
             {@const metric = film.rendition?.overallSaturationDelta}
             <div class="summary-chip">
-              <span class="chip-color-dot" style="background: {colors[idx]}"></span>
+              <span class="chip-color-dot" style="background: {colors[idx]}"
+              ></span>
               <span class="chip-name">{film.name}:</span>
               {#if metric}
-                <span class="chip-val" class:positive={metric.value > 0 && metric.unit === 'percent-delta'} class:negative={metric.value < 0}>
+                <span
+                  class="chip-val"
+                  class:positive={metric.value > 0 &&
+                    metric.unit === "percent-delta"}
+                  class:negative={metric.value < 0}
+                >
                   {formatMeasurement(metric)}
                 </span>
               {:else}
@@ -64,14 +104,24 @@
           <header class="record-header">
             <div class="record-header-left">
               {#if film.image}
-                <img src={film.image} alt="" class="record-thumb" loading="lazy" />
+                <img
+                  src={film.image}
+                  alt={`${film.name} film packaging`}
+                  width="160"
+                  height="160"
+                  decoding="async"
+                  class="record-thumb"
+                  loading="lazy"
+                />
               {/if}
               <div>
                 <span class="index">0{i + 1}</span>
                 <h3>{film.name}</h3>
               </div>
             </div>
-            <span class={`badge badge-${film.verificationStatus}`}>{film.verificationStatus}</span>
+            <span class={`badge badge-${film.verificationStatus}`}
+              >{film.verificationStatus}</span
+            >
           </header>
           <p class="description">{film.description}</p>
 
@@ -80,7 +130,14 @@
             <section class="assumption-card">
               <div class="assumption-card-header">
                 <div class="assumption-card-title">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <polygon points="12 2 2 7 12 12 22 7 12 2" />
                     <polyline points="2 17 12 22 22 17" />
                     <polyline points="2 12 12 17 22 12" />
@@ -88,19 +145,14 @@
                   <span>Assumption Profile</span>
                 </div>
                 <span class="assumption-basis-badge {assumption.basis}">
-                  {assumption.basis === "video-transcription" ? "Video Transcription" : "Datasheet Heuristic"}
+                  {assumption.basis === "video-transcription"
+                    ? "Video Transcription"
+                    : "Datasheet Heuristic"}
                 </span>
               </div>
               <p class="assumption-notes-text">{assumption.notes}</p>
               <div class="hue-mini-grid">
-                {#each [
-                  { label: "R", val: assumption.values.red, color: "#ef4444" },
-                  { label: "Y", val: assumption.values.yellow, color: "#eab308" },
-                  { label: "G", val: assumption.values.green, color: "#22c55e" },
-                  { label: "C", val: assumption.values.cyan, color: "#06b6d4" },
-                  { label: "B", val: assumption.values.blue, color: "#3b82f6" },
-                  { label: "M", val: assumption.values.magenta, color: "#d946ef" }
-                ] as h}
+                {#each [{ label: "R", val: assumption.values.red, color: "#ef4444" }, { label: "Y", val: assumption.values.yellow, color: "#eab308" }, { label: "G", val: assumption.values.green, color: "#22c55e" }, { label: "C", val: assumption.values.cyan, color: "#06b6d4" }, { label: "B", val: assumption.values.blue, color: "#3b82f6" }, { label: "M", val: assumption.values.magenta, color: "#d946ef" }] as h}
                   <div class="hue-mini-cell">
                     <span class="hue-dot" style="background: {h.color}"></span>
                     <span class="hue-label">{h.label}</span>
@@ -111,19 +163,30 @@
             </section>
           {/if}
 
+          <ResearchSummary filmId={film.id} />
+
           <!-- Technical Data Sheet Card -->
           {#if getFilmDatasheet(film.id)}
             {@const ds = getFilmDatasheet(film.id)!}
             <section class="datasheet-card">
               <div class="datasheet-card-header">
                 <div class="datasheet-card-title">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                     <line x1="16" y1="13" x2="8" y2="13" />
                     <line x1="16" y1="17" x2="8" y2="17" />
                   </svg>
-                  <span>Technical Data Sheet</span>
+                  <span>{documentationLabels[ds.documentKind]}</span>
                 </div>
                 {#if ds.publicationCode}
                   <span class="datasheet-code-badge">{ds.publicationCode}</span>
@@ -141,12 +204,21 @@
                   class="datasheet-action-btn primary"
                   download={ds.filename}
                 >
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
-                  <span>Download PDF ({(ds.fileSizeBytes / 1024).toFixed(0)} KB)</span>
+                  <span
+                    >Download PDF ({(ds.fileSizeBytes / 1024).toFixed(0)} KB)</span
+                  >
                 </a>
                 <a
                   href={ds.path}
@@ -156,16 +228,42 @@
                 >
                   <span>View PDF ↗</span>
                 </a>
+                <a
+                  href={ds.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="datasheet-action-btn secondary">Source ↗</a
+                >
               </div>
             </section>
+          {:else if getFilmDocumentation(film.id)}
+            {@const review = getFilmDocumentation(film.id)!}
+            <section class="datasheet-card">
+              <p class="datasheet-title-text">
+                {documentationLabels[review.status]}
+              </p>
+              <p class="datasheet-notes-text">{review.reason}</p>
+              <a
+                href="/research#datasheets"
+                class="datasheet-action-btn secondary">Datasheet findings ↗</a
+              >
+            </section>
           {/if}
-
           <!-- Reported Saturation Delta Card -->
           <section class="delta-card">
             <div class="delta-card-header">
               <div class="delta-card-title">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M18 20V10" /><path d="M12 20V4" /><path d="M6 20v-6" />
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M18 20V10" /><path d="M12 20V4" /><path
+                    d="M6 20v-6"
+                  />
                 </svg>
                 <span>{$t.reportedDeltaTitle}</span>
               </div>
@@ -173,7 +271,8 @@
                 {@const metric = film.rendition.overallSaturationDelta}
                 <span
                   class="delta-value-badge"
-                  class:positive={metric.value > 0 && metric.unit === "percent-delta"}
+                  class:positive={metric.value > 0 &&
+                    metric.unit === "percent-delta"}
                   class:negative={metric.value < 0}
                 >
                   {formatMeasurement(metric)}
@@ -190,17 +289,29 @@
                   {#if metric.unit === "percent-difference-magnitude"}
                     <div
                       class="delta-meter-fill unresolved"
-                      style="left: calc(50% - {Math.min(45, Math.abs(metric.value) * 1.8)}%); width: {Math.min(90, Math.abs(metric.value) * 3.6)}%;"
+                      style="left: calc(50% - {Math.min(
+                        45,
+                        Math.abs(metric.value) * 1.8,
+                      )}%); width: {Math.min(
+                        90,
+                        Math.abs(metric.value) * 3.6,
+                      )}%;"
                     ></div>
                   {:else if metric.value < 0}
                     <div
                       class="delta-meter-fill negative"
-                      style="right: 50%; width: {Math.min(48, Math.abs(metric.value) * 2)}%;"
+                      style="right: 50%; width: {Math.min(
+                        48,
+                        Math.abs(metric.value) * 2,
+                      )}%;"
                     ></div>
                   {:else}
                     <div
                       class="delta-meter-fill positive"
-                      style="left: 50%; width: {Math.min(48, Math.abs(metric.value) * 2)}%;"
+                      style="left: 50%; width: {Math.min(
+                        48,
+                        Math.abs(metric.value) * 2,
+                      )}%;"
                     ></div>
                   {/if}
                 </div>
@@ -214,11 +325,14 @@
               <div class="delta-summary-row">
                 <p class="delta-reading">
                   {#if metric.unit === "percent-difference-magnitude"}
-                    <strong>|{metric.value}%| delta</strong> relative to digital target (polarity not stated in narration)
+                    <strong>|{metric.value}%| delta</strong> relative to digital
+                    target (polarity not stated)
                   {:else if metric.value < 0}
-                    <strong>{Math.abs(metric.value)}% less saturated</strong> than digital target baseline
+                    <strong>{Math.abs(metric.value)}% less saturated</strong> than
+                    digital target baseline
                   {:else}
-                    <strong>{metric.value}% more saturated</strong> than digital target baseline
+                    <strong>{metric.value}% more saturated</strong> than digital
+                    target baseline
                   {/if}
                 </p>
                 {#if typeof metric.timestampSeconds === "number"}
@@ -228,23 +342,42 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
                       <polygon points="5 3 19 12 5 21 5 3" />
                     </svg>
-                    <span>Source video {Math.floor(metric.timestampSeconds / 60)}:{String(metric.timestampSeconds % 60).padStart(2, "0")} ↗</span>
+                    <span
+                      >Source video {Math.floor(
+                        metric.timestampSeconds / 60,
+                      )}:{String(metric.timestampSeconds % 60).padStart(2, "0")}
+                      ↗</span
+                    >
                   </a>
                 {/if}
               </div>
               <p class="fine-print">
-                <b>Method:</b> {metric.method} · <b>Uncertainty:</b> {metric.uncertainty === null ? metric.uncertaintyNote : `±${metric.uncertainty}%`}
+                <b>Method:</b>
+                {metric.method} · <b>Uncertainty:</b>
+                {metric.uncertainty === null
+                  ? metric.uncertaintyNote
+                  : `±${metric.uncertainty}%`}
               </p>
             {:else if film.rendition?.saturationByHue}
               <div class="delta-notice-inline">
-                <p>No overall saturation aggregate reported in source video. 6-axis hue approximations available in Assumption chart.</p>
+                <p>
+                  No overall saturation aggregate reported in source video.
+                  6-axis hue approximations available in Assumption chart.
+                </p>
               </div>
             {:else}
               <div class="delta-notice-inline">
-                <p>No reported saturation delta published for this film stock.</p>
+                <p>
+                  No reported saturation delta published for this film stock.
+                </p>
               </div>
             {/if}
           </section>
@@ -253,56 +386,145 @@
             <h4>Manufacturer Specifications</h4>
           </div>
           <dl class="spec-grid">
-            <div><dt>Speed</dt><dd>{film.speed.label}</dd></div><div><dt>Process</dt><dd>{film.process}</dd></div>
-            <div><dt>Lifecycle</dt><dd>{film.lifecycle}</dd></div><div><dt>Formats</dt><dd>{film.formats.join(", ")}</dd></div>
-            <div><dt>Generation</dt><dd>{film.generation ?? "not established"}</dd></div><div><dt>Emulsion family</dt><dd>{film.emulsionFamilyId}</dd></div>
+            <div>
+              <dt>Speed</dt>
+              <dd>{film.speed.label}</dd>
+            </div>
+            <div>
+              <dt>Process</dt>
+              <dd>{film.process}</dd>
+            </div>
+            <div>
+              <dt>Lifecycle</dt>
+              <dd>{film.lifecycle}</dd>
+            </div>
+            <div>
+              <dt>Formats</dt>
+              <dd>{film.formats.join(", ")}</dd>
+            </div>
+            <div>
+              <dt>Generation</dt>
+              <dd>{film.generation ?? "not established"}</dd>
+            </div>
+            <div>
+              <dt>Emulsion family</dt>
+              <dd>{film.emulsionFamilyId}</dd>
+            </div>
           </dl>
 
-          {#if film.bestFor && film.bestFor.length}
-            <section class="block applications-block">
-              <h4>Recommended Applications</h4>
-              <div class="tag-list">
-                {#each film.bestFor as tag}
-                  <span class="app-tag">{tag}</span>
+          <details class="supporting-details">
+            <summary>Study notes &amp; sources</summary>
+            {#if film.bestFor && film.bestFor.length}
+              <section class="block applications-block">
+                <h4>Recommended Applications</h4>
+                <div class="tag-list">
+                  {#each film.bestFor as tag}
+                    <span class="app-tag">{tag}</span>
+                  {/each}
+                </div>
+                <p class="fine-print">
+                  Manufacturer marketing and community guidance; not
+                  experimental color measurements.
+                </p>
+              </section>
+            {/if}
+
+            {#if film.rendition}
+              <section class="block rendition-block">
+                <h4>Empirical Rendition Study (PARVEC Part 1)</h4>
+                <p>{film.rendition.summary}</p>
+                {#if film.rendition.saturationByHue}
+                  <div class="metric">
+                    <strong>Six-axis overlay</strong><span
+                      >Source-linked saturation ratios; uncertainty is recorded
+                      per channel.</span
+                    >
+                  </div>
+                {/if}
+                {#if film.rendition.hueObservations.length}
+                  <dl class="observations">
+                    {#each film.rendition.hueObservations as observation}<div>
+                        <dt>{observation.family}</dt>
+                        <dd>{observation.observation}</dd>
+                      </div>{/each}
+                  </dl>
+                {/if}
+                <details>
+                  <summary>Method and limitations</summary>
+                  <p>{film.rendition.methodology}</p>
+                  <ul>
+                    {#each film.rendition.limitations as limitation}<li>
+                        {limitation}
+                      </li>{/each}
+                  </ul>
+                </details>
+              </section>
+            {:else}
+              <section class="block withheld">
+                <b>Specification record only.</b> No defensible rendition study is
+                attached, so no numeric color result is shown.
+              </section>
+            {/if}
+
+            {#if evidence}
+              <section class="block evidence">
+                <div class="evidence-heading">
+                  <h4>PARVEC analysis frame</h4>
+                  <span>{evidence.timestampLabel}</span>
+                </div>
+                {#if evidence.rightsStatus === "cleared" && evidence.publicPath}
+                  <img
+                    src={evidence.publicPath}
+                    width={evidence.cropDimensions.width}
+                    height={evidence.cropDimensions.height}
+                    decoding="async"
+                    alt={`${film.name} vectorscope analysis frame from PARVEC at ${evidence.timestampLabel}`}
+                    loading="lazy"
+                  />
+                {:else}
+                  <div class="rights-gate">
+                    <span
+                      >Frame archived · rights review {evidence.rightsStatus ===
+                      "pending-review"
+                        ? "pending"
+                        : "requires link-only use"}</span
+                    ><a
+                      href={evidence.deepLink}
+                      target="_blank"
+                      rel="noopener noreferrer">Open timestamped source ↗</a
+                    >
+                  </div>
+                {/if}
+                <p class="fine-print">
+                  Captured {evidence.capturedAt} · {evidence.cropDimensions
+                    .width}×{evidence.cropDimensions.height} JPEG · SHA-256 {evidence.cropSha256.slice(
+                    0,
+                    12,
+                  )}…
+                </p>
+              </section>
+            {/if}
+
+            <section class="block sources">
+              <h4>Specification sources</h4>
+              <ul>
+                {#each film.specificationSourceIds as sourceId}
+                  {@const source = sourceById.get(sourceId)}
+                  {#if source}<li>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer">{source.title} ↗</a
+                      ><span
+                        >{source.official
+                          ? "first-party"
+                          : "research source"}</span
+                      >
+                    </li>{/if}
                 {/each}
-              </div>
-              <p class="fine-print">Manufacturer marketing and community guidance; not experimental color measurements.</p>
+              </ul>
             </section>
-          {/if}
-
-          {#if film.rendition}
-            <section class="block rendition-block">
-              <h4>Empirical Rendition Study (PARVEC Part 1)</h4><p>{film.rendition.summary}</p>
-              {#if film.rendition.saturationByHue}
-                <div class="metric"><strong>Six-axis overlay</strong><span>Source-linked saturation ratios; uncertainty is recorded per channel.</span></div>
-              {/if}
-              {#if film.rendition.hueObservations.length}
-                <dl class="observations">{#each film.rendition.hueObservations as observation}<div><dt>{observation.family}</dt><dd>{observation.observation}</dd></div>{/each}</dl>
-              {/if}
-              <details><summary>Method and limitations</summary><p>{film.rendition.methodology}</p><ul>{#each film.rendition.limitations as limitation}<li>{limitation}</li>{/each}</ul></details>
-            </section>
-          {:else}
-            <section class="block withheld"><b>Specification record only.</b> No defensible rendition study is attached, so no numeric color result is shown.</section>
-          {/if}
-
-          {#if evidence}
-            <section class="block evidence">
-              <div class="evidence-heading"><h4>PARVEC analysis frame</h4><span>{evidence.timestampLabel}</span></div>
-              {#if evidence.rightsStatus === "cleared" && evidence.publicPath}
-                <img src={evidence.publicPath} alt={`${film.name} vectorscope analysis frame from PARVEC at ${evidence.timestampLabel}`} loading="lazy" />
-              {:else}
-                <div class="rights-gate"><span>Frame archived · rights review {evidence.rightsStatus === "pending-review" ? "pending" : "requires link-only use"}</span><a href={evidence.deepLink} target="_blank" rel="noopener noreferrer">Open timestamped source ↗</a></div>
-              {/if}
-              <p class="fine-print">Captured {evidence.capturedAt} · {evidence.cropDimensions.width}×{evidence.cropDimensions.height} JPEG · SHA-256 {evidence.cropSha256.slice(0, 12)}…</p>
-            </section>
-          {/if}
-
-          <section class="block sources"><h4>Specification sources</h4><ul>
-            {#each film.specificationSourceIds as sourceId}
-              {@const source = sourceById.get(sourceId)}
-              {#if source}<li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a><span>{source.official ? "first-party" : "research source"}</span></li>{/if}
-            {/each}
-          </ul></section>
+          </details>
         </article>
       {/each}
     </div>
@@ -310,12 +532,57 @@
 </div>
 
 <style>
-  .analysis-container { height: 100%; display: flex; flex-direction: column; }
-  .analysis-header { display: flex; align-items: center; gap: .75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.25rem; }
-  .header-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: linear-gradient(135deg, rgba(139, 92, 246, .2), rgba(6, 182, 212, .2)); border-radius: 10px; color: var(--accent-primary); }
-  .header-text h2 { font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0 0 .125rem; }
-  .header-badge { font-size: .7rem; color: var(--accent-primary); background: rgba(139, 92, 246, .15); padding: .125rem .5rem; border-radius: 9999px; }
-  .badge, dt, .fine-print { font-family: 'JetBrains Mono', monospace; }
+  .supporting-details {
+    border-top: 1px solid var(--border-medium);
+    margin-top: 16px;
+  }
+  .supporting-details > summary {
+    font-size: 12px;
+    padding: 14px 0;
+    color: var(--text-primary);
+  }
+
+  .analysis-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .analysis-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-elevated);
+    border-radius: 10px;
+    color: var(--accent-primary);
+  }
+  .header-text h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.125rem;
+  }
+  .header-badge {
+    font-size: 0.7rem;
+    color: var(--accent-primary);
+    background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+  }
+  .badge,
+  dt,
+  .fine-print {
+    font-family: "JetBrains Mono", monospace;
+  }
 
   /* Comparison summary strip */
   .comparison-summary {
@@ -363,25 +630,92 @@
     font-size: 0.65rem;
   }
   .chip-val {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: "JetBrains Mono", monospace;
     font-weight: 600;
     font-size: 0.7rem;
   }
-  .chip-val.positive { color: #f59e0b; }
-  .chip-val.negative { color: #06b6d4; }
-  .chip-val.muted { color: var(--text-muted); font-weight: normal; font-size: 0.65rem; }
+  .chip-val.positive {
+    color: var(--accent-warning);
+  }
+  .chip-val.negative {
+    color: var(--accent-secondary);
+  }
+  .chip-val.muted {
+    color: var(--text-muted);
+    font-weight: normal;
+    font-size: 0.65rem;
+  }
 
-  .records { overflow-y: auto; display: grid; gap: 1rem; padding-right: .25rem; }
-  .record { border: 1px solid var(--border-subtle); border-left: 3px solid var(--film-color); border-radius: 8px; background: var(--bg-secondary); padding: 1rem; min-width: 0; }
-  .record-header { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
-  .record-header-left { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
-  .record-thumb { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; background: var(--bg-card); padding: 2px; border: 1px solid var(--border-subtle); flex-shrink: 0; }
-  .record-header h3 { font-size: .9rem; font-weight: 600; }
-  .index { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--film-color); }
-  .badge { font-size: .55rem; text-transform: uppercase; letter-spacing: .07em; border: 1px solid currentColor; padding: .2rem .35rem; color: var(--text-muted); }
-  .badge-estimated, .badge-conflicting { color: var(--accent-warning); } .badge-verified, .badge-reported { color: var(--accent-success); }
-  .measurement-source { font-size: .72rem; }
-  .description { color: var(--text-secondary); line-height: 1.55; font-size: .8rem; margin: .8rem 0; }
+  .records {
+    overflow-y: auto;
+    display: grid;
+    gap: 1rem;
+    padding-right: 0.25rem;
+  }
+  .record {
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--film-color);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    padding: 1rem;
+    min-width: 0;
+  }
+  .record-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .record-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+  .record-thumb {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: var(--bg-card);
+    padding: 2px;
+    border: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+  .record-header h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .index {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    color: var(--film-color);
+  }
+  .badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    border: 1px solid currentColor;
+    padding: 0.2rem 0.35rem;
+    color: var(--text-muted);
+  }
+  .badge-estimated,
+  .badge-conflicting {
+    color: var(--accent-warning);
+  }
+  .badge-verified,
+  .badge-reported {
+    color: var(--accent-success);
+  }
+  .measurement-source {
+    font-size: 0.72rem;
+  }
+  .description {
+    color: var(--text-secondary);
+    line-height: 1.55;
+    font-size: 0.8rem;
+    margin: 0.8rem 0;
+  }
 
   /* Assumption Profile Card */
   .assumption-card {
@@ -409,20 +743,20 @@
     font-weight: 600;
   }
   .assumption-basis-badge {
-    font-size: 0.6rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-family: "JetBrains Mono", monospace;
     padding: 0.1rem 0.4rem;
     border-radius: 4px;
     letter-spacing: 0.03em;
   }
   .assumption-basis-badge.video-transcription {
     background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
+    color: var(--accent-success);
     border: 1px solid rgba(16, 185, 129, 0.25);
   }
   .assumption-basis-badge.datasheet-heuristic {
     background: rgba(6, 182, 212, 0.12);
-    color: #06b6d4;
+    color: var(--accent-secondary);
     border: 1px solid rgba(6, 182, 212, 0.25);
   }
   .assumption-notes-text {
@@ -458,7 +792,7 @@
   }
   .hue-mini-cell .hue-value {
     font-size: 0.65rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: "JetBrains Mono", monospace;
     color: var(--text-primary);
   }
 
@@ -488,7 +822,7 @@
     font-weight: 600;
   }
   .delta-value-badge {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: "JetBrains Mono", monospace;
     font-size: 0.82rem;
     font-weight: 700;
     padding: 0.15rem 0.45rem;
@@ -498,12 +832,12 @@
     color: var(--film-color);
   }
   .delta-value-badge.positive {
-    color: #f59e0b;
+    color: var(--accent-warning);
     background: rgba(245, 158, 11, 0.1);
     border-color: rgba(245, 158, 11, 0.3);
   }
   .delta-value-badge.negative {
-    color: #06b6d4;
+    color: var(--accent-secondary);
     background: rgba(6, 182, 212, 0.1);
     border-color: rgba(6, 182, 212, 0.3);
   }
@@ -551,7 +885,7 @@
     justify-content: space-between;
     font-size: 0.52rem;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: "JetBrains Mono", monospace;
     margin-top: 0.2rem;
   }
   .center-label {
@@ -580,17 +914,17 @@
     gap: 0.35rem;
     font-size: 0.65rem;
     color: var(--accent-primary);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: "JetBrains Mono", monospace;
     text-decoration: none;
     padding: 0.2rem 0.45rem;
-    background: rgba(139, 92, 246, 0.08);
-    border: 1px solid rgba(139, 92, 246, 0.2);
+    background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent);
     border-radius: 4px;
     width: fit-content;
     transition: background 0.2s ease;
   }
   .delta-timestamp-link:hover {
-    background: rgba(139, 92, 246, 0.16);
+    background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
     text-decoration: underline;
   }
   .delta-notice-inline {
@@ -603,36 +937,185 @@
     margin: 0;
   }
 
-  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-subtle); }
-  .spec-grid div { padding: .55rem; border-bottom: 1px solid var(--border-subtle); } .spec-grid div:nth-child(odd) { border-right: 1px solid var(--border-subtle); }
-  dt { color: var(--text-muted); font-size: .52rem; letter-spacing: .07em; text-transform: uppercase; }
-  dd { font-size: .7rem; overflow-wrap: anywhere; margin-top: .1rem; }
-  .block { border-top: 1px solid var(--border-subtle); margin-top: 1rem; padding-top: .85rem; }
-  .block h4 { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .45rem; }
-  .block p, .block li { color: var(--text-secondary); font-size: .72rem; line-height: 1.55; }
-  .metric { display: flex; flex-direction: column; gap: .1rem; margin: .7rem 0; padding: .7rem; background: var(--bg-card); border-left: 2px solid var(--film-color); }
-  .approximate-metric { border-left-style: dashed; }
-  .metric strong { color: var(--film-color); font-family: 'JetBrains Mono', monospace; font-size: 1rem; overflow-wrap: anywhere; } .metric span { color: var(--text-muted); font-size: .62rem; }
-  .withheld { border: 1px dashed var(--border-medium); padding: .7rem; color: var(--text-secondary); font-size: .7rem; }
-  .observations div { margin-top: .6rem; } details { margin-top: .8rem; } summary { cursor: pointer; color: var(--accent-primary); font-size: .7rem; } details p, details ul { margin-top: .5rem; } details ul { padding-left: 1rem; }
-  .evidence-heading span { font-family: 'JetBrains Mono', monospace; color: var(--film-color); font-size: .75rem; }
-  .evidence img { width: 100%; height: auto; margin-top: .5rem; }
-  .rights-gate { background: repeating-linear-gradient(-45deg, transparent 0 8px, var(--border-subtle) 8px 9px); border: 1px dashed var(--border-medium); padding: .8rem; display: grid; gap: .45rem; font-size: .7rem; }
-  a { color: var(--accent-primary); }
-  .spec-section-header { margin-top: 0.85rem; margin-bottom: 0.45rem; }
-  .spec-section-header h4 { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
-  .tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
-  .app-tag { font-size: 0.65rem; padding: 0.2rem 0.45rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-primary); }
-  .fine-print { color: var(--text-muted) !important; font-size: .56rem !important; overflow-wrap: anywhere; margin-top: .5rem; }
-  .sources ul { list-style: none; display: grid; gap: .5rem; } .sources li { display: flex; flex-direction: column; } .sources li span { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: .52rem; }
-  .empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--text-muted); padding: 2rem; }
-  .empty-icon { margin-bottom: 1rem; opacity: .5; }
-  .empty-state p { max-width: 220px; font-size: .875rem; line-height: 1.5; }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border-subtle);
+  }
+  .spec-grid div {
+    padding: 0.55rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .spec-grid div:nth-child(odd) {
+    border-right: 1px solid var(--border-subtle);
+  }
+  dt {
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  dd {
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
+    margin-top: 0.1rem;
+  }
+  .block {
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+  }
+  .block h4 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.45rem;
+  }
+  .block p,
+  .block li {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    line-height: 1.55;
+  }
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0.7rem 0;
+    padding: 0.7rem;
+    background: var(--bg-card);
+    border-left: 2px solid var(--film-color);
+  }
+  .approximate-metric {
+    border-left-style: dashed;
+  }
+  .metric strong {
+    color: var(--film-color);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .metric span {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+  .withheld {
+    border: 1px dashed var(--border-medium);
+    padding: 0.7rem;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+  }
+  .observations div {
+    margin-top: 0.6rem;
+  }
+  details {
+    margin-top: 0.8rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--accent-primary);
+    font-size: 0.7rem;
+  }
+  details p,
+  details ul {
+    margin-top: 0.5rem;
+  }
+  details ul {
+    padding-left: 1rem;
+  }
+  .evidence-heading span {
+    font-family: "JetBrains Mono", monospace;
+    color: var(--film-color);
+    font-size: 0.75rem;
+  }
+  .evidence img {
+    width: 100%;
+    height: auto;
+    margin-top: 0.5rem;
+  }
+  .rights-gate {
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent 0 8px,
+      var(--border-subtle) 8px 9px
+    );
+    border: 1px dashed var(--border-medium);
+    padding: 0.8rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.7rem;
+  }
+  a {
+    color: var(--accent-primary);
+  }
+  .spec-section-header {
+    margin-top: 0.85rem;
+    margin-bottom: 0.45rem;
+  }
+  .spec-section-header h4 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.4rem 0;
+  }
+  .app-tag {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.45rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    color: var(--text-primary);
+  }
+  .fine-print {
+    color: var(--text-muted) !important;
+    font-size: 11px !important;
+    overflow-wrap: anywhere;
+    margin-top: 0.5rem;
+  }
+  .sources ul {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .sources li {
+    display: flex;
+    flex-direction: column;
+  }
+  .sources li span {
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+  }
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem;
+  }
+  .empty-icon {
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+  .empty-state p {
+    max-width: 220px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
 
   /* Datasheet Card */
   .datasheet-card {
     background: var(--bg-card);
-    border: 1px solid rgba(139, 92, 246, 0.22);
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, transparent);
     border-radius: 8px;
     padding: 0.75rem;
     margin: 0.75rem 0;
@@ -650,18 +1133,18 @@
     font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.07em;
-    color: #a78bfa;
+    color: var(--accent-primary);
     font-weight: 600;
   }
   .datasheet-code-badge {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: "JetBrains Mono", monospace;
     font-size: 0.62rem;
     font-weight: 600;
     padding: 0.1rem 0.4rem;
     border-radius: 4px;
-    background: rgba(139, 92, 246, 0.15);
-    color: #c4b5fd;
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+    color: var(--accent-primary);
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
   }
   .datasheet-title-text {
     font-size: 0.78rem;
@@ -695,14 +1178,14 @@
     transition: all 0.15s ease;
   }
   .datasheet-action-btn.primary {
-    background: rgba(139, 92, 246, 0.18);
-    color: #c4b5fd;
-    border: 1px solid rgba(139, 92, 246, 0.35);
+    background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+    color: var(--accent-primary);
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
   }
   .datasheet-action-btn.primary:hover {
-    background: rgba(139, 92, 246, 0.3);
+    background: color-mix(in srgb, var(--accent-primary) 30%, transparent);
     color: #ffffff;
-    border-color: rgba(139, 92, 246, 0.6);
+    border-color: color-mix(in srgb, var(--accent-primary) 60%, transparent);
   }
   .datasheet-action-btn.secondary {
     background: var(--bg-elevated);

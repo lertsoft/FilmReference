@@ -1,4 +1,5 @@
 node_modules
+__pycache__/
 
 # Output
 .output
@@ -7,6 +8,8 @@ node_modules
 .wrangler
 /.svelte-kit
 /build
+/Docs
+/filmbench
 
 # OS
 .DS_Store
