@@ -1182,6 +1182,79 @@
       ],
       "purpose": "supplemental-guide",
       "verifiedAt": "2026-10-02"
+    },
+    {
+      "id": "datacolor_spydercheckr_24_guide",
+      "repositoryPath": "static/datasheets/datacolor_spydercheckr_24_guide.pdf",
+      "title": "Datacolor SpyderCheckr 24 User Guide",
+      "kind": "reference-guide",
+      "sourceUrl": "https://www.datacolor.com/spyder/wp-content/uploads/2023/05/Spyder-Checkr-24-UserGuide.pdf",
+      "publisher": "Datacolor",
+      "hosting": "manufacturer",
+      "sha256": "cc45a23537e67141eb00fc6b2d82d7c276de59a05e582d9434bacc83f11328d9",
+      "fileSizeBytes": 1082147,
+      "pageCount": 19,
+      "normalizedTextSha256": "a8cc41c490d9511e5837ca1a3b79e15c9199c16f2010192c7c0458e4c4951d04",
+      "identityChecks": [
+        {
+          "page": 1,
+          "allOf": [
+            "spydercheckr24userguide"
+          ]
+        }
+      ],
+      "catalogFilmIds": [],
+      "purpose": "reference-target",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "datacolor_spydercheckr_color_data_v2",
+      "repositoryPath": "static/datasheets/datacolor_spydercheckr_color_data_v2.pdf",
+      "title": "Datacolor SpyderCheckr Color Data V2",
+      "kind": "reference-guide",
+      "sourceUrl": "https://www.datacolor.com/wp-content/uploads/2018/01/SpyderCheckr_Color_Data_V2.pdf",
+      "publisher": "Datacolor",
+      "hosting": "manufacturer",
+      "sha256": "fe88b9bcceb6dbfab36ec87c0757cb1da41333f18da08360bb45d2c5c0431058",
+      "fileSizeBytes": 1129881,
+      "pageCount": 1,
+      "normalizedTextSha256": "f113b57532c6ee4dde1679882196141641e875cf7d1e490c6c600620d342a627",
+      "identityChecks": [
+        {
+          "page": 1,
+          "allOf": [
+            "1a1b1c1d1e1f1g1h"
+          ]
+        }
+      ],
+      "catalogFilmIds": [],
+      "purpose": "reference-target",
+      "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "chromaxion_spydercheckr_technical_report",
+      "repositoryPath": "static/datasheets/chromaxion_spydercheckr_technical_report.pdf",
+      "title": "Chromaxion SpyderCheckr Technical Review",
+      "kind": "reference-guide",
+      "sourceUrl": "https://www.chromaxion.com/information/SpyderCheckr_Technical_Report.pdf",
+      "publisher": "Chromaxion (Robin D. Myers)",
+      "hosting": "research-author",
+      "sha256": "3f1cda7a443c37df17fe8efa17eab4d30052f59f68b70809a458183ef135ae77",
+      "fileSizeBytes": 803400,
+      "pageCount": 11,
+      "normalizedTextSha256": "7551fd09e1b31c9e2657fd108c725715a5e1f8acbfd06d2d112ec34c3897d71b",
+      "identityChecks": [
+        {
+          "page": 1,
+          "allOf": [
+            "spydercheckrtechnicalreview",
+            "robindmyers"
+          ]
+        }
+      ],
+      "catalogFilmIds": [],
+      "purpose": "reference-target",
+      "verifiedAt": "2026-11-24"
     }
   ],
   "films": {

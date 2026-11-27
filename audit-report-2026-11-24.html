@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>FilmReference Technical Audit &amp; Diff Report — 2026-11-24</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+
+      --bg-canvas: light-dark(#f6f3ec, #101113);
+      --bg-surface: light-dark(#ffffff, #17191c);
+      --bg-elevated: light-dark(#efebe0, #1f2227);
+      --bg-inset: light-dark(#faf8f3, #131518);
+      --bg-hover: light-dark(#ece6d8, #272b31);
+      --ink-primary: light-dark(#1a1917, #efece4);
+      --ink-secondary: light-dark(#4e4b45, #a9a59c);
+      --ink-muted: light-dark(#726e66, #7f7b73);
+      --rule-subtle: light-dark(rgba(26, 25, 23, 0.11), rgba(239, 236, 228, 0.11));
+      --rule-strong: light-dark(rgba(26, 25, 23, 0.22), rgba(239, 236, 228, 0.22));
+
+      --amber: light-dark(#b45309, #f59e0b);
+      --amber-bg: light-dark(rgba(180, 83, 9, 0.1), rgba(245, 158, 11, 0.14));
+      --crimson: light-dark(#b9382c, #f87171);
+      --crimson-bg: light-dark(rgba(185, 56, 44, 0.1), rgba(248, 113, 113, 0.14));
+      --emerald: light-dark(#166534, #34d399);
+      --emerald-bg: light-dark(rgba(22, 101, 52, 0.1), rgba(52, 211, 153, 0.13));
+      --cobalt: light-dark(#1d4ed8, #60a5fa);
+      --cobalt-bg: light-dark(rgba(29, 78, 216, 0.1), rgba(96, 165, 250, 0.13));
+      --plum: light-dark(#6d28d9, #c084fc);
+      --plum-bg: light-dark(rgba(109, 40, 217, 0.1), rgba(192, 132, 252, 0.13));
+
+      --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-card: light-dark(0 1px 2px rgba(20, 18, 14, 0.06), 0 1px 3px rgba(0, 0, 0, 0.4));
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 0%, light-dark(rgba(180, 83, 9, 0.07), rgba(245, 158, 11, 0.07)), transparent 42%),
+        linear-gradient(to right, var(--rule-subtle) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--rule-subtle) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      background-position: 0 0, -1px -1px, -1px -1px;
+    }
+
+    a {
+      color: var(--cobalt);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--amber);
+    }
+
+    code, pre {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+    }
+
+    code {
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--rule-subtle);
+    }
+
+    /* Sticky Top Chrome */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: light-dark(rgba(246, 243, 236, 0.9), rgba(16, 17, 19, 0.9));
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .sprocket-strip {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      background: var(--ink-primary);
+    }
+
+    .sprocket-strip span {
+      width: 6px;
+      height: 8px;
+      border-radius: 1.5px;
+      background: var(--bg-canvas);
+      display: block;
+    }
+
+    .jump-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .jump-nav a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .jump-nav a:hover {
+      color: var(--ink-primary);
+      background: var(--bg-elevated);
+      border-color: var(--rule-subtle);
+    }
+
+    /* Theme Toggle Button (modern-web-guidance: dual static states driven by root scheme) */
+    #theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    #theme-toggle:hover {
+      background: var(--bg-hover);
+    }
+
+    .theme-opt-dark { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .theme-opt-light { display: none; align-items: center; gap: 0.35rem; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-dark {
+        display: none;
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-light {
+        display: inline-flex;
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-dark {
+      display: none;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-light {
+      display: inline-flex;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+    }
+
+    .hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 14px;
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--amber), var(--crimson), var(--emerald), var(--cobalt));
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      line-height: 1.12;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-lead {
+      max-width: 78ch;
+      color: var(--ink-secondary);
+      font-size: 1.02rem;
+      margin: 0 0 1.65rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--rule-subtle);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    /* Section Framing */
+    .report-section {
+      margin-top: 2.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule-subtle);
+      border-radius: 14px;
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule-subtle);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      margin: 0.35rem 0 0;
+      color: var(--ink-secondary);
+      max-width: 72ch;
+      font-size: 0.92rem;
+    }
+
+    /* Status Badges & Chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge.amber { color: var(--amber); background: var(--amber-bg); border-color: color-mix(in srgb, var(--amber) 30%, transparent); }
+    .badge.crimson { color: var(--crimson); background: var(--crimson-bg); border-color: color-mix(in srgb, var(--crimson) 30%, transparent); }
+    .badge.emerald { color: var(--emerald); background: var(--emerald-bg); border-color: color-mix(in srgb, var(--emerald) 30%, transparent); }
+    .badge.cobalt { color: var(--cobalt); background: var(--cobalt-bg); border-color: color-mix(in srgb, var(--cobalt) 30%, transparent); }
+    .badge.plum { color: var(--plum); background: var(--plum-bg); border-color: color-mix(in srgb, var(--plum) 30%, transparent); }
+
+    /* Callouts */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .callout {
+      background: var(--bg-inset);
+      border: 1px solid var(--rule-subtle);
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .callout.emerald { border-left-color: var(--emerald); }
+    .callout.cobalt { border-left-color: var(--cobalt); }
+    .callout.crimson { border-left-color: var(--crimson); }
+
+    .callout strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Interactive PARVEC Comparator */
+    .parvec-workbench {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 880px) {
+      .parvec-workbench {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-stage {
+      background: var(--bg-inset);
+      border: 1px solid var(--rule-subtle);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-legend {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .svg-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch-old, .swatch-new, .swatch-ref {
+      width: 16px;
+      height: 3px;
+      display: inline-block;
+    }
+    .swatch-old { border-top: 2px dashed var(--crimson); }
+    .swatch-new { background: var(--emerald); height: 3px; }
+    .swatch-ref { border-top: 1.5px dashed var(--ink-muted); }
+
+    .film-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .film-pill {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.35rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-inset);
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .film-pill:hover {
+      background: var(--bg-hover);
+    }
+
+    .film-pill[aria-pressed="true"] {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      border-color: var(--ink-primary);
+    }
+
+    .parvec-detail-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--rule-subtle);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .parvec-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .parvec-detail-head h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.55rem;
+      margin: 0.85rem 0;
+    }
+
+    .channel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--rule-subtle);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .channel-box .ch-name {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .channel-box .ch-diff {
+      display: block;
+      margin-top: 0.15rem;
+      font-weight: 600;
+    }
+
+    .diff-up { color: var(--emerald); }
+    .diff-down { color: var(--crimson); }
+    .diff-same { color: var(--ink-muted); }
+
+    /* Responsive Tables (modern-web-guidance: sticky headers, container-query card stack) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 75vh);
+      container-type: inline-size;
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--rule-subtle);
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--rule-strong);
+      white-space: nowrap;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--bg-surface);
+      font-weight: 600;
+      border-right: 1px solid var(--rule-subtle);
+      min-width: 150px;
+    }
+
+    tbody tr:hover th,
+    tbody tr:hover td {
+      background: var(--bg-inset);
+    }
+
+    @container (width < 680px) {
+      .table-wrapper {
+        max-block-size: none;
+        border: none;
+        background: transparent;
+      }
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin-block-end: 1rem;
+        border: 1px solid var(--rule-strong);
+        border-radius: 10px;
+        background: var(--bg-surface);
+        overflow: hidden;
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--bg-elevated);
+        border-right: none;
+        border-bottom: 1px solid var(--rule-strong);
+      }
+      td {
+        display: grid;
+        grid-template-columns: minmax(115px, 34%) 1fr;
+        gap: 0.5rem;
+      }
+      td::before {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+      .tbl-parvec td:nth-child(2)::before { content: var(--l2) ": "; }
+      .tbl-parvec td:nth-child(3)::before { content: var(--l3) ": "; }
+      .tbl-parvec td:nth-child(4)::before { content: var(--l4) ": "; }
+      .tbl-parvec td:nth-child(5)::before { content: var(--l5) ": "; }
+      .tbl-parvec td:nth-child(6)::before { content: var(--l6) ": "; }
+
+      .tbl-meta td:nth-child(2)::before { content: var(--l2) ": "; }
+      .tbl-meta td:nth-child(3)::before { content: var(--l3) ": "; }
+      .tbl-meta td:nth-child(4)::before { content: var(--l4) ": "; }
+      .tbl-meta td:nth-child(5)::before { content: var(--l5) ": "; }
+    }
+
+    /* Schema Compare + 60-Film Assumption Filter */
+    .schema-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .schema-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .schema-box pre {
+      margin: 0.6rem 0 0;
+      padding: 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule-subtle);
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .filter-controls input[type="search"] {
+      flex: 1 1 220px;
+      min-width: 190px;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-inset);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .film-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--rule-subtle);
+      border-radius: 9px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .film-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .film-card h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.3;
+    }
+
+    .film-card .meta {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+    }
+
+    .film-card .desc {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* Accordion (modern-web-guidance: adjacent <details>, custom ::before marker, no headings in summary) */
+    .accordion-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .toggle-all-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 7px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-inset);
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .toggle-all-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    [command="--toggle-all"][aria-expanded="true"] .expand-txt,
+    [command="--toggle-all"][aria-expanded="false"] .collapse-txt {
+      display: none;
+    }
+
+    .accordion details {
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      background: var(--bg-inset);
+      margin-bottom: 0.7rem;
+      overflow: hidden;
+    }
+
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.05rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      user-select: none;
+    }
+
+    .accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion summary:hover {
+      background: var(--bg-hover);
+    }
+
+    .accordion summary::before {
+      content: "";
+      inline-size: 0.85em;
+      block-size: 0.85em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      clip-path: polygon(20% 28%, 50% 62%, 80% 28%, 90% 38%, 50% 80%, 10% 38%);
+      rotate: -90deg;
+    }
+
+    .accordion details[open] > summary::before {
+      rotate: 0deg;
+    }
+
+    .acc-meta {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .accordion details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion summary::before {
+        transition: rotate 0.2s ease;
+      }
+      .accordion details::details-content {
+        transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete, display 0.28s allow-discrete;
+      }
+    }
+
+    .acc-body {
+      padding: 0.2rem 1.15rem 1.05rem 2.35rem;
+      border-top: 1px solid var(--rule-subtle);
+      background: var(--bg-surface);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .acc-body ul {
+      margin: 0.65rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    .acc-body li + li {
+      margin-top: 0.38rem;
+    }
+
+    /* Verification Scorecard */
+    .verify-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .verify-item {
+      background: var(--bg-inset);
+      border: 1px solid var(--rule-subtle);
+      border-left: 3px solid var(--emerald);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .verify-item code {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.76rem;
+      overflow-wrap: anywhere;
+    }
+
+    .verify-item p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 1.25rem 2.5rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <span class="sprocket-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>FilmReference / Fact-Check &amp; Diff Audit · 2026-11-24</span>
+      </div>
+      <nav class="jump-nav" aria-label="Report sections">
+        <a href="#overview">Overview</a>
+        <a href="#parvec">PARVEC Video</a>
+        <a href="#assumptions">Assumptions (60)</a>
+        <a href="#metadata">Film Specs</a>
+        <a href="#pdfs">PDFs (48)</a>
+        <a href="#details-diff">UI &amp; Files</a>
+        <a href="#verification">Verification</a>
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Toggle color theme">
+        <span class="theme-opt-dark">&#9790; Dark mode</span>
+        <span class="theme-opt-light">&#9788; Light mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <p class="kicker">Complete Audit &amp; Diff Walkthrough</p>
+      <h1>Every change across FilmReference data, video measurements, local PDFs, and visible assumptions</h1>
+      <p class="hero-lead">
+        This standalone guide documents everything verified, corrected, newly hosted, and surfaced in the UI during the
+        2026-11-24 audit. Use the interactive comparator below to inspect how the 14 PARVEC vectorscope shapes changed,
+        filter all 60 film records by their explicit assumption tier, and review every modified file and test result.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-val">60</span>
+          <span class="kpi-label">Catalog Film Records</span>
+          <span class="kpi-sub">All reclassified across 4 honest bases</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">48 PDFs</span>
+          <span class="kpi-label">Locally Hosted &amp; Audited</span>
+          <span class="kpi-sub">45 existing + 3 SpyderCHECKR refs</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">14</span>
+          <span class="kpi-label">PARVEC Overlays Fixed</span>
+          <span class="kpi-sub">Single-sourced from crop re-measurements</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">4 Tiers</span>
+          <span class="kpi-label">Visible Assumptions</span>
+          <span class="kpi-sub">summary + assumptions[] + unknowns[]</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">26 Files</span>
+          <span class="kpi-label">22 Modified · 4 New</span>
+          <span class="kpi-sub">+1,377 / -510 lines across repo</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">0 Errors</span>
+          <span class="kpi-label">Validation &amp; Builds</span>
+          <span class="kpi-sub">16 Bun · 6 Python · svelte-check clean</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: PARVEC VIDEO -->
+    <section class="report-section" id="parvec">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Section 01 · Video Fact-Check</p>
+          <h2>PARVEC Part 1 Re-Measurement &amp; Part 2 Check</h2>
+          <p>
+            Checked <code>@parvec</code> on YouTube and <code>parvec.es</code> on 2026-11-24: <strong>Part 2 has not been published</strong> yet,
+            and no raw SpyderCHECKR 24 per-patch measurement CSV/table is available online. Re-checking all 14 Part 1 archived frames exposed major
+            contradictions between legacy <code>approximateOverlays</code> coordinates and both the video scopes and spoken percentages.
+          </p>
+        </div>
+        <span class="badge amber">Part 2: Not Yet Published</span>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout crimson">
+          <strong>Biggest contradiction fixed: Harman Phoenix 200 (1220s)</strong>
+          <p>Legacy coordinates claimed <code>M=1.2</code>, <code>G=0.6</code>, <code>C=0.5</code>. Frame <code>1220s</code> actually shows magenta collapsed near center (~<code>0.2x</code> floor), green/cyan extending past/near reference (<code>1.4x</code> / <code>1.2x</code>), and strong orange/cyan hue rotation—consistent with its <strong>-16%</strong> overall drop.</p>
+        </div>
+        <div class="callout crimson">
+          <strong>Fixed stale pre-audit value: Kodak Portra 400 (1328s)</strong>
+          <p>Legacy coordinates (<code>1.1, 1.2, 1.0, 1.0, 1.0, 1.0</code>) reflected the old pre-audit <code>+5%</code> error rather than PARVEC's <strong>-18%</strong> drop and remark that <em>"only blue stands out"</em> (now <code>0.8, 0.8, 0.8, 0.7, 1.0, 0.8</code>).</p>
+        </div>
+        <div class="callout cobalt">
+          <strong>Ektar 100 (645s) &amp; Fujifilm 200 (1080s)</strong>
+          <p>Ektar 100 was overstated at <code>1.5/1.4/1.3</code> despite PARVEC saying Ektar evenly desaturates hues (now <code>1.0/1.0/0.8/0.9/1.0/1.0</code>). Fujifilm 200 was re-measured strictly on the left circle (<code>R≈203px</code>) of side-by-side frame <code>1080s</code>.</p>
+        </div>
+        <div class="callout emerald">
+          <strong>No more drift: Single-sourced coordinates</strong>
+          <p>Deleted the duplicated <code>approximateOverlays</code> map from <code>src/lib/data/filmStocks.ts</code>. Both <code>rendition.approximateOverlay</code> and <code>assumptionProfiles</code> now read the same verified numbers, enforced by <code>validate-film-data.ts</code>.</p>
+        </div>
+      </div>
+
+      <div class="film-pills" id="parvec-pills" role="group" aria-label="Select a PARVEC Part 1 film to compare before and after vectorscope shapes"></div>
+
+      <div class="parvec-workbench">
+        <div class="svg-stage">
+          <svg id="parvec-svg" viewBox="0 0 340 340" aria-labelledby="svg-title">
+            <title id="svg-title">PARVEC Before vs. After Vectorscope Comparison</title>
+          </svg>
+          <div class="svg-legend">
+            <span><i class="swatch-old"></i> Before (Legacy)</span>
+            <span><i class="swatch-new"></i> After (Re-measured)</span>
+            <span><i class="swatch-ref"></i> Reference 1.0x ring</span>
+          </div>
+        </div>
+        <div class="parvec-detail-card" id="parvec-detail"></div>
+      </div>
+
+      <h3 id="parvec-table-title" style="font-size:1rem;margin:0 0 0.65rem;">All 14 PARVEC Part 1 Films — Before vs. After 6-Sector Ratios</h3>
+      <div tabindex="0" role="region" aria-labelledby="parvec-table-title" class="table-wrapper">
+        <table class="tbl-parvec" style="--l2:'Timestamp / Delta';--l3:'Before (R, Y, G, C, B, M)';--l4:'After (R, Y, G, C, B, M)';--l5:'Key Correction';--l6:'Notes'">
+          <thead>
+            <tr>
+              <th>Film</th>
+              <th>Timestamp / Reported</th>
+              <th>Before (Legacy)</th>
+              <th>After (Verified Crop)</th>
+              <th>Key Correction</th>
+              <th>Verified Caveat</th>
+            </tr>
+          </thead>
+          <tbody id="parvec-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ASSUMPTIONS OVERHAUL -->
+    <section class="report-section" id="assumptions">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Section 02 · Explicit Assumptions</p>
+          <h2>Refactored Assumption Model Across All 60 Films</h2>
+          <p>
+            Previously, 46 untested films were labeled <code>"Datasheet Heuristic"</code>—even 16 films with no datasheet—and PARVEC entries claimed
+            <code>confidence: "verified-evidence"</code> while hiding what was assumed or unknown. Every film now discloses its true basis, assumptions, and unknowns in the UI.
+          </p>
+        </div>
+        <span class="badge cobalt">4 Explicit Assumption Bases</span>
+      </div>
+
+      <div class="schema-compare">
+        <div class="schema-box">
+          <span class="badge crimson">Before · Misleading Labels</span>
+          <pre><code>basis: "video-transcription" | "datasheet-heuristic"
+confidence: "verified-evidence" | "informed-heuristic"
+label: "Video Transcription (PARVEC)" | "Datasheet Heuristic"
+notes: string // single line; unknowns omitted
+
+// UI bugs removed:
+// • VectorscopeChart chip said "Verified Overlay"
+// • Spec-only films with NO PDF showed "Datasheet Heuristic"
+// • SantaColor 100 copied Aerocolor IV 2460 values</code></pre>
+        </div>
+        <div class="schema-box">
+          <span class="badge emerald">After · Fact-Grounded Transparency</span>
+          <pre><code>basis:
+  | "parvec-visual-transcription"      // 14 PARVEC films
+  | "datasheet-qualitative-estimate"   // 27 with filmDatasheets PDF
+  | "base-stock-analogy-estimate"      //  2 confirmed respools
+  | "editorial-qualitative-estimate"   // 17 w/o TDS or confirmed parent
+confidence: "uncalibrated-visual-transcription" | "qualitative-estimate"
+summary: string
+assumptions: string[] // shown in AnalysisPanel &amp; /research
+unknowns: string[]    // explicitly states what is not measured</code></pre>
+        </div>
+      </div>
+
+      <div class="filter-controls">
+        <div class="film-pills" id="basis-filters" style="margin-bottom:0;" role="group" aria-label="Filter 60 films by assumption basis"></div>
+        <input id="film-search" type="search" placeholder="Search 60 films by name, ID, manufacturer, or PDF status…" aria-label="Search 60 films">
+      </div>
+      <p id="catalog-count" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);margin:0 0 0.75rem;"></p>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <!-- SECTION 3: METADATA & SOURCES -->
+    <section class="report-section" id="metadata">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Section 03 · Manufacturer Fact-Checks</p>
+          <h2 id="meta-table-title">Film Specification &amp; Source Corrections</h2>
+          <p>Cross-checked manufacturer pages, discontinued product notices, chemical process options, and emulsion family links across all 60 catalog entries.</p>
+        </div>
+        <span class="badge emerald">Validated Against 1st-Party Sources</span>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="meta-table-title" class="table-wrapper">
+        <table class="tbl-meta" style="--l2:'Field';--l3:'Before';--l4:'After';--l5:'Why Changed (Verified Evidence)'">
+          <thead>
+            <tr>
+              <th>Film / File</th>
+              <th>Field(s)</th>
+              <th>Before</th>
+              <th>After</th>
+              <th>Evidence &amp; Grounding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>1Hundred Film (<code>film_onehundred_100</code>)</th>
+              <td>Name, brand, speed, lifecycle, sources</td>
+              <td><code>Film Onehundred 100</code> · <code>Onehundred Film</code> · <code>ISO 100</code> · <code>unknown</code></td>
+              <td><code>1Hundred Film</code> · <code>Hundred Film</code> · <code>EI 100 (ISO 125 base)</code> · <code>current</code></td>
+              <td>Official <code>hundred.film/onehundredfilm</code> states an ISO 125 emulsion rated at EI 100 and currently sold; wired <code>hundred-film-product</code> &amp; <code>hundred-film-home</code> into <code>specificationSourceIds</code>.</td>
+            </tr>
+            <tr>
+              <th>Flic Film Chrome 100 (<code>flic_chrome_100</code>)</th>
+              <td><code>emulsionFamilyId</code>, <code>lifecycle</code>, description</td>
+              <td><code>eastman-5294</code> · <code>current</code> · "respooled Kodak Ektachrome 100D"</td>
+              <td><code>flic-chrome-100</code> · <code>limited</code> · live catalog does not confirm base</td>
+              <td>Removed unverified parent claim: live <code>flicfilm.ca/film-paper/</code> omits Chrome 100 and does not confirm Eastman 5294 identity.</td>
+            </tr>
+            <tr>
+              <th>Harman Phoenix 200 (<code>harman_phoenix_200</code>)</th>
+              <td><code>lifecycle</code>, sources, notes</td>
+              <td><code>limited</code></td>
+              <td><code>discontinued</code> (+ <code>harman-phoenix-generation</code> source)</td>
+              <td><code>harmanphoto.co.uk</code> returns 404 for original Phoenix 200 and lists Phoenix II / Phoenix 125 as successor (120 format retained per validator).</td>
+            </tr>
+            <tr>
+              <th>Fujicolor C200, Superia X-TRA 400, PRO 400H</th>
+              <td><code>lifecycle</code>, sources</td>
+              <td><code>unknown</code> (all 3)</td>
+              <td><code>discontinued</code> (+ Fujifilm discontinuation notices)</td>
+              <td>Verified official notices: PRO 400H discontinued Jan 2021; Superia X-TRA 400 &amp; Fujicolor C200 marked discontinued/ended by Fujifilm.</td>
+            </tr>
+            <tr>
+              <th>RETO AMBER T640 AHU (<code>reto_amber_t640_ahu</code>)</th>
+              <td><code>process</code> union &amp; value</td>
+              <td><code>C-41</code></td>
+              <td><code>C-41 / ECN-2</code></td>
+              <td>Listing explicitly specifies EI 640 (C-41) and EI 500 (ECN-2); extended <code>FilmStock["process"]</code> TypeScript union accordingly.</td>
+            </tr>
+            <tr>
+              <th>Candido 800T (<code>candido_800t</code>)</th>
+              <td>Description &amp; observations</td>
+              <td>Did not note #10 chart pairing or Reserve ECN-2</td>
+              <td>Documents C-41 sample, Reserve ECN-2 sheet, and #10 dual slot</td>
+              <td>PARVEC frame <code>1624s</code> titles Candido 800T while #10 ranking slot shows Candido + CineStill 800T; parity keeps CineStill separate.</td>
+            </tr>
+            <tr>
+              <th>Kodak Ektacolor Pro 160 &amp; 400</th>
+              <td>Sheet format typography</td>
+              <td><code>"4x5", "8x10"</code></td>
+              <td><code>"4×5", "8×10"</code></td>
+              <td>Unified sheet format punctuation (`×`) to match CineStill 400D and clean catalog conventions; checked Velvia 50 remains <code>["35mm", "120"]</code>.</td>
+            </tr>
+            <tr>
+              <th>SantaColor 100 (<code>santacolor_100</code>)</th>
+              <td>Assumed color curve &amp; basis</td>
+              <td>Copied Aerocolor IV 2460 values (<code>1.4, 1.3...</code>) under heuristic</td>
+              <td>Independent <code>editorial-qualitative-estimate</code></td>
+              <td>Polyphoto distributor PDF does not confirm Aerocolor IV 2460; disclosure explicitly notes base-stock identity is unconfirmed.</td>
+            </tr>
+            <tr>
+              <th><code>sources.ts</code> &amp; <code>filmStocks.ts</code></th>
+              <td>Duplicate &amp; post-hoc mutations</td>
+              <td>Bottom-of-file mutation loops overriding objects</td>
+              <td>Inlined directly; added 3 new Fujifilm/HARMAN sources</td>
+              <td>Eliminated hidden end-of-file overrides for <code>accessedAt</code>, <code>lomography_color_100/800</code>, <code>kodak_ektar_100</code>, and <code>kodak_aerocolor_iv_2460</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PDF LIBRARY -->
+    <section class="report-section" id="pdfs">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Section 04 · Local PDF Verification &amp; Hosting</p>
+          <h2>Local PDF Repository Expanded from 45 to 48 Verified Documents</h2>
+          <p>
+            Verified all 45 existing PDFs byte-for-byte, re-searched all 20 missing-PDF films (confirming zero new official PDFs exist as of 2026-11-24),
+            downloaded and checksum-registered the 3 referenced SpyderCHECKR PDFs locally, and surfaced supplemental &amp; reference PDFs in the UI.
+          </p>
+        </div>
+        <span class="badge emerald">SHA-256 &amp; Full-Text Verified</span>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout emerald">
+          <strong>3 SpyderCHECKR PDFs Now Hosted Locally</strong>
+          <p>
+            • <a href="static/datasheets/datacolor_spydercheckr_24_guide.pdf" target="_blank">datacolor_spydercheckr_24_guide.pdf</a> (19 pp, 1,082 KB)<br>
+            • <a href="static/datasheets/datacolor_spydercheckr_color_data_v2.pdf" target="_blank">datacolor_spydercheckr_color_data_v2.pdf</a> (1 p, 1,130 KB — fixed from <code>interfoto.fi</code> HTML redirect to official <code>datacolor.com</code> PDF)<br>
+            • <a href="static/datasheets/chromaxion_spydercheckr_technical_report.pdf" target="_blank">chromaxion_spydercheckr_technical_report.pdf</a> (11 pp, 803 KB)
+          </p>
+        </div>
+        <div class="callout cobalt">
+          <strong>Supplemental &amp; Reference PDFs Surfaced in UI</strong>
+          <p>
+            Added <code>getSupplementalDocuments()</code> &amp; <code>getReferenceDocuments()</code> in <code>datasheetAudit.ts</code> so users can open
+            <a href="static/datasheets/harman_phoenix_200_scanning.pdf" target="_blank">harman_phoenix_200_scanning.pdf</a>,
+            <a href="static/datasheets/candido_800_reserve_ecn2.pdf" target="_blank">candido_800_reserve_ecn2.pdf</a>,
+            <a href="static/datasheets/kodak_vision3_ahu_spec.pdf" target="_blank">kodak_vision3_ahu_spec.pdf</a>, and
+            <a href="static/datasheets/fujifilm_professional_guide.pdf" target="_blank">fujifilm_professional_guide.pdf</a> right from film cards and <code>/research</code>.
+          </p>
+        </div>
+        <div class="callout">
+          <strong>20 Missing PDFs Re-Investigated + Audit Runner Fix</strong>
+          <p>
+            Re-ran <code>audit-datasheets.py --investigate</code> (141 sources checked, 23 non-matching candidates — chemical SDS, B&amp;W charts, unrelated bulletins).
+            Updated <code>scripts/run-pdf-audit.ts</code> to auto-fallback to <code>uv run --with pypdf==6.10.0 --with cryptography</code> so AES-encrypted Fujifilm PDFs (<code>fujicolor_c200.pdf</code>, <code>fujicolor_superia_xtra_400.pdf</code>) decrypt reliably.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: UI, VALIDATION & FULL DIFF -->
+    <section class="report-section accordion" id="details-diff" aria-labelledby="diff-heading">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Section 05 · Component, i18n, Guardrail &amp; File Diff</p>
+          <h2 id="diff-heading">Detailed Changes by Component &amp; File Manifest</h2>
+          <p>Open any panel to inspect every code, UI copy, translation, and validator change made across the 26 touched files.</p>
+        </div>
+        <button id="toggle-all-btn" class="toggle-all-btn" type="button" commandfor="details-diff" command="--toggle-all" aria-expanded="false">
+          <span class="expand-txt">Expand all panels</span>
+          <span class="collapse-txt">Collapse all panels</span>
+        </button>
+      </div>
+
+      <details open>
+        <summary>Charts &amp; Visualization Components <span class="acc-meta">3 files · Vectorscope, Radar, DeltaBar</span></summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong><code>src/lib/components/VectorscopeChart.svelte</code></strong>: Renamed <code>verifiedFilms</code>/<code>unverifiedFilms</code> to <code>overlayFilms</code>/<code>withoutOverlayFilms</code>; replaced green <code>"Verified Overlay"</code> badge with amber <code>"Approximate Video Overlay"</code>; removed silent <code>Math.min(1.4, ...)</code> clamp (retaining <code>0.15</code> minimum radius floor); added an explicit <strong>Assumptions &amp; Limitations</strong> footer explaining fixed 60° radial spokes discard hue rotation and raw patch tables remain unpublished.</li>
+            <li><strong><code>src/lib/components/RadarChart.svelte</code></strong>: Updated banner &amp; legend to render honest labels for all 4 <code>AssumptionBasis</code> tiers via <code>profile.label</code>; non-datasheet stocks no longer display <code>"datasheet heuristic"</code>; linked methodology explanations to <code>/research#color-methodology</code>.</li>
+            <li><strong><code>src/lib/components/DeltaBarChart.svelte</code></strong>: Removed hardcoded <code>benchmarkFilms</code> array duplication and derived the 6 benchmarks dynamically from <code>filmStocks</code>.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Film Cards, Research Workbench &amp; Selector <span class="acc-meta">6 files · Svelte UI &amp; routes</span></summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong><code>src/lib/components/AnalysisPanel.svelte</code></strong>: Upgraded the Assumed 6-Axis Profile card to render <code>assumption.label</code> (distinct styling per tier), <code>assumption.summary</code>, <strong>Assumptions used</strong> list, <strong>Not measured / unknown</strong> list, and attributed clickable basis source URL. Added scope caveats when <code>documentKind !== "technical-data"</code> and rendered <code>getSupplementalDocuments(film.id)</code> local PDFs.</li>
+            <li><strong><code>src/routes/research/films/[filmId]/+page.svelte</code></strong>: Added a <em>Supplemental manufacturer guides</em> card block rendering <code>getSupplementalDocuments(film.id)</code> with SHA-256 checksums, page counts, View PDF, Download PDF, and source links.</li>
+            <li><strong><code>src/lib/components/FilmSelector.svelte</code></strong>: Fixed <code>aria-label</code> bug printing <code>"ISO 200 ISO"</code> (now <code>${film.speed.label}</code>); updated <code>Scope</code> tooltip to <code>"Approximate visual transcription from PARVEC Part 1 video"</code> and <code>Spec</code> tooltip to dynamic <code>documentationLabels[documentKind]</code>.</li>
+            <li><strong><code>src/lib/components/ResearchSummary.svelte</code></strong>: Added explicit Nyquist assumption disclosure under the MTF50 MP preview (<code>"Assumes 2× Nyquist sampling on cycles/mm across a 36 × 24 mm frame; curve readings and base-stock proxies are not measurements of your scanned roll."</code>).</li>
+            <li><strong><code>src/lib/components/ColorResearchMethods.svelte</code> &amp; <code>src/lib/components/FilmResearchExplorer.svelte</code></strong>: Added <em>Assumptions we show &amp; why</em> breakdown plus direct links to all locally hosted SpyderCHECKR &amp; Fujifilm reference PDFs from <code>getReferenceDocuments()</code>.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Translations &amp; About/Copy Accuracy <span class="acc-meta">src/lib/i18n/translations.ts · EN / ES / FR</span></summary>
+        <div class="acc-body">
+          <ul>
+            <li>Filled missing empty <code>startComparing</code> strings across all 3 languages (<code>"Start Comparing"</code>, <code>"Empezar a comparar"</code>, <code>"Commencer à comparer"</code>).</li>
+            <li>Rewrote <code>howItWorksIntro</code> and <code>howItWorksOutro</code> in English, Spanish, and French so copy accurately states that the app separates sourced measurements/specs from explicitly labeled 6-axis visual transcriptions and qualitative estimates—removing the outdated claim that unsupported per-hue profiles are withheld.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Automated Validation Rules, PDF Audit &amp; Regression Tests <span class="acc-meta">4 files · scripts/ &amp; research/</span></summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong><code>scripts/validate-film-data.ts</code></strong>: Enforces valid <code>AssumptionBasis</code> &amp; <code>AssumptionConfidence</code> enums, non-empty <code>summary</code> / <code>assumptions[]</code> / <code>unknowns[]</code>, forbids <code>datasheet-qualitative-estimate</code> unless <code>filmDatasheets[film.id]</code> exists, asserts exact value parity between <code>assumptionProfiles</code> and <code>approximateOverlay</code> for all 14 PARVEC stocks, and checks <code>1Hundred Film</code> &amp; <code>Flic Film Chrome 100</code> identity fixes.</li>
+            <li><strong><code>scripts/validate-datasheets.test.ts</code></strong>: Added regression test verifying all <code>48</code> local PDFs in <code>datasheetDocuments.json</code> (including the 3 SpyderCHECKR PDFs + Fujifilm guide + supplemental scanning/ECN-2/AHU guides) remain checksum-verified and discoverable.</li>
+            <li><strong><code>research/film-resolution/calculation-inputs.json</code></strong> (+ synced copies via <code>prepare:research</code>): Added <code>documentAssessments</code> entries (<code>no-spatial-resolution-input</code>) for the 3 SpyderCHECKR PDFs so coverage stays <code>48/48</code>.</li>
+            <li><strong><code>scripts/run-pdf-audit.ts</code></strong>: Added <code>uv run --with pypdf==6.10.0 --with cryptography python</code> fallback when system <code>python3</code> lacks required PDF decryption libraries.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Complete Git Change Manifest <span class="acc-meta">22 modified · 4 untracked new files</span></summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong>New Files (4)</strong>: <code>research/parvec-part-1/verification-2026-11.md</code>, <code>static/datasheets/datacolor_spydercheckr_24_guide.pdf</code>, <code>static/datasheets/datacolor_spydercheckr_color_data_v2.pdf</code>, <code>static/datasheets/chromaxion_spydercheckr_technical_report.pdf</code> (plus this standalone <code>audit-report-2026-11-24.html</code>).</li>
+            <li><strong>Data &amp; Registry (8)</strong>: <code>src/lib/data/assumptionProfiles.ts</code> (+1075/-510 combined total across repo: largest single refactor), <code>src/lib/data/filmStocks.ts</code>, <code>src/lib/data/researchCatalog.ts</code>, <code>src/lib/data/sources.ts</code>, <code>src/lib/data/datasheetDocuments.json</code>, <code>src/lib/data/datasheetAudit.ts</code>, <code>research/film-resolution/calculation-inputs.json</code> (+ generated mirrors in <code>reviewedResearch/</code> and <code>static/research-assets/</code>).</li>
+            <li><strong>UI &amp; i18n (10)</strong>: <code>AnalysisPanel.svelte</code>, <code>VectorscopeChart.svelte</code>, <code>RadarChart.svelte</code>, <code>DeltaBarChart.svelte</code>, <code>ColorResearchMethods.svelte</code>, <code>FilmResearchExplorer.svelte</code>, <code>FilmSelector.svelte</code>, <code>ResearchSummary.svelte</code>, <code>src/routes/research/films/[filmId]/+page.svelte</code>, <code>src/lib/i18n/translations.ts</code>.</li>
+            <li><strong>Scripts &amp; Tests (3)</strong>: <code>scripts/validate-film-data.ts</code>, <code>scripts/validate-datasheets.test.ts</code>, <code>scripts/run-pdf-audit.ts</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 6: VERIFICATION -->
+    <section class="report-section" id="verification">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Section 06 · Post-Edit Checks</p>
+          <h2>Verification Scorecard</h2>
+          <p>Every automated validator, unit test suite, type checker, PDF integrity audit, production build, and preview route check ran after the final edit.</p>
+        </div>
+        <span class="badge emerald">All Checks Passed</span>
+      </div>
+      <div class="verify-list">
+        <div class="verify-item">
+          <code>bun run validate:data</code>
+          <p>60 films, 14 evidence records, 6 sourced overall results, 0 measured 6-axis profiles, 14 overlays, 40 validated datasheets, 46 spec-only records.</p>
+        </div>
+        <div class="verify-item">
+          <code>bun research/film-resolution/validate.ts</code>
+          <p>60 catalog films, 48 PDF input assessments, 46 labeled MP calculations; all SHA-256 hashes &amp; proxy identities agree.</p>
+        </div>
+        <div class="verify-item">
+          <code>bun run test</code>
+          <p>16 pass, 0 fail (381 assertions) across <code>validate-datasheets.test.ts</code> &amp; <code>film-research.test.ts</code>; <code>svelte-check</code>: 0 errors, 0 warnings.</p>
+        </div>
+        <div class="verify-item">
+          <code>bun run build</code>
+          <p>Built SSR, client bundles, and service worker cleanly with <code>@sveltejs/adapter-vercel</code>.</p>
+        </div>
+        <div class="verify-item">
+          <code>bun run validate:pdfs &amp;&amp; test_pdf_audit.py</code>
+          <p><code>PDF audit passed: 48 unique documents; page identities, full text and SHA-256 agree.</code> · 6/6 Python tests OK.</p>
+        </div>
+        <div class="verify-item">
+          <code>bun run preview (live HTTP 200 verification)</code>
+          <p>HTTP 200 across <code>/</code>, <code>/about</code>, <code>/research</code>, film detail routes, and all 7 sampled PDFs (<code>%PDF</code> signatures confirmed; 0 occurrences of <code>"Verified Overlay"</code>).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Generated from verified repository state · 2026-11-24</span>
+    <span><a href="#overview">Back to top &uarr;</a></span>
+  </footer>
+
+  <script>
+    const PARVEC_DIFFS = [
+      {
+        id: "harman_phoenix_200", name: "Harman Phoenix 200", ts: 1220, time: "20:20",
+        reported: "-16% (reported decrease at 1762s)",
+        oldV: { red: 1.6, yellow: 1.4, green: 0.6, cyan: 0.5, blue: 0.8, magenta: 1.2 },
+        newV: { red: 1.3, yellow: 1.1, green: 1.4, cyan: 1.2, blue: 0.7, magenta: 0.2 },
+        why: "Frame 1220s collapses magenta near origin (~0.2x) and extends green/cyan to ~1.4x/1.2x while rotating red into orange and blue into cyan, aligning with the reported -16% drop."
+      },
+      {
+        id: "kodak_portra_400", name: "Kodak Portra 400", ts: 1328, time: "22:08",
+        reported: "-18% (reported decrease at 1762s)",
+        oldV: { red: 1.1, yellow: 1.2, green: 1.0, cyan: 1.0, blue: 1.0, magenta: 1.0 },
+        newV: { red: 0.8, yellow: 0.8, green: 0.8, cyan: 0.7, blue: 1.0, magenta: 0.8 },
+        why: "Legacy values reflected a pre-audit +5% error. Frame 1328s confirms -18% subdued warm/green/cyan vectors with only deep blue reaching full 1.0x reference scale."
+      },
+      {
+        id: "kodak_ektar_100", name: "Kodak Ektar 100", ts: 645, time: "10:45",
+        reported: "No numeric % published",
+        oldV: { red: 1.5, yellow: 1.4, green: 1.3, cyan: 1.3, blue: 1.4, magenta: 1.4 },
+        newV: { red: 1.0, yellow: 1.0, green: 0.8, cyan: 0.9, blue: 1.0, magenta: 1.0 },
+        why: "PARVEC explicitly notes Ektar evenly desaturates several hues; frame 645s holds red/yellow/blue/magenta near 1.0x with slightly pulled-back green (0.8x) and cyan (0.9x)."
+      },
+      {
+        id: "kodak_gold_200", name: "Kodak Gold 200", ts: 1042, time: "17:22",
+        reported: "No numeric % published",
+        oldV: { red: 1.2, yellow: 1.5, green: 0.9, cyan: 0.7, blue: 0.6, magenta: 0.8 },
+        newV: { red: 1.0, yellow: 1.1, green: 0.9, cyan: 1.2, blue: 1.0, magenta: 0.6 },
+        why: "Frame 1042s actually shows extended cyan (1.2x) and reference-level blue (1.0x) paired with markedly pulled-back magenta (~0.6x)."
+      },
+      {
+        id: "kodak_ultramax_400", name: "Kodak UltraMax 400", ts: 1412, time: "23:32",
+        reported: "+7.15% spoken (unsigned ranking chart, conflicting)",
+        oldV: { red: 1.3, yellow: 1.3, green: 1.1, cyan: 1.0, blue: 1.2, magenta: 1.1 },
+        newV: { red: 1.0, yellow: 1.1, green: 1.1, cyan: 1.2, blue: 1.0, magenta: 1.1 },
+        why: "Anchor benchmark for the +7.15% spoken increase; normalized crop rays reach 1.0x–1.2x across all six sectors."
+      },
+      {
+        id: "lomography_color_400", name: "Lomography Color 400", ts: 1459, time: "24:19",
+        reported: "~8.2% Mean Absolute Difference (sign unresolved)",
+        oldV: { red: 1.2, yellow: 1.3, green: 1.4, cyan: 0.9, blue: 1.1, magenta: 1.0 },
+        newV: { red: 1.0, yellow: 1.1, green: 1.0, cyan: 1.2, blue: 1.0, magenta: 1.2 },
+        why: "PARVEC remarks greens shift slightly yellowward rather than inflating outward; frame 1459s extends cyan (1.2x), magenta (1.2x), and yellow (1.1x)."
+      },
+      {
+        id: "kodak_colorplus_200", name: "Kodak ColorPlus 200", ts: 964, time: "16:04",
+        reported: "~8% Mean Absolute Difference (sign unresolved)",
+        oldV: { red: 1.1, yellow: 1.4, green: 1.0, cyan: 0.8, blue: 0.8, magenta: 0.9 },
+        newV: { red: 1.0, yellow: 1.1, green: 1.0, cyan: 1.2, blue: 1.0, magenta: 0.8 },
+        why: "Frame 964s shows strong cyan/yellow extension with slightly shorter pink/magenta rays (0.8x)."
+      },
+      {
+        id: "fujifilm_200", name: "Fujifilm 200 (US)", ts: 1080, time: "18:00",
+        reported: "Side-by-side scope vs. ColorPlus 200",
+        oldV: { red: 1.0, yellow: 1.1, green: 1.1, cyan: 1.0, blue: 1.0, magenta: 1.1 },
+        newV: { red: 0.9, yellow: 1.0, green: 0.9, cyan: 0.9, blue: 1.0, magenta: 0.9 },
+        why: "Measured specifically on the left vectorscope ring ('Fujifilm 200', R≈203px) in side-by-side frame 1080s, showing slightly shorter red, green, cyan, and magenta than ColorPlus 200."
+      },
+      {
+        id: "film_onehundred_100", name: "1Hundred Film", ts: 708, time: "11:48",
+        reported: "Scope-only (titled '1 Hundred Film')",
+        oldV: { red: 1.3, yellow: 0.8, green: 1.1, cyan: 1.0, blue: 1.0, magenta: 1.2 },
+        newV: { red: 1.1, yellow: 0.9, green: 1.2, cyan: 1.2, blue: 1.0, magenta: 1.3 },
+        why: "Updated branding/specs to Hundred Film ('1Hundred Film', EI 100 / ISO 125 base) and refined sector ratios from frame 708s."
+      },
+      {
+        id: "cinestill_50d", name: "CineStill 50D", ts: 567, time: "9:27",
+        reported: "Scope-only (no overall % published)",
+        oldV: { red: 0.9, yellow: 0.7, green: 0.8, cyan: 1.1, blue: 1.2, magenta: 0.8 },
+        newV: { red: 1.0, yellow: 1.0, green: 0.8, cyan: 1.2, blue: 1.0, magenta: 0.6 },
+        why: "Frame 567s shows a visibly short pink/magenta vector at ~335° (~0.6x) alongside strong cyan and near-reference red/yellow."
+      },
+      {
+        id: "kodak_portra_160", name: "Kodak Portra 160", ts: 891, time: "14:51",
+        reported: "Scope-only (no overall % published)",
+        oldV: { red: 1.0, yellow: 1.1, green: 0.9, cyan: 0.9, blue: 0.9, magenta: 0.9 },
+        newV: { red: 1.0, yellow: 0.9, green: 0.9, cyan: 0.9, blue: 1.0, magenta: 1.0 },
+        why: "Normalized to frame 891s graticule ring: very tight balanced profile hugging 0.9x–1.0x reference scale."
+      },
+      {
+        id: "candido_800t", name: "Candido 800T", ts: 1624, time: "27:04",
+        reported: "Scope-only (#10 slot also pictures CineStill 800T)",
+        oldV: { red: 1.0, yellow: 0.8, green: 1.0, cyan: 1.2, blue: 1.3, magenta: 1.1 },
+        newV: { red: 1.1, yellow: 1.1, green: 0.7, cyan: 1.1, blue: 1.0, magenta: 0.8 },
+        why: "Frame 1624s shows active red, yellow, and cyan rays (~1.1x) with pulled-back green (0.7x) and magenta (0.8x)."
+      },
+      {
+        id: "lomochrome_color_92", name: "LomoChrome Color ’92", ts: 1560, time: "26:00",
+        reported: "-21% (lowest overall delta reported at 1762s)",
+        oldV: { red: 0.9, yellow: 0.9, green: 1.0, cyan: 0.9, blue: 1.4, magenta: 0.8 },
+        newV: { red: 0.8, yellow: 0.7, green: 0.6, cyan: 1.2, blue: 1.0, magenta: 0.7 },
+        why: "Aligns with the reported -21% saturation drop in frame 1560s: warm and green vectors drop to 0.6x–0.8x while cyan stays extended (1.2x)."
+      },
+      {
+        id: "kodak_pro_image_100", name: "Kodak Pro Image 100", ts: 859, time: "14:19",
+        reported: "Excluded ('-') at 13:50 due to roll anomaly",
+        oldV: { red: 1.0, yellow: 0.9, green: 0.9, cyan: 0.9, blue: 0.9, magenta: 0.9 },
+        newV: { red: 0.8, yellow: 0.7, green: 0.7, cyan: 0.9, blue: 1.0, magenta: 0.7 },
+        why: "Confirmed exclusion ('-') in Part 1 chart due to exposure/development anomaly; crop 859s vectors sit broadly subdued (0.7x–0.9x) except blue."
+      }
+    ];
+
+    const ALL_FILMS = [
+      {id:"cinestill_50d",name:"CineStill 50D",mfr:"CineStill",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:null,note:"Re-measured frame 567s; no local PDF datasheet."},
+      {id:"kodak_ektar_100",name:"Kodak Ektar 100",mfr:"Kodak",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"technical-data",note:"Re-measured frame 645s; corrected inflated legacy overlay."},
+      {id:"film_onehundred_100",name:"1Hundred Film",mfr:"Hundred Film",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:null,note:"Renamed from Film Onehundred 100; EI 100 / ISO 125 base; frame 708s."},
+      {id:"kodak_pro_image_100",name:"Kodak Pro Image 100",mfr:"Kodak",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"historical-manufacturer-sheet",note:"Excluded '-' at 13:50 due to roll error; frame 859s."},
+      {id:"kodak_portra_160",name:"Kodak Portra 160",mfr:"Kodak",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"technical-data",note:"Re-measured frame 891s (tight 0.9x–1.0x reference shape)."},
+      {id:"kodak_colorplus_200",name:"Kodak ColorPlus 200",mfr:"Kodak",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:null,note:"Re-measured frame 964s; ~8% Mean Absolute Difference (sign unresolved)."},
+      {id:"kodak_gold_200",name:"Kodak Gold 200",mfr:"Kodak",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"technical-data",note:"Re-measured frame 1042s; stronger cyan (1.2x), lower magenta (0.6x)."},
+      {id:"fujifilm_200",name:"Fujifilm 200",mfr:"Fujifilm",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"technical-data",note:"Measured left circle in side-by-side frame 1080s (R≈203px)."},
+      {id:"harman_phoenix_200",name:"Harman Phoenix 200",mfr:"HARMAN",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"technical-data",note:"Marked discontinued; frame 1220s fixes magenta collapse & -16% alignment."},
+      {id:"kodak_portra_400",name:"Kodak Portra 400",mfr:"Kodak",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"technical-data",note:"Frame 1328s corrected from legacy +5% artifact to match -18% drop."},
+      {id:"kodak_ultramax_400",name:"Kodak UltraMax 400",mfr:"Kodak",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"technical-data",note:"Frame 1412s; spoken +7.15% increase vs. unsigned chart."},
+      {id:"lomography_color_400",name:"Lomography Color Negative 400",mfr:"Lomography",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"product-guide",note:"Frame 1459s; ~8.2% Mean Absolute Difference (sign unresolved)."},
+      {id:"lomochrome_color_92",name:"LomoChrome Color ’92",mfr:"Lomography",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:null,note:"Frame 1560s matches reported -21% lowest saturation delta."},
+      {id:"candido_800t",name:"Candido 800T",mfr:"Candido",basis:"parvec-visual-transcription",label:"PARVEC Visual Transcription",ds:"family-guide",note:"Frame 1624s C-41 test; Reserve ECN-2 supplemental PDF surfaced."},
+      {id:"kodak_portra_800",name:"Kodak Portra 800",mfr:"Kodak",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Qualitative profile from Kodak E4040 technical datasheet."},
+      {id:"fujifilm_400",name:"Fujifilm 400",mfr:"Fujifilm",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Qualitative profile from local Fujifilm 400 datasheet."},
+      {id:"harman_phoenix_ii_200",name:"Harman Phoenix II 200",mfr:"HARMAN",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Kept separate from Gen 1 Phoenix; Phoenix II datasheet notes improved green/blue."},
+      {id:"harman_red_125",name:"Harman Red 125",mfr:"HARMAN",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Redscale profile estimated from HARMAN Red 125 datasheet."},
+      {id:"harman_switch_azure_125",name:"Harman Switch Azure 125",mfr:"HARMAN",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"False-color channel swap from HARMAN Switch Azure 125 datasheet."},
+      {id:"kodak_ektachrome_e100",name:"Kodak Ektachrome E100",mfr:"Kodak",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Estimated from Kodak E-4000 technical publication."},
+      {id:"fujichrome_provia_100f",name:"Fujichrome Provia 100F",mfr:"Fujifilm",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Estimated from Fujifilm AF3-036E datasheet."},
+      {id:"fujichrome_velvia_50",name:"Fujichrome Velvia 50",mfr:"Fujifilm",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"35mm & 120 formats confirmed; estimated from AF3-960E datasheet."},
+      {id:"fujichrome_velvia_100",name:"Fujichrome Velvia 100",mfr:"Fujifilm",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Estimated from AF3-147E datasheet."},
+      {id:"lomography_color_100",name:"Lomography Color Negative 100",mfr:"Lomography",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"product-guide",note:"Inferred from Color Negative 100 product-guide PDF (no spectral curves)."},
+      {id:"lomography_color_800",name:"Lomography Color Negative 800",mfr:"Lomography",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"product-guide",note:"Inferred from Color Negative 800 product-guide PDF (no spectral curves)."},
+      {id:"lomochrome_metropolis",name:"LomoChrome Metropolis",mfr:"Lomography",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"product-guide",note:"Muted profile inferred from Metropolis product-guide PDF."},
+      {id:"lomochrome_purple",name:"LomoChrome Purple Pétillant",mfr:"Lomography",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"family-guide",note:"False-color green->purple shift inferred from family-guide PDF."},
+      {id:"lomochrome_turquoise",name:"LomoChrome Turquoise",mfr:"Lomography",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"product-guide",note:"Inferred from Turquoise product-guide PDF descriptions."},
+      {id:"wolfen_nc400",name:"WOLFEN NC400",mfr:"ORWO / Filmotec",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Inferred from Filmotec WOLFEN NC400 datasheet."},
+      {id:"wolfen_nc500",name:"WOLFEN NC500",mfr:"ORWO / Filmotec",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Inferred from Filmotec WOLFEN NC500 datasheet (ISO 400/27°)."},
+      {id:"ilfocolor_vintage_400_plus",name:"ILFOCOLOR Vintage Tone 400 Plus",mfr:"ILFORD ILFOCOLOR",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Inferred from Vintage Tone 400 Plus datasheet."},
+      {id:"kodak_vision3_50d",name:"Kodak VISION3 50D",mfr:"Kodak",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Neutral ECN-2 baseline from 5203 datasheet (+ AHU notice surfaced)."},
+      {id:"kodak_vision3_200t",name:"Kodak VISION3 200T",mfr:"Kodak",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Tungsten ECN-2 estimate from 5213 datasheet (+ AHU notice surfaced)."},
+      {id:"kodak_vision3_250d",name:"Kodak VISION3 250D",mfr:"Kodak",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Daylight ECN-2 estimate from 5207 datasheet (+ AHU notice surfaced)."},
+      {id:"kodak_vision3_500t",name:"Kodak VISION3 500T",mfr:"Kodak",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Tungsten ECN-2 estimate from 5219 datasheet (+ AHU notice surfaced)."},
+      {id:"kodak_aerocolor_iv_2460",name:"Kodak AEROCOLOR IV 2460",mfr:"Kodak",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"AN-6 aerial datasheet AS-2652; C-41 scans differ."},
+      {id:"kodak_verita_200d",name:"Kodak VERITA 200D 5206/7206",mfr:"Kodak",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Neutral ECN-2 estimate from VERITA 200D datasheet."},
+      {id:"kodak_ektachrome_100d",name:"Kodak EKTACHROME 100D 5294/7294",mfr:"Kodak",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Inferred from Kodak 5294/7294 technical datasheet."},
+      {id:"fujicolor_c200",name:"Fujicolor C200 (historical)",mfr:"Fujifilm",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Updated lifecycle -> discontinued; historical AF3-207E sheet."},
+      {id:"fujicolor_superia_xtra_400",name:"Fujicolor Superia X-TRA 400 (historical)",mfr:"Fujifilm",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Updated lifecycle -> discontinued; historical AF3-155E sheet."},
+      {id:"fujicolor_pro_400h",name:"Fujicolor PRO 400H (historical)",mfr:"Fujifilm",basis:"datasheet-qualitative-estimate",label:"Datasheet Qualitative Estimate",ds:"technical-data",note:"Updated lifecycle -> discontinued (Jan 2021); AF3-173E sheet."},
+      {id:"ilfochrome_100",name:"ILFOCHROME 100",mfr:"ILFORD ILFOCOLOR",basis:"base-stock-analogy-estimate",label:"Base-Stock Analogy Estimate",ds:"underlying-stock-reference",note:"Confirmed Eastman 5294 respool; mirrors 100D qualitatively."},
+      {id:"flic_elektra_100",name:"Flic Film Elektra 100",mfr:"Flic Film",basis:"base-stock-analogy-estimate",label:"Base-Stock Analogy Estimate",ds:"underlying-stock-reference",note:"Confirmed Aerocolor IV 2460 respool; C-41 curves differ from AN-6."},
+      {id:"cinestill_400d",name:"CineStill 400Dynamic",mfr:"CineStill",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Reclassified from mislabeled Datasheet Heuristic; no TDS PDF."},
+      {id:"cinestill_800t",name:"CineStill 800T",mfr:"CineStill",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Kept strictly separate from Candido 800T PARVEC data; no TDS PDF."},
+      {id:"lomochrome_classicolor_200",name:"LomoChrome Classicolor 200",mfr:"Lomography",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Reclassified from Datasheet Heuristic; product page only."},
+      {id:"adox_color_mission_200",name:"ADOX Color Mission 200",mfr:"ADOX",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Reclassified from Datasheet Heuristic; no PDF TDS released."},
+      {id:"ilfocolor_vivid_400",name:"ILFOCOLOR Vivid 400",mfr:"ILFORD ILFOCOLOR",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Reclassified from Datasheet Heuristic; only Vintage 400 has TDS."},
+      {id:"kodak_ektacolor_pro_160",name:"Kodak EKTACOLOR PRO 160",mfr:"Kodak",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Formats standardized to 4×5 / 8×10; no downloadable TDS."},
+      {id:"kodak_ektacolor_pro_400",name:"Kodak EKTACOLOR PRO 400",mfr:"Kodak",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Formats standardized to 4×5 / 8×10; no downloadable TDS."},
+      {id:"kodak_ektacolor_pro_800",name:"Kodak EKTACOLOR PRO 800",mfr:"Kodak",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Regional listing only; no downloadable TDS."},
+      {id:"kodak_kodacolor_100",name:"Kodak KODACOLOR 100",mfr:"Kodak",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Product listing only; no published E-series PDF datasheet."},
+      {id:"kodak_kodacolor_200",name:"Kodak KODACOLOR 200",mfr:"Kodak",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Product listing only; no published E-series PDF datasheet."},
+      {id:"lomochrome_color_92_sunkissed",name:"LomoChrome Color '92 Sun-kissed",mfr:"Lomography",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Separate edition; does not copy PARVEC original Color '92."},
+      {id:"flic_chrome_100",name:"Flic Film Chrome 100",mfr:"Flic Film",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Removed unverified Eastman 5294 link; set lifecycle -> limited."},
+      {id:"flic_aurora_400",name:"Flic Film Aurora 400",mfr:"Flic Film",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Catalog description only; no technical PDF."},
+      {id:"flic_apollo_18",name:"Flic Film Apollo 18",mfr:"Flic Film",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Catalog description only; no technical PDF."},
+      {id:"flic_psychedelic_400",name:"Flic Film Psychedelic 400",mfr:"Flic Film",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Pre-exposed effect film; roll-to-roll variance explained."},
+      {id:"santacolor_100",name:"SantaColor 100",mfr:"Santa Film",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:"product-guide",note:"No longer assumes Aerocolor IV 2460 curve; distributor PDF only."},
+      {id:"reto_amber_t640_ahu",name:"RETO AMBER T640 AHU",mfr:"RETO",basis:"editorial-qualitative-estimate",label:"Editorial Qualitative Estimate",ds:null,note:"Process updated to C-41 / ECN-2 (EI 640 / EI 500); no PDF TDS."}
+    ];
+
+    // --- 1. Dark Mode Toggle (modern-web-guidance: two-state literal divergence storage + cross-tab storage sync) ---
+    (() => {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const btn = document.getElementById("theme-toggle");
+      const mql = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function resolveSystem() {
+        return mql.matches ? "dark" : "light";
+      }
+
+      btn.addEventListener("click", () => {
+        const stored = meta.content === "light" || meta.content === "dark" ? meta.content : null;
+        const rendered = stored ?? resolveSystem();
+        const target = rendered === "dark" ? "light" : "dark";
+        const system = resolveSystem();
+        try {
+          if (target === system) {
+            localStorage.removeItem("color-scheme");
+            meta.content = "light dark";
+          } else {
+            localStorage.setItem("color-scheme", target);
+            meta.content = target;
+          }
+        } catch {
+          meta.content = target;
+        }
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") {
+          meta.content = e.newValue ?? "light dark";
+        }
+      });
+    })();
+
+    // --- 2. Accordion Expand/Collapse All + Fallback (modern-web-guidance) ---
+    (() => {
+      const accordion = document.getElementById("details-diff");
+      const toggleBtn = document.getElementById("toggle-all-btn");
+
+      function runToggleAll() {
+        const expand = toggleBtn.getAttribute("aria-expanded") !== "true";
+        for (const d of accordion.querySelectorAll(":scope > details")) {
+          d.open = expand;
+        }
+      }
+
+      document.addEventListener("command", (event) => {
+        if (event.command === "--toggle-all" && event.target === accordion) {
+          runToggleAll();
+        }
+      }, { capture: true });
+
+      if (!Object.hasOwn(HTMLButtonElement.prototype, "commandForElement")) {
+        toggleBtn.addEventListener("click", runToggleAll);
+      }
+
+      document.addEventListener("toggle", (event) => {
+        if (!event.target.matches("#details-diff > details")) return;
+        const items = accordion.querySelectorAll(":scope > details");
+        const allOpen = Array.prototype.every.call(items, (d) => d.open);
+        toggleBtn.setAttribute("aria-expanded", String(allOpen));
+      }, { capture: true });
+    })();
+
+    // --- 3. Interactive PARVEC Comparator & Table ---
+    (() => {
+      const pillsRoot = document.getElementById("parvec-pills");
+      const svg = document.getElementById("parvec-svg");
+      const detail = document.getElementById("parvec-detail");
+      const tbody = document.getElementById("parvec-tbody");
+      const keys = ["red", "yellow", "green", "cyan", "blue", "magenta"];
+      const labels = ["R", "Y", "G", "C", "B", "M"];
+      const colors = ["#ef4444", "#eab308", "#22c55e", "#06b6d4", "#3b82f6", "#d946ef"];
+      let selectedId = PARVEC_DIFFS[0].id;
+
+      function fmtVec(v) {
+        return keys.map((k, i) => `${labels[i]}:${v[k].toFixed(1)}`).join(" · ");
+      }
+
+      function ptsStr(v, maxScale, cx, cy, rad) {
+        return keys.map((k, i) => {
+          const ang = (-i * 60) * Math.PI / 180;
+          const r = (v[k] / maxScale) * rad;
+          return `${(cx + Math.cos(ang) * r).toFixed(1)},${(cy + Math.sin(ang) * r).toFixed(1)}`;
+        }).join(" ");
+      }
+
+      function renderComparator() {
+        const f = PARVEC_DIFFS.find((x) => x.id === selectedId) || PARVEC_DIFFS[0];
+        const maxScale = Math.max(1.45, ...keys.map((k) => Math.max(f.oldV[k], f.newV[k])));
+        const cx = 170, cy = 170, rad = 122;
+
+        const rings = [0.5, 1.0, 1.4].map((rVal) => {
+          const rr = (rVal / maxScale) * rad;
+          return `<circle cx="${cx}" cy="${cy}" r="${rr.toFixed(1)}" fill="none" stroke="currentColor" stroke-opacity="${rVal === 1.0 ? 0.35 : 0.14}" ${rVal === 1.0 ? 'stroke-dasharray="4 4"' : ""} />`;
+        }).join("");
+
+        const spokes = keys.map((k, i) => {
+          const ang = (-i * 60) * Math.PI / 180;
+          const x2 = cx + Math.cos(ang) * (rad + 10);
+          const y2 = cy + Math.sin(ang) * (rad + 10);
+          const lx = cx + Math.cos(ang) * (rad + 26);
+          const ly = cy + Math.sin(ang) * (rad + 26);
+          return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-opacity="0.16" />` +
+            `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${colors[i]}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">${labels[i]}</text>`;
+        }).join("");
+
+        const oldPts = ptsStr(f.oldV, maxScale, cx, cy, rad);
+        const newPts = ptsStr(f.newV, maxScale, cx, cy, rad);
+
+        svg.innerHTML = rings + spokes +
+          `<polygon points="${oldPts}" fill="var(--crimson)" fill-opacity="0.11" stroke="var(--crimson)" stroke-width="2" stroke-dasharray="5 4" />` +
+          `<polygon points="${newPts}" fill="var(--emerald)" fill-opacity="0.16" stroke="var(--emerald)" stroke-width="2.6" />`;
+
+        const chHtml = keys.map((k, i) => {
+          const o = f.oldV[k], n = f.newV[k], d = +(n - o).toFixed(1);
+          const cls = d > 0 ? "diff-up" : d < 0 ? "diff-down" : "diff-same";
+          const sign = d > 0 ? "+" : "";
+          return `<div class="channel-box"><span class="ch-name" style="color:${colors[i]}">${labels[i]} (${k})</span><span>${o.toFixed(1)} &rarr; <strong>${n.toFixed(1)}</strong></span><span class="ch-diff ${cls}">${d === 0 ? "unchanged" : `${sign}${d.toFixed(1)}x`}</span></div>`;
+        }).join("");
+
+        detail.innerHTML = `
+          <div class="parvec-detail-head">
+            <h3>${f.name}</h3>
+            <span class="badge cobalt">t=${f.ts}s (${f.time})</span>
+          </div>
+          <p style="margin:0 0 0.5rem;font-size:0.84rem;color:var(--ink-secondary);"><strong>PARVEC Reported Metric:</strong> ${f.reported}</p>
+          <div class="channel-grid">${chHtml}</div>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">${f.why}</p>
+        `;
+
+        for (const b of pillsRoot.querySelectorAll("button")) {
+          b.setAttribute("aria-pressed", String(b.dataset.id === selectedId));
+        }
+      }
+
+      PARVEC_DIFFS.forEach((f) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "film-pill";
+        b.dataset.id = f.id;
+        b.textContent = f.name;
+        b.addEventListener("click", () => {
+          selectedId = f.id;
+          renderComparator();
+        });
+        pillsRoot.appendChild(b);
+
+        const diffs = keys.filter((k) => f.oldV[k] !== f.newV[k]).map((k, idx) => {
+          const i = keys.indexOf(k);
+          const d = +(f.newV[k] - f.oldV[k]).toFixed(1);
+          return `${labels[i]} ${d > 0 ? "+" : ""}${d.toFixed(1)}`;
+        });
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <th>${f.name}</th>
+          <td><code>${f.ts}s</code><br><span style="font-size:0.77rem;color:var(--ink-secondary)">${f.reported}</span></td>
+          <td><code>${fmtVec(f.oldV)}</code></td>
+          <td><code>${fmtVec(f.newV)}</code></td>
+          <td>${diffs.length ? `<span class="badge amber">${diffs.join(", ")}</span>` : "Same"}</td>
+          <td style="font-size:0.81rem;color:var(--ink-secondary)">${f.why}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderComparator();
+    })();
+
+    // --- 4. Interactive 60-Film Assumption Filter Grid ---
+    (() => {
+      const filtersRoot = document.getElementById("basis-filters");
+      const searchEl = document.getElementById("film-search");
+      const countEl = document.getElementById("catalog-count");
+      const grid = document.getElementById("catalog-grid");
+
+      const basisDefs = [
+        { id: "all", text: "All (60)", badge: "cobalt" },
+        { id: "parvec-visual-transcription", text: "PARVEC Visual (14)", badge: "amber" },
+        { id: "datasheet-qualitative-estimate", text: "Datasheet Qual. (27)", badge: "cobalt" },
+        { id: "base-stock-analogy-estimate", text: "Base-Stock Analogy (2)", badge: "plum" },
+        { id: "editorial-qualitative-estimate", text: "Editorial Qual. (17)", badge: "crimson" }
+      ];
+      const badgeMap = Object.fromEntries(basisDefs.map((b) => [b.id, b.badge]));
+      let activeBasis = "all";
+
+      function renderGrid() {
+        const q = searchEl.value.trim().toLowerCase();
+        const visible = ALL_FILMS.filter((f) => {
+          const matchBasis = activeBasis === "all" || f.basis === activeBasis;
+          const hay = `${f.name} ${f.id} ${f.mfr} ${f.label} ${f.ds || "no pdf"} ${f.note}`.toLowerCase();
+          return matchBasis && hay.includes(q);
+        });
+        countEl.textContent = `Showing ${visible.length} of ${ALL_FILMS.length} catalog films`;
+        grid.innerHTML = visible.map((f) => `
+          <article class="film-card">
+            <div class="film-card-top">
+              <h3>${f.name}</h3>
+              <span class="badge ${badgeMap[f.basis] || "amber"}">${f.label}</span>
+            </div>
+            <div class="meta">${f.mfr} · <code>${f.id}</code> · ${f.ds ? `PDF: ${f.ds}` : "No TDS PDF"}</div>
+            <p class="desc">${f.note}</p>
+          </article>
+        `).join("");
+
+        for (const btn of filtersRoot.querySelectorAll("button")) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.basis === activeBasis));
+        }
+      }
+
+      basisDefs.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "film-pill";
+        btn.dataset.basis = b.id;
+        btn.textContent = b.text;
+        btn.addEventListener("click", () => {
+          activeBasis = b.id;
+          renderGrid();
+        });
+        filtersRoot.appendChild(btn);
+      });
+
+      searchEl.addEventListener("input", renderGrid);
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

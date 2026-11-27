@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { FilmStock } from "$lib/data/filmStocks";
-  import { hasFilmDatasheet } from "$lib/data/datasheets";
+  import { getFilmDatasheet, hasFilmDatasheet } from "$lib/data/datasheets";
+  import { documentationLabels } from "$lib/data/datasheetAudit";
   import { t } from "$lib/i18n";
 
   interface Props {
@@ -36,7 +37,7 @@
   function getFilmAriaLabel(film: FilmStock): string {
     const selectedState = isSelected(film) ? $t.a11yFilmSelected : $t.a11yFilmDeselected;
     const canSelectState = !canSelect(film) ? `, ${$t.a11yMaxFilmsSelected}` : "";
-    return `${film.name}, ${film.speed.label} ISO, ${film.manufacturer}, ${selectedState}${canSelectState}`;
+    return `${film.name}, ${film.speed.label}, ${film.manufacturer}, ${selectedState}${canSelectState}`;
   }
 </script>
 
@@ -109,14 +110,20 @@
         <div class="film-info">
           <div class="film-name-row">
             <span class="film-name">{film.name}</span>
-            {#if film.rendition?.approximateOverlay}
-              <span class="scope-tag" title="Verified Vectorscope evidence available">Scope</span>
-            {/if}
-            {#if hasFilmDatasheet(film.id)}
-              <span class="spec-tag" title="Manufacturer Technical Data Sheet (TDS) available">Spec</span>
+          </div>
+          <div class="film-meta-row">
+            <span class="film-meta">{film.speed.label} • {film.manufacturer}</span>
+            {#if film.rendition?.approximateOverlay || hasFilmDatasheet(film.id)}
+              <span class="film-badges">
+                {#if film.rendition?.approximateOverlay}
+                  <span class="scope-tag" title="Approximate visual transcription from PARVEC Part 1 video">Scope</span>
+                {/if}
+                {#if hasFilmDatasheet(film.id)}
+                  <span class="spec-tag" title={documentationLabels[getFilmDatasheet(film.id)!.documentKind]}>Spec</span>
+                {/if}
+              </span>
             {/if}
           </div>
-          <span class="film-meta">{film.speed.label} • {film.manufacturer}</span>
         </div>
         <div class="check-icon" class:visible={isSelected(film)} aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -175,9 +182,12 @@
   .film-list {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
     overflow-y: auto;
-    flex: 1;
+    flex: 1 1 0;
+    min-block-size: 0;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
     padding-right: 0.35rem;
     -webkit-overflow-scrolling: touch;
   }
@@ -185,8 +195,8 @@
   .film-item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 0.85rem;
+    gap: 0.7rem;
+    padding: 0.6rem 0.75rem;
     border-radius: var(--radius-md);
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
@@ -232,8 +242,8 @@
   }
 
   .film-image-wrapper {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 8px;
     overflow: hidden;
     flex-shrink: 0;
@@ -280,62 +290,75 @@
     min-width: 0;
   }
 
+  .film-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.45rem;
+    margin-top: 0.25rem;
+  }
+
+  .film-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
   .scope-tag {
-    font-size: 0.58rem;
+    font-size: 0.64rem;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 600;
-    padding: 0.1rem 0.4rem;
+    padding: 0.12rem 0.42rem;
     background: rgba(6, 182, 212, 0.15);
     color: var(--accent-secondary);
     border: 1px solid rgba(6, 182, 212, 0.3);
     border-radius: 4px;
     letter-spacing: 0.03em;
     flex-shrink: 0;
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
   .spec-tag {
-    font-size: 0.58rem;
+    font-size: 0.64rem;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 600;
-    padding: 0.1rem 0.4rem;
+    padding: 0.12rem 0.42rem;
     background: rgba(139, 92, 246, 0.15);
     color: #a78bfa;
     border: 1px solid rgba(139, 92, 246, 0.3);
     border-radius: 4px;
     letter-spacing: 0.03em;
     flex-shrink: 0;
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
   .film-name {
     display: block;
-    font-size: 0.875rem;
+    font-size: 0.88rem;
+    line-height: 1.28;
     font-weight: 600;
     color: var(--text-primary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
   }
 
   .film-meta {
     display: block;
-    font-size: 0.725rem;
-    color: var(--text-muted);
-    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--text-secondary);
+    margin-top: 0;
   }
 
   .check-icon {
-    opacity: 0;
-    transform: scale(0.8);
-    transition: all var(--transition-fast);
+    display: none;
     color: var(--accent-success);
-    margin-left: 0.25rem;
+    margin-left: 0.15rem;
   }
 
   .check-icon.visible {
-    opacity: 1;
-    transform: scale(1);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
   }
 
   .divider {

@@ -10,8 +10,8 @@
 
   let { selectedFilms, showReference }: Props = $props();
 
-  const verifiedFilms = $derived(selectedFilms.filter((f) => f.rendition?.approximateOverlay));
-  const unverifiedFilms = $derived(selectedFilms.filter((f) => !f.rendition?.approximateOverlay));
+  const overlayFilms = $derived(selectedFilms.filter((f) => f.rendition?.approximateOverlay));
+  const withoutOverlayFilms = $derived(selectedFilms.filter((f) => !f.rendition?.approximateOverlay));
 
   let canvas: HTMLCanvasElement;
   let ctx: CanvasRenderingContext2D | null = null;
@@ -55,7 +55,13 @@
     const height = rect.height;
     const centerX = width / 2;
     const centerY = height / 2;
-    const maxRadius = Math.min(centerX, centerY) * 0.72;
+    const maxVal = Math.max(
+      1.25,
+      ...overlayFilms.flatMap((f) =>
+        Object.values(f.rendition?.approximateOverlay?.values ?? {}),
+      ),
+    );
+    const maxRadius = (Math.min(centerX, centerY) * 0.88) / maxVal;
 
     ctx.clearRect(0, 0, width, height);
 
@@ -102,7 +108,7 @@
 
     // 3. Draw Target Boxes & Labels for the 6 primary/secondary colors
     const boxSize = 10;
-    const labelDistance = maxRadius * 1.18;
+    const labelDistance = maxRadius * 1.15;
     targets.forEach((tgt) => {
       const rad = degToRad(tgt.angleDeg);
       const targetX = centerX + Math.cos(rad) * maxRadius;
@@ -118,7 +124,7 @@
       const labelY = centerY - Math.sin(rad) * labelDistance;
 
       ctx!.fillStyle = tgt.color;
-      ctx!.font = "600 12px 'JetBrains Mono', monospace";
+      ctx!.font = "600 13px 'JetBrains Mono', monospace";
       ctx!.textAlign = "center";
       ctx!.textBaseline = "middle";
       ctx!.fillText(tgt.label, labelX, labelY);
@@ -144,7 +150,7 @@
       ctx.setLineDash([]);
     }
 
-    // 5. Plot Verified Film Vectorscope Overlays
+    // 5. Plot PARVEC Approximate Video Overlays
     const filmColors = ["#ef4444", "#f59e0b", "#8b5cf6"];
     selectedFilms.forEach((film, filmIdx) => {
       const color = filmColors[filmIdx % filmColors.length];
@@ -156,7 +162,7 @@
       targets.forEach((tgt) => {
         const rad = degToRad(tgt.angleDeg);
         const key = tgt.name.toLowerCase() as keyof typeof values;
-        const ratio = Math.min(1.4, Math.max(0.2, values[key] ?? 1.0));
+        const ratio = Math.max(0.15, values[key] ?? 1.0);
         const r = maxRadius * ratio;
         const px = centerX + Math.cos(rad) * r;
         const py = centerY - Math.sin(rad) * r;
@@ -208,8 +214,16 @@
       requestAnimationFrame(drawScope);
     };
 
+    const ro = typeof ResizeObserver !== "undefined" && canvas
+      ? new ResizeObserver(() => requestAnimationFrame(drawScope))
+      : null;
+    if (ro && canvas) ro.observe(canvas);
+
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", handleResize);
+    };
   });
 </script>
 
@@ -222,7 +236,7 @@
     <span class="polar-badge">Hue angle: 0°–360°</span>
   </header>
 
-  {#if selectedFilms.length > 0 && verifiedFilms.length === 0}
+  {#if selectedFilms.length > 0 && overlayFilms.length === 0}
     <div class="vectorscope-notice">
       <div class="notice-icon" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -235,18 +249,18 @@
         <strong>No source overlay available</strong>
         <p>
           None of the selected films have a transcribed source overlay.
-          The 14 PARVEC study films have approximate overlays from the video; these are not independently measured color profiles.
+          The 14 PARVEC study films have approximate visual transcriptions from the video; these are uncalibrated and not used for calculations.
         </p>
         <div class="notice-tips">
-          Tip: Switch to the <strong>Assumption</strong> tab to view 6-axis color profiles, or select a tested film (e.g. CineStill 50D, Kodak Gold 200, Portra 400).
+          Tip: Switch to the <strong>Profile estimates</strong> tab to view clearly labeled qualitative assumptions, or select a PARVEC film (e.g. CineStill 50D, Kodak Gold 200, Portra 400).
         </div>
       </div>
     </div>
-  {:else if verifiedFilms.length > 0 && unverifiedFilms.length > 0}
+  {:else if overlayFilms.length > 0 && withoutOverlayFilms.length > 0}
     <div class="vectorscope-notice subtle">
       <p>
-        Plotting verified vectorscope data for <strong>{verifiedFilms.map((f) => f.name).join(", ")}</strong>.
-        {unverifiedFilms.map((f) => f.name).join(", ")} {unverifiedFilms.length === 1 ? "is" : "are"} spec-only without video vectorscope evidence (switch to Assumption tab to view 6-axis profiles).
+        Plotting uncalibrated PARVEC visual transcriptions for <strong>{overlayFilms.map((f) => f.name).join(", ")}</strong>.
+        {withoutOverlayFilms.map((f) => f.name).join(", ")} {withoutOverlayFilms.length === 1 ? "has" : "have"} no video vectorscope evidence (open Profile estimates to inspect labeled qualitative assumptions).
       </p>
     </div>
   {/if}
@@ -272,30 +286,32 @@
     </div>
   </div>
 
-  {#if verifiedFilms.length > 0}
+  {#if overlayFilms.length > 0}
     <div class="film-chips">
-      {#each verifiedFilms as f, idx}
+      {#each overlayFilms as f, idx}
         {@const color = ["#ef4444", "#f59e0b", "#8b5cf6"][idx % 3]}
         <div class="film-chip">
           <span class="chip-dot" style="background: {color}"></span>
           <span class="chip-name">{f.name}</span>
-          <span class="chip-badge">Verified Overlay</span>
+          <span class="chip-badge">Approximate Video Overlay</span>
         </div>
       {/each}
     </div>
   {/if}
 
   <div class="geometry-note">
-    <strong>Reading the chart:</strong> Distance from the center represents chroma; the angle represents hue. Source overlays are approximate video transcriptions.
+    <strong>Assumptions &amp; Limitations:</strong> Plotted shapes are uncalibrated 60° radial visual transcriptions of archived PARVEC Part 1 vectorscope frames anchored against UltraMax 400 (+7.15%) and Portra 400 (-18%). Hue-angle rotation (such as Harman Phoenix's red-to-orange and blue-to-cyan shifts) cannot be shown on fixed radial spokes, and raw SpyderCHECKR 24 patch tables remain unpublished.
   </div>
 </div>
 
 <style>
   .vectorscope-container {
     width: 100%;
+    flex: 1 1 0;
+    min-block-size: 0;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.55rem;
   }
 
   .scope-header {
@@ -303,19 +319,20 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem;
+    flex-shrink: 0;
   }
 
   .header-titles h4 {
-    font-size: 1.1rem;
+    font-size: 0.98rem;
     font-weight: 700;
     color: var(--text-primary);
     margin: 0;
   }
 
   .header-titles .subtitle {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--text-muted);
-    margin-top: 0.2rem;
+    margin-top: 0.15rem;
   }
 
   .polar-badge {
@@ -333,7 +350,8 @@
   .canvas-wrapper {
     position: relative;
     width: 100%;
-    height: 380px;
+    flex: 1 1 0;
+    min-block-size: 260px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -350,6 +368,7 @@
   }
 
   .scope-canvas {
+    display: block;
     width: 100%;
     height: 100%;
   }
@@ -358,23 +377,24 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
+    flex-shrink: 0;
   }
 
   .target-pills {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
 
   .target-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-family: 'JetBrains Mono', monospace;
-    padding: 0.25rem 0.65rem;
+    padding: 0.18rem 0.5rem;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-full);
@@ -420,8 +440,9 @@
   .chip-badge {
     font-size: 0.65rem;
     padding: 0.1rem 0.35rem;
-    background: rgba(16, 185, 129, 0.15);
-    color: var(--accent-success);
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--accent-warning);
+    border: 1px solid rgba(245, 158, 11, 0.28);
     border-radius: 4px;
     font-weight: 500;
   }
@@ -429,12 +450,13 @@
   .vectorscope-notice {
     display: flex;
     align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.85rem 1rem;
+    gap: 0.65rem;
+    padding: 0.55rem 0.75rem;
     background: rgba(245, 158, 11, 0.08);
     border: 1px solid rgba(245, 158, 11, 0.25);
     border-radius: var(--radius-md);
-    font-size: 0.825rem;
+    font-size: 0.78rem;
+    flex-shrink: 0;
   }
 
   .vectorscope-notice.subtle {
@@ -468,13 +490,14 @@
   }
 
   .geometry-note {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    padding: 0.75rem 1rem;
+    font-size: 0.73rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    padding: 0.55rem 0.75rem;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
+    flex-shrink: 0;
   }
 
   .geometry-note strong {

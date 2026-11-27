@@ -17,7 +17,7 @@
     sourcePageUrl,
     getDocumentCapability,
   } from "$lib/data/filmResearch";
-  import { getFilmDocumentation } from "$lib/data/datasheetAudit";
+  import { getFilmDocumentation, getSupplementalDocuments } from "$lib/data/datasheetAudit";
   import FilmFamilyExplorer from "$lib/components/FilmFamilyExplorer.svelte";
   import "$lib/components/research.css";
 
@@ -25,6 +25,9 @@
   const film = $derived(researchFilmById.get(data.filmId)!);
   const relation = $derived(relationshipByFilmId.get(film.id));
   const docs = $derived(getResearchDocuments(film.id));
+  const supplementalDocs = $derived(
+    getSupplementalDocuments(film.id).filter((doc) => !docs.some((own) => own.id === doc.id)),
+  );
   const candidates = $derived(getCandidateDocuments(film.id).filter((d) => !docs.some((own) => own.id === d.id)));
   const inputs = $derived(resolutionInputs.filter((i) => i.filmId === film.id));
   const references = $derived(sourcesForFilm(film.id));
@@ -130,6 +133,29 @@
       {:else}
         <p class="empty-message">A matching downloadable PDF was not located in the reviewed sources. Available product-page evidence is listed below.</p>
       {/each}
+
+      {#if supplementalDocs.length}
+        <h3>Supplemental manufacturer guides</h3>
+        <p>Additional manufacturer guides hosted locally for scanning, remjet-free processing or format coverage for {film.name}.</p>
+        {#each supplementalDocs as doc}
+          <article class="document-card">
+            <p class="kicker">{doc.kind.replaceAll("-", " ")} • {doc.pageCount} PAGES</p>
+            <h3>{doc.title}</h3>
+            <p>{doc.publisher} · Checked {doc.verifiedAt}.</p>
+            <div class="document-actions">
+              {#if publicDocumentPath(doc.repositoryPath)}
+                <a href={publicDocumentPath(doc.repositoryPath)} target="_blank" rel="noreferrer">View PDF ↗</a>
+                <a href={publicDocumentPath(doc.repositoryPath)} download>Download PDF</a>
+              {/if}
+              <a href={doc.sourceUrl} target="_blank" rel="noreferrer">Original source ↗</a>
+            </div>
+            <details>
+              <summary>Document identity &amp; checksum</summary>
+              <p class="fine">SHA-256: {doc.sha256}</p>
+            </details>
+          </article>
+        {/each}
+      {/if}
 
       {#if candidates.length}
         <h3>Related stock references</h3>

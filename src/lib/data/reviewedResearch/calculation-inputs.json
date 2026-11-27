@@ -4738,6 +4738,48 @@
       "resolvingPowerPages": [],
       "MTFPages": [],
       "reviewNotes": "Current 800 Reserve process-specific exposure guide identifies VISION3 500T 5219, but provides no spatial MTF or resolving-power number. Coating generation and equivalence to older 800T samples remain unconfirmed."
+    },
+    {
+      "id": "datacolor_spydercheckr_24_guide",
+      "repositoryPath": "static/datasheets/datacolor_spydercheckr_24_guide.pdf",
+      "title": "Datacolor SpyderCheckr 24 User Guide",
+      "sourceUrl": "https://www.datacolor.com/spyder/wp-content/uploads/2023/05/Spyder-Checkr-24-UserGuide.pdf",
+      "sha256": "cc45a23537e67141eb00fc6b2d82d7c276de59a05e582d9434bacc83f11328d9",
+      "pageCount": 19,
+      "catalogFilmIds": [],
+      "purpose": "reference-target",
+      "calculationCapability": "no-spatial-resolution-input",
+      "resolvingPowerPages": [],
+      "MTFPages": [],
+      "reviewNotes": "Color-target user guide for SpyderCHECKR 24 reference charts; not a film resolution datasheet."
+    },
+    {
+      "id": "datacolor_spydercheckr_color_data_v2",
+      "repositoryPath": "static/datasheets/datacolor_spydercheckr_color_data_v2.pdf",
+      "title": "Datacolor SpyderCheckr Color Data V2",
+      "sourceUrl": "https://www.datacolor.com/wp-content/uploads/2018/01/SpyderCheckr_Color_Data_V2.pdf",
+      "sha256": "fe88b9bcceb6dbfab36ec87c0757cb1da41333f18da08360bb45d2c5c0431058",
+      "pageCount": 1,
+      "catalogFilmIds": [],
+      "purpose": "reference-target",
+      "calculationCapability": "no-spatial-resolution-input",
+      "resolvingPowerPages": [],
+      "MTFPages": [],
+      "reviewNotes": "Official Datacolor reference patch coordinate table (V2) for SpyderCHECKR targets; not a film resolution datasheet."
+    },
+    {
+      "id": "chromaxion_spydercheckr_technical_report",
+      "repositoryPath": "static/datasheets/chromaxion_spydercheckr_technical_report.pdf",
+      "title": "Chromaxion SpyderCheckr Technical Review",
+      "sourceUrl": "https://www.chromaxion.com/information/SpyderCheckr_Technical_Report.pdf",
+      "sha256": "3f1cda7a443c37df17fe8efa17eab4d30052f59f68b70809a458183ef135ae77",
+      "pageCount": 11,
+      "catalogFilmIds": [],
+      "purpose": "reference-target",
+      "calculationCapability": "no-spatial-resolution-input",
+      "resolvingPowerPages": [],
+      "MTFPages": [],
+      "reviewNotes": "Independent Chromaxion (Robin Myers) technical review of SpyderCHECKR target editions and patch values; not a film resolution datasheet."
     }
   ],
   "supplementalFilmIds": [

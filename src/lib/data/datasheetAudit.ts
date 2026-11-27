@@ -28,3 +28,25 @@ export const documentationLabels: Record<DocumentationStatus, string> = {
 export function getFilmDocumentation(filmId: string): FilmDocumentation | undefined {
   return Object.hasOwn(filmDocumentation, filmId) ? filmDocumentation[filmId] : undefined;
 }
+
+const supplementalDocumentIdsByFilmId: Record<string, string[]> = {
+  kodak_vision3_50d: ["kodak_vision3_ahu_spec"],
+  kodak_vision3_200t: ["kodak_vision3_ahu_spec"],
+  kodak_vision3_250d: ["kodak_vision3_ahu_spec"],
+  kodak_vision3_500t: ["kodak_vision3_ahu_spec"],
+};
+
+export function getSupplementalDocuments(filmId: string) {
+  const primaryId = getFilmDocumentation(filmId)?.documentId;
+  const explicitIds = supplementalDocumentIdsByFilmId[filmId] ?? [];
+  return datasheetDocuments.filter(
+    (doc) =>
+      doc.id !== primaryId &&
+      (((doc.catalogFilmIds as string[]).includes(filmId) && doc.purpose === "supplemental-guide") ||
+        explicitIds.includes(doc.id)),
+  );
+}
+
+export function getReferenceDocuments() {
+  return datasheetDocuments.filter((doc) => doc.purpose === "reference-target" || doc.purpose === "historical-reference");
+}

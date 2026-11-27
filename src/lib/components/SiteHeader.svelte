@@ -116,11 +116,13 @@
     position: sticky;
     top: 0;
     z-index: 100;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    padding: 0.75rem 1.5rem;
+    gap: 1.25rem;
+    min-block-size: var(--site-header-height, 56px);
+    padding: 0.45rem 1.25rem;
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);

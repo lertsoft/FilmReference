@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { filmStocks } from "../src/lib/data/filmStocks";
 import { sources } from "../src/lib/data/sources";
-import { datasheetDocuments } from "../src/lib/data/datasheetAudit";
+import { datasheetDocuments, getReferenceDocuments, getSupplementalDocuments } from "../src/lib/data/datasheetAudit";
 import { filmDatasheets } from "../src/lib/data/datasheets";
 import { validateDatasheets } from "./validate-datasheets";
 
@@ -69,4 +69,18 @@ test("generated public PDF copies retain the canonical reviewed checksum", () =>
   copyFileSync(resolve(project, "static/datasheets/kodak_portra_400.pdf"), target);
   try { expect(validate()).toContain("Reviewed public PDF checksum changed: static/research-assets/documents/kodak-tmax-100-sheet.pdf"); }
   finally { copyFileSync(source, target); }
+});
+
+test("all 48 local PDFs including reference SpyderCHECKR and supplemental guides stay registered and discoverable", () => {
+  expect(datasheetDocuments).toHaveLength(48);
+  const referenceIds = getReferenceDocuments().map((doc) => doc.id);
+  expect(referenceIds).toEqual(expect.arrayContaining([
+    "datacolor_spydercheckr_24_guide",
+    "datacolor_spydercheckr_color_data_v2",
+    "chromaxion_spydercheckr_technical_report",
+    "fujifilm_professional_guide",
+  ]));
+  expect(getSupplementalDocuments("kodak_vision3_500t").map((doc) => doc.id)).toContain("kodak_vision3_ahu_spec");
+  expect(getSupplementalDocuments("harman_phoenix_200").map((doc) => doc.id)).toContain("harman_phoenix_200_scanning");
+  expect(getSupplementalDocuments("candido_800t").map((doc) => doc.id)).toContain("candido_800_reserve_ecn2");
 });

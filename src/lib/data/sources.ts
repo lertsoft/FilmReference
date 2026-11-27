@@ -22,8 +22,8 @@ export const sources: SourceReference[] = [
     url: "https://www.youtube.com/watch?v=AVFTtE-8C94",
     kind: "video",
     official: false,
-    accessedAt: "2026-08-13",
-    notes: "Controlled comparative test; raw patch measurements and aggregate formulas are not publicly available.",
+    accessedAt: "2026-11-24",
+    notes: "Controlled comparative test re-verified 2026-11-24. Part 2 and raw SpyderCHECKR 24 patch measurements had not been published as of 2026-11-24.",
   },
   {
     id: "kodak-professional-catalog",
@@ -41,7 +41,7 @@ export const sources: SourceReference[] = [
     url: "https://www.kodakprofessional.com/sites/default/files/2025-07/e4040.pdf",
     kind: "manufacturer-datasheet",
     official: true,
-    accessedAt: "2026-08-13",
+    accessedAt: "2026-09-15",
   },
   {
     id: "kodak-ektachrome-e100",
@@ -77,7 +77,7 @@ export const sources: SourceReference[] = [
     url: "https://cinestillfilm.com/collections/product-catalog",
     kind: "manufacturer-page",
     official: true,
-    accessedAt: "2026-08-13",
+    accessedAt: "2026-09-15",
   },
   {
     id: "cinestill-400d",
@@ -195,7 +195,7 @@ export const sources: SourceReference[] = [
     url: "https://filmotec.de/wp-content/uploads/2023/04/Datenblatt-Wolfen-NC500.pdf",
     kind: "manufacturer-datasheet",
     official: true,
-    accessedAt: "2026-08-13",
+    accessedAt: "2026-09-15",
   },
   {
     id: "adox-color-mission",
@@ -225,13 +225,38 @@ export const sources: SourceReference[] = [
     accessedAt: "2026-08-13",
     notes: "The first-party product page identifies Eastman 5294 as the underlying film.",
   },
+  {
+    id: "fujifilm-pro400h-discontinuation",
+    title: "FUJICOLOR PRO 400H Discontinuation Notice",
+    author: "Fujifilm",
+    url: "https://www.fujifilm.com/us/en/business/professional-photography/film/pro-400h",
+    kind: "manufacturer-page",
+    official: true,
+    accessedAt: "2026-11-24",
+    notes: "Fujifilm announced discontinuation of PRO 400H 135 and 120 in January 2021.",
+  },
+  {
+    id: "fujifilm-superia-xtra-400-status",
+    title: "FUJICOLOR SUPERIA X-TRA 400 Product Notice",
+    author: "Fujifilm",
+    url: "https://www.fujifilm.com/jp/en/consumer/films/negative-and-reversal",
+    kind: "manufacturer-page",
+    official: true,
+    accessedAt: "2026-11-24",
+    notes: "Fujifilm Japan lists Superia X-TRA 400 and Fujicolor C200 as discontinued/ended.",
+  },
+  {
+    id: "harman-phoenix-generation",
+    title: "HARMAN Photo Color Films",
+    author: "HARMAN technology",
+    url: "https://www.harmanphoto.co.uk/",
+    kind: "manufacturer-page",
+    official: true,
+    accessedAt: "2026-11-24",
+    notes: "Original Phoenix 200 product page is retired (404); HARMAN lists Phoenix II / Phoenix 125, Red 125, and Switch Azure 125.",
+  },
   ...researchSources,
   ...specificationResearchSources,
 ];
-
-for (const id of ["parvec-part-1", "kodak-portra-800", "cinestill-catalog", "wolfen-nc500"]) {
-  const source = sources.find((entry) => entry.id === id);
-  if (source) source.accessedAt = "2026-09-15";
-}
 
 export const sourceById = new Map(sources.map((source) => [source.id, source]));

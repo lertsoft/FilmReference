@@ -56,6 +56,22 @@ for (const film of filmStocks) {
   const assumption = assumptionProfiles[film.id];
   if (!assumption) fail(`${film.id}: missing assumption profile`);
   else {
+    const validBases = [
+      "parvec-visual-transcription",
+      "datasheet-qualitative-estimate",
+      "base-stock-analogy-estimate",
+      "editorial-qualitative-estimate",
+    ];
+    if (!validBases.includes(assumption.basis)) fail(`${film.id}: invalid assumption basis ${assumption.basis}`);
+    if (assumption.confidence !== "uncalibrated-visual-transcription" && assumption.confidence !== "qualitative-estimate") {
+      fail(`${film.id}: invalid assumption confidence ${assumption.confidence}`);
+    }
+    if (assumption.basis === "datasheet-qualitative-estimate" && !filmDatasheets[film.id]) {
+      fail(`${film.id}: datasheet-qualitative-estimate requires an entry in filmDatasheets`);
+    }
+    if (!assumption.summary.trim() || !assumption.assumptions.length || !assumption.unknowns.length) {
+      fail(`${film.id}: assumption profile must provide summary, assumptions[], and unknowns[]`);
+    }
     if (!sourceById.has(assumption.sourceId)) fail(`${film.id}: assumption profile unknown source ${assumption.sourceId}`);
     for (const family of ["red", "yellow", "green", "cyan", "blue", "magenta"] as const) {
       if (!Number.isFinite(assumption.values[family]) || assumption.values[family] <= 0) {
@@ -81,9 +97,12 @@ for (const film of filmStocks) {
   const overlay = film.rendition.approximateOverlay;
   if (overlay) {
     if (overlay.sourceId !== film.rendition.sourceId || !sourceById.has(overlay.sourceId)) fail(`${film.id}: approximate overlay lacks a matching source`);
-    if (overlay.basis !== "legacy-video-transcription" || !overlay.warning.includes("not used for calculations")) fail(`${film.id}: approximate overlay must remain visibly non-measurement data`);
+    if (overlay.basis !== "parvec-visual-transcription" || !overlay.warning.includes("not used for calculations")) fail(`${film.id}: approximate overlay must remain visibly non-measurement data`);
     for (const family of ["red", "yellow", "green", "cyan", "blue", "magenta"] as const) {
       if (!Number.isFinite(overlay.values[family]) || overlay.values[family] <= 0) fail(`${film.id}: invalid approximate overlay coordinate (${family})`);
+      if (assumption && Math.abs(assumption.values[family] - overlay.values[family]) > 1e-9) {
+        fail(`${film.id}: assumptionProfiles and approximateOverlay drifted on ${family}`);
+      }
     }
   }
 }
@@ -137,6 +156,8 @@ for (const film of filmStocks.filter((entry) => entry.verificationStatus === "sp
 if (filmStocks.find((film) => film.id === "cinestill_800t")?.rendition) fail("Candido rendition must not be transferred to CineStill");
 if (filmStocks.find((film) => film.id === "wolfen_nc500")?.speed.nominal !== 400) fail("NC500 must use manufacturer ISO 400 rating");
 if (!filmStocks.find((film) => film.id === "harman_phoenix_200")?.formats.includes("120")) fail("Original Phoenix includes documented 120 format");
+if (filmStocks.find((film) => film.id === "film_onehundred_100")?.name !== "1Hundred Film") fail("1Hundred Film should match official branding");
+if (filmStocks.find((film) => film.id === "flic_chrome_100")?.emulsionFamilyId !== "flic-chrome-100") fail("Flic Chrome 100 must not assume unverified Eastman 5294 equivalence");
 const portra = filmStocks.find((film) => film.id === "kodak_portra_400")!.rendition!.overallSaturationDelta!;
 if (formatMeasurement(portra) !== "-18%") fail("Signed reported decreases must retain their sign");
 

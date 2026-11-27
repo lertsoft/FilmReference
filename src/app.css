@@ -43,6 +43,7 @@
    ======================================== */
 :root {
   color-scheme: dark;
+  --site-header-height: 56px;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -55,8 +56,8 @@
 
   /* Text Colors */
   --text-primary: #f5f5f7;
-  --text-secondary: #a0a0ab;
-  --text-muted: #6b6b75;
+  --text-secondary: #b0b0bc;
+  --text-muted: #8d8d9b;
 
   /* Accent Colors */
   --accent-primary: #8b5cf6;
@@ -141,7 +142,7 @@
   /* Text Colors */
   --text-primary: #111827;
   --text-secondary: #4b5563;
-  --text-muted: #9ca3af;
+  --text-muted: #5f6674;
 
   /* Accent Colors - slightly adjusted for light mode contrast */
   --accent-primary: #7c3aed;
@@ -207,6 +208,15 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+@media (min-width: 1025px) {
+  body:has(.app-container) {
+    height: 100dvh;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 /* Background gradient effect */

@@ -52,11 +52,12 @@
 
 <style>
     .attribution-banner {
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        padding: 0.75rem 1.5rem;
+        gap: 0.75rem;
+        padding: 0.35rem 1.25rem;
         background: linear-gradient(
             135deg,
             rgba(139, 92, 246, 0.15) 0%,
@@ -89,10 +90,10 @@
     }
 
     .banner-content p {
-        font-size: 0.875rem;
+        font-size: 0.8rem;
         color: var(--text-secondary);
         margin: 0;
-        line-height: 1.5;
+        line-height: 1.35;
     }
 
     .banner-content a {
@@ -111,9 +112,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
         background: transparent;
         color: var(--text-muted);
         transition: all 0.2s ease;

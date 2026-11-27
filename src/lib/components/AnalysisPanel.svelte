@@ -7,6 +7,7 @@
   import { getFilmDatasheet } from "$lib/data/datasheets";
   import {
     getFilmDocumentation,
+    getSupplementalDocuments,
     documentationLabels,
   } from "$lib/data/datasheetAudit";
   import { t } from "$lib/i18n";
@@ -124,9 +125,16 @@
             >
           </header>
           <p class="description">{film.description}</p>
+          <div class="quick-spec-strip" aria-label="Key film specifications">
+            <span class="quick-spec-pill">{film.speed.label}</span>
+            <span class="quick-spec-pill">{film.process}</span>
+            <span class="quick-spec-pill">{film.formats.join(", ")}</span>
+            <span class="quick-spec-pill">{film.type}</span>
+          </div>
 
           <!-- Assumption Profile Card -->
           {#if assumption}
+            {@const assumptionSource = sourceById.get(assumption.sourceId)}
             <section class="assumption-card">
               <div class="assumption-card-header">
                 <div class="assumption-card-title">
@@ -142,15 +150,13 @@
                     <polyline points="2 17 12 22 22 17" />
                     <polyline points="2 12 12 17 22 12" />
                   </svg>
-                  <span>Assumption Profile</span>
+                  <span>Assumed 6-Axis Profile</span>
                 </div>
                 <span class="assumption-basis-badge {assumption.basis}">
-                  {assumption.basis === "video-transcription"
-                    ? "Video Transcription"
-                    : "Datasheet Heuristic"}
+                  {assumption.label}
                 </span>
               </div>
-              <p class="assumption-notes-text">{assumption.notes}</p>
+              <p class="assumption-notes-text">{assumption.summary}</p>
               <div class="hue-mini-grid">
                 {#each [{ label: "R", val: assumption.values.red, color: "#ef4444" }, { label: "Y", val: assumption.values.yellow, color: "#eab308" }, { label: "G", val: assumption.values.green, color: "#22c55e" }, { label: "C", val: assumption.values.cyan, color: "#06b6d4" }, { label: "B", val: assumption.values.blue, color: "#3b82f6" }, { label: "M", val: assumption.values.magenta, color: "#d946ef" }] as h}
                   <div class="hue-mini-cell">
@@ -160,6 +166,39 @@
                   </div>
                 {/each}
               </div>
+              <details class="assumption-details" open>
+                <summary>Assumptions &amp; gaps disclosure</summary>
+                <div class="assumption-breakdown">
+                  <div class="assumption-block">
+                    <span class="assumption-sublabel">Assumptions used</span>
+                    <ul>
+                      {#each assumption.assumptions as item}
+                        <li>{item}</li>
+                      {/each}
+                    </ul>
+                  </div>
+                  <div class="assumption-block">
+                    <span class="assumption-sublabel">Not measured / unknown</span>
+                    <ul>
+                      {#each assumption.unknowns as item}
+                        <li>{item}</li>
+                      {/each}
+                    </ul>
+                  </div>
+                  {#if assumptionSource}
+                    <div class="assumption-source-row">
+                      <span>Basis source:</span>
+                      <a
+                        href={assumptionSource.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {assumptionSource.title} ↗
+                      </a>
+                    </div>
+                  {/if}
+                </div>
+              </details>
             </section>
           {/if}
 
@@ -168,6 +207,7 @@
           <!-- Technical Data Sheet Card -->
           {#if getFilmDatasheet(film.id)}
             {@const ds = getFilmDatasheet(film.id)!}
+            {@const supplementalDocs = getSupplementalDocuments(film.id)}
             <section class="datasheet-card">
               <div class="datasheet-card-header">
                 <div class="datasheet-card-title">
@@ -193,6 +233,11 @@
                 {/if}
               </div>
               <p class="datasheet-title-text">{ds.title}</p>
+              {#if ds.documentKind !== "technical-data"}
+                <p class="datasheet-scope-caveat">
+                  Scope note: {documentationLabels[ds.documentKind]} — not a full sensitometric technical data sheet.
+                </p>
+              {/if}
               {#if ds.notes}
                 <p class="datasheet-notes-text">{ds.notes}</p>
               {/if}
@@ -235,9 +280,24 @@
                   class="datasheet-action-btn secondary">Source ↗</a
                 >
               </div>
+              {#if supplementalDocs.length > 0}
+                <div class="supplemental-docs-list">
+                  <span class="assumption-sublabel">Supplemental local PDFs</span>
+                  {#each supplementalDocs as sup}
+                    <div class="supplemental-doc-row">
+                      <span>{sup.title}</span>
+                      <div class="supplemental-doc-links">
+                        <a href={`/${sup.repositoryPath.replace(/^static\//, "")}`} target="_blank" rel="noopener noreferrer">View ↗</a>
+                        <a href={`/${sup.repositoryPath.replace(/^static\//, "")}`} download>Download ({(sup.fileSizeBytes / 1024).toFixed(0)} KB)</a>
+                      </div>
+                    </div>
+                  {/each}
+                </div>
+              {/if}
             </section>
           {:else if getFilmDocumentation(film.id)}
             {@const review = getFilmDocumentation(film.id)!}
+            {@const supplementalDocs = getSupplementalDocuments(film.id)}
             <section class="datasheet-card">
               <p class="datasheet-title-text">
                 {documentationLabels[review.status]}
@@ -247,6 +307,20 @@
                 href="/research#datasheets"
                 class="datasheet-action-btn secondary">Datasheet findings ↗</a
               >
+              {#if supplementalDocs.length > 0}
+                <div class="supplemental-docs-list">
+                  <span class="assumption-sublabel">Supplemental local PDFs</span>
+                  {#each supplementalDocs as sup}
+                    <div class="supplemental-doc-row">
+                      <span>{sup.title}</span>
+                      <div class="supplemental-doc-links">
+                        <a href={`/${sup.repositoryPath.replace(/^static\//, "")}`} target="_blank" rel="noopener noreferrer">View ↗</a>
+                        <a href={`/${sup.repositoryPath.replace(/^static\//, "")}`} download>Download ({(sup.fileSizeBytes / 1024).toFixed(0)} KB)</a>
+                      </div>
+                    </div>
+                  {/each}
+                </div>
+              {/if}
             </section>
           {/if}
           <!-- Reported Saturation Delta Card -->
@@ -534,45 +608,49 @@
 <style>
   .supporting-details {
     border-top: 1px solid var(--border-medium);
-    margin-top: 16px;
+    margin-top: 1rem;
   }
   .supporting-details > summary {
-    font-size: 12px;
-    padding: 14px 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.75rem 0;
     color: var(--text-primary);
   }
 
   .analysis-container {
     height: 100%;
+    min-block-size: 0;
     display: flex;
     flex-direction: column;
   }
   .analysis-header {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
     border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 1rem;
-    margin-bottom: 1.25rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+    flex-shrink: 0;
   }
   .header-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
     background: var(--bg-elevated);
-    border-radius: 10px;
+    border-radius: 8px;
     color: var(--accent-primary);
+    flex-shrink: 0;
   }
   .header-text h2 {
-    font-size: 1rem;
+    font-size: 0.96rem;
     font-weight: 600;
     color: var(--text-primary);
-    margin: 0 0 0.125rem;
+    margin: 0 0 0.1rem;
   }
   .header-badge {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     color: var(--accent-primary);
     background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
     padding: 0.125rem 0.5rem;
@@ -647,17 +725,22 @@
   }
 
   .records {
+    flex: 1 1 0;
+    min-block-size: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
     display: grid;
-    gap: 1rem;
-    padding-right: 0.25rem;
+    align-content: start;
+    gap: 1.1rem;
+    padding-right: 0.3rem;
   }
   .record {
     border: 1px solid var(--border-subtle);
     border-left: 3px solid var(--film-color);
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--bg-secondary);
-    padding: 1rem;
+    padding: 1.1rem;
     min-width: 0;
   }
   .record-header {
@@ -673,8 +756,8 @@
     min-width: 0;
   }
   .record-thumb {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     object-fit: contain;
     border-radius: 6px;
     background: var(--bg-card);
@@ -683,21 +766,26 @@
     flex-shrink: 0;
   }
   .record-header h3 {
-    font-size: 0.9rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    margin: 0;
     font-weight: 600;
   }
   .index {
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 600;
     color: var(--film-color);
   }
   .badge {
-    font-size: 10px;
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     border: 1px solid currentColor;
-    padding: 0.2rem 0.35rem;
+    border-radius: 4px;
+    padding: 0.2rem 0.45rem;
     color: var(--text-muted);
+    flex-shrink: 0;
   }
   .badge-estimated,
   .badge-conflicting {
@@ -708,13 +796,28 @@
     color: var(--accent-success);
   }
   .measurement-source {
-    font-size: 0.72rem;
+    font-size: 0.8rem;
   }
   .description {
+    color: var(--text-primary);
+    line-height: 1.62;
+    font-size: 0.9rem;
+    margin: 0.75rem 0 0.65rem;
+  }
+  .quick-spec-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+  .quick-spec-pill {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
     color: var(--text-secondary);
-    line-height: 1.55;
-    font-size: 0.8rem;
-    margin: 0.8rem 0;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 5px;
+    padding: 0.2rem 0.5rem;
   }
 
   /* Assumption Profile Card */
@@ -722,76 +825,176 @@
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
-    padding: 0.75rem;
-    margin: 0.75rem 0;
+    padding: 0.9rem 0.95rem;
+    margin: 0.85rem 0;
     border-left: 3px solid var(--film-color);
   }
   .assumption-card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 0.5rem;
   }
   .assumption-card-title {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     color: var(--text-secondary);
     font-weight: 600;
   }
   .assumption-basis-badge {
-    font-size: 10px;
+    font-size: 0.72rem;
     font-family: "JetBrains Mono", monospace;
-    padding: 0.1rem 0.4rem;
+    padding: 0.16rem 0.5rem;
     border-radius: 4px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
   }
-  .assumption-basis-badge.video-transcription {
-    background: rgba(16, 185, 129, 0.12);
-    color: var(--accent-success);
-    border: 1px solid rgba(16, 185, 129, 0.25);
+  .assumption-basis-badge.parvec-visual-transcription {
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--accent-warning);
+    border: 1px solid rgba(245, 158, 11, 0.28);
   }
-  .assumption-basis-badge.datasheet-heuristic {
+  .assumption-basis-badge.datasheet-qualitative-estimate {
     background: rgba(6, 182, 212, 0.12);
     color: var(--accent-secondary);
     border: 1px solid rgba(6, 182, 212, 0.25);
   }
-  .assumption-notes-text {
-    font-size: 0.75rem;
+  .assumption-basis-badge.base-stock-analogy-estimate {
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+    border: 1px solid rgba(139, 92, 246, 0.28);
+  }
+  .assumption-basis-badge.editorial-qualitative-estimate {
+    background: rgba(148, 163, 184, 0.14);
     color: var(--text-secondary);
+    border: 1px solid var(--border-medium);
+  }
+  .assumption-notes-text {
+    font-size: 0.84rem;
+    color: var(--text-primary);
+    opacity: 0.92;
+    line-height: 1.55;
+    margin: 0.55rem 0 0.75rem;
+  }
+  .assumption-details {
+    margin-top: 0.75rem;
+  }
+  .assumption-details > summary {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+  }
+  .assumption-breakdown {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .assumption-block {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 0.55rem 0.7rem;
+  }
+  .assumption-sublabel {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .assumption-block ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.81rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .assumption-block li + li {
+    margin-top: 0.35rem;
+  }
+  .assumption-source-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+  .assumption-source-row a {
+    color: var(--accent-primary);
+    text-decoration: none;
+  }
+  .assumption-source-row a:hover {
+    text-decoration: underline;
+  }
+  .datasheet-scope-caveat {
+    font-size: 0.8rem;
+    color: var(--accent-warning);
+    margin: 0.3rem 0 0.45rem;
     line-height: 1.45;
-    margin: 0.45rem 0 0.6rem;
+  }
+  .supplemental-docs-list {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .supplemental-doc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.35rem;
+  }
+  .supplemental-doc-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .supplemental-doc-links a {
+    color: var(--accent-primary);
+    text-decoration: none;
+  }
+  .supplemental-doc-links a:hover {
+    text-decoration: underline;
   }
   .hue-mini-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 0.35rem;
+    gap: 0.4rem;
   }
   .hue-mini-cell {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.15rem;
+    gap: 0.2rem;
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
-    border-radius: 5px;
-    padding: 0.3rem 0.2rem;
+    border-radius: 6px;
+    padding: 0.4rem 0.25rem;
   }
   .hue-mini-cell .hue-dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
   }
   .hue-mini-cell .hue-label {
-    font-size: 0.65rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    color: var(--text-muted);
+    color: var(--text-secondary);
   }
   .hue-mini-cell .hue-value {
-    font-size: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
     font-family: "JetBrains Mono", monospace;
     color: var(--text-primary);
   }
@@ -801,8 +1004,8 @@
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
-    padding: 0.75rem;
-    margin: 0.75rem 0;
+    padding: 0.9rem 0.95rem;
+    margin: 0.85rem 0;
     border-left: 3px solid var(--film-color);
   }
   .delta-card-header {
@@ -815,9 +1018,9 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     color: var(--text-secondary);
     font-weight: 600;
   }
@@ -883,10 +1086,10 @@
   .delta-meter-labels {
     display: flex;
     justify-content: space-between;
-    font-size: 0.52rem;
-    color: var(--text-muted);
+    font-size: 0.68rem;
+    color: var(--text-secondary);
     font-family: "JetBrains Mono", monospace;
-    margin-top: 0.2rem;
+    margin-top: 0.25rem;
   }
   .center-label {
     text-align: center;
@@ -896,13 +1099,13 @@
   .delta-summary-row {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    margin-top: 0.45rem;
+    gap: 0.4rem;
+    margin-top: 0.55rem;
   }
   .delta-reading {
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     color: var(--text-secondary);
-    line-height: 1.4;
+    line-height: 1.5;
     margin: 0;
   }
   .delta-reading strong {
@@ -912,14 +1115,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.65rem;
+    font-size: 0.76rem;
     color: var(--accent-primary);
     font-family: "JetBrains Mono", monospace;
     text-decoration: none;
-    padding: 0.2rem 0.45rem;
+    padding: 0.25rem 0.55rem;
     background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent);
-    border-radius: 4px;
+    border-radius: 5px;
     width: fit-content;
     transition: background 0.2s ease;
   }
@@ -928,10 +1131,10 @@
     text-decoration: underline;
   }
   .delta-notice-inline {
-    font-size: 0.68rem;
-    color: var(--text-muted);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
     font-style: italic;
-    padding: 0.2rem 0;
+    padding: 0.3rem 0;
   }
   .delta-notice-inline p {
     margin: 0;
@@ -941,9 +1144,11 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    overflow: hidden;
   }
   .spec-grid div {
-    padding: 0.55rem;
+    padding: 0.65rem 0.75rem;
     border-bottom: 1px solid var(--border-subtle);
   }
   .spec-grid div:nth-child(odd) {
@@ -951,14 +1156,15 @@
   }
   dt {
     color: var(--text-muted);
-    font-size: 10px;
-    letter-spacing: 0.07em;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
   dd {
-    font-size: 0.7rem;
+    font-size: 0.84rem;
+    color: var(--text-primary);
     overflow-wrap: anywhere;
-    margin-top: 0.1rem;
+    margin-top: 0.2rem;
   }
   .block {
     border-top: 1px solid var(--border-subtle);
@@ -966,23 +1172,23 @@
     padding-top: 0.85rem;
   }
   .block h4 {
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.45rem;
+    letter-spacing: 0.07em;
+    margin-bottom: 0.5rem;
   }
   .block p,
   .block li {
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     line-height: 1.55;
   }
   .metric {
     display: flex;
     flex-direction: column;
-    gap: 0.1rem;
-    margin: 0.7rem 0;
-    padding: 0.7rem;
+    gap: 0.15rem;
+    margin: 0.75rem 0;
+    padding: 0.75rem;
     background: var(--bg-card);
     border-left: 2px solid var(--film-color);
   }
@@ -992,21 +1198,22 @@
   .metric strong {
     color: var(--film-color);
     font-family: "JetBrains Mono", monospace;
-    font-size: 1rem;
+    font-size: 1.05rem;
     overflow-wrap: anywhere;
   }
   .metric span {
-    color: var(--text-muted);
-    font-size: 11px;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
   }
   .withheld {
     border: 1px dashed var(--border-medium);
-    padding: 0.7rem;
+    padding: 0.75rem;
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
   }
   .observations div {
-    margin-top: 0.6rem;
+    margin-top: 0.65rem;
   }
   details {
     margin-top: 0.8rem;
@@ -1014,7 +1221,7 @@
   summary {
     cursor: pointer;
     color: var(--accent-primary);
-    font-size: 0.7rem;
+    font-size: 0.8rem;
   }
   details p,
   details ul {
@@ -1026,7 +1233,7 @@
   .evidence-heading span {
     font-family: "JetBrains Mono", monospace;
     color: var(--film-color);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
   }
   .evidence img {
     width: 100%;
@@ -1043,20 +1250,21 @@
     padding: 0.8rem;
     display: grid;
     gap: 0.45rem;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
   }
   a {
     color: var(--accent-primary);
   }
   .spec-section-header {
-    margin-top: 0.85rem;
-    margin-bottom: 0.45rem;
+    margin-top: 0.9rem;
+    margin-bottom: 0.5rem;
   }
   .spec-section-header h4 {
-    font-size: 0.7rem;
+    font-size: 0.74rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
+    letter-spacing: 0.07em;
+    color: var(--text-secondary);
   }
   .tag-list {
     display: flex;
@@ -1065,23 +1273,24 @@
     margin: 0.4rem 0;
   }
   .app-tag {
-    font-size: 0.65rem;
-    padding: 0.2rem 0.45rem;
+    font-size: 0.76rem;
+    padding: 0.25rem 0.55rem;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 4px;
+    border-radius: 5px;
     color: var(--text-primary);
   }
   .fine-print {
-    color: var(--text-muted) !important;
-    font-size: 11px !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.74rem !important;
+    line-height: 1.45 !important;
     overflow-wrap: anywhere;
     margin-top: 0.5rem;
   }
   .sources ul {
     list-style: none;
     display: grid;
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
   .sources li {
     display: flex;
@@ -1090,7 +1299,7 @@
   .sources li span {
     color: var(--text-muted);
     font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
+    font-size: 0.74rem;
   }
   .empty-state {
     flex: 1;
@@ -1117,8 +1326,8 @@
     background: var(--bg-card);
     border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, transparent);
     border-radius: 8px;
-    padding: 0.75rem;
-    margin: 0.75rem 0;
+    padding: 0.9rem 0.95rem;
+    margin: 0.85rem 0;
   }
   .datasheet-card-header {
     display: flex;
@@ -1130,49 +1339,49 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     color: var(--accent-primary);
     font-weight: 600;
   }
   .datasheet-code-badge {
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    padding: 0.1rem 0.4rem;
+    padding: 0.14rem 0.45rem;
     border-radius: 4px;
     background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
     color: var(--accent-primary);
     border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
   }
   .datasheet-title-text {
-    font-size: 0.78rem;
+    font-size: 0.86rem;
     font-weight: 600;
     color: var(--text-primary);
-    margin: 0.4rem 0 0.2rem;
-    line-height: 1.35;
+    margin: 0.45rem 0 0.25rem;
+    line-height: 1.4;
   }
   .datasheet-notes-text {
-    font-size: 0.7rem;
+    font-size: 0.81rem;
     color: var(--text-secondary);
-    line-height: 1.45;
-    margin: 0.2rem 0 0.6rem;
+    line-height: 1.5;
+    margin: 0.25rem 0 0.65rem;
   }
   .datasheet-action-row {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.5rem;
+    gap: 0.45rem;
+    margin-top: 0.55rem;
     flex-wrap: wrap;
   }
   .datasheet-action-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.68rem;
+    font-size: 0.76rem;
     font-weight: 500;
-    padding: 0.3rem 0.6rem;
+    padding: 0.35rem 0.65rem;
     border-radius: 5px;
     text-decoration: none;
     transition: all 0.15s ease;

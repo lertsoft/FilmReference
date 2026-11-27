@@ -11,7 +11,9 @@
   import { t } from "$lib/i18n";
 
   let { data } = $props();
-  let selectedFilms: FilmStock[] = $state(filmStocks.filter(film => film.id === data.initialFilm));
+  let selectedFilms: FilmStock[] = $state(
+    filmStocks.filter((film) => film.id === data.initialFilm),
+  );
   let showReference = $state(true);
 
   // Mobile tab state
@@ -34,9 +36,15 @@
     filmStocks.filter(
       (film) =>
         film.name.toLowerCase().includes($globalSearchQuery.toLowerCase()) ||
-        film.manufacturer.toLowerCase().includes($globalSearchQuery.toLowerCase()) ||
-        film.aliases.some((alias) => alias.toLowerCase().includes($globalSearchQuery.toLowerCase())) ||
-        film.emulsionFamilyId.toLowerCase().includes($globalSearchQuery.toLowerCase()),
+        film.manufacturer
+          .toLowerCase()
+          .includes($globalSearchQuery.toLowerCase()) ||
+        film.aliases.some((alias) =>
+          alias.toLowerCase().includes($globalSearchQuery.toLowerCase()),
+        ) ||
+        film.emulsionFamilyId
+          .toLowerCase()
+          .includes($globalSearchQuery.toLowerCase()),
     ),
   );
 
@@ -54,12 +62,19 @@
   }
 </script>
 
-<SeoHead title="Film Stock Comparison | Film Color Reference" description="Compare analog film stocks, ISO speeds, processing and color research. Find technical datasheets and check the sources behind each observation." />
+<SeoHead
+  title="Film Stock Comparison | Film Color Reference"
+  description="Compare analog film stocks, ISO speeds, processing and color research. Find technical datasheets and check the sources behind each observation."
+/>
 
 <div class="app-container">
   <div class="comparison-intro">
     <h1>Compare film stocks</h1>
-    <p>Choose up to three films to compare specifications and color research. <a href="/research">Browse datasheets and resolution research</a>.</p>
+    <p>
+      Choose up to three films to compare specifications and color research. <a
+        href="/research">Browse datasheets and resolution research</a
+      >.
+    </p>
   </div>
 
   <!-- Attribution Banner -->
@@ -73,7 +88,14 @@
       class:active={activeTab === "films"}
       onclick={() => (activeTab = "films")}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
         <rect x="3" y="3" width="7" height="7" rx="1" />
         <rect x="14" y="3" width="7" height="7" rx="1" />
         <rect x="3" y="14" width="7" height="7" rx="1" />
@@ -90,7 +112,14 @@
       class:active={activeTab === "chart"}
       onclick={() => (activeTab = "chart")}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
         <polygon points="12 2 2 7 12 12 22 7 12 2" />
         <polyline points="2 17 12 22 22 17" />
         <polyline points="2 12 12 17 22 12" />
@@ -103,8 +132,17 @@
       class:active={activeTab === "analysis"}
       onclick={() => (activeTab = "analysis")}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+        />
         <polyline points="14 2 14 8 20 8" />
         <line x1="16" y1="13" x2="8" y2="13" />
         <line x1="16" y1="17" x2="8" y2="17" />
@@ -116,7 +154,14 @@
   <!-- Mobile Search Bar in films tab -->
   {#if activeTab === "films"}
     <div class="mobile-search mobile-only" role="search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
         <circle cx="11" cy="11" r="8" />
         <line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
@@ -132,7 +177,12 @@
   <!-- Main 3-Column Content -->
   <main id="main-content" class="main-content">
     <!-- Screen reader announcements -->
-    <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
+    <div
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
       {#if $globalSearchQuery && filteredFilms.length !== filmStocks.length}
         {filteredFilms.length} {$t.a11ySearchResults}
       {/if}
@@ -186,7 +236,14 @@
             onclick={() => toggleFilm(film)}
           >
             <span class="pill-name">{film.name}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
@@ -205,7 +262,9 @@
         {#each $t.madeWith.split("<RONNY>") as part, i}
           <span>{part}</span>
           {#if i < $t.madeWith.split("<RONNY>").length - 1}
-            <a href="https://ron.nyc" target="_blank" rel="noopener noreferrer">Ronny</a>
+            <a href="https://ron.nyc" target="_blank" rel="noopener noreferrer"
+              >Ronny</a
+            >
           {/if}
         {/each}
       </span>
@@ -214,11 +273,32 @@
 </div>
 
 <style>
-  .comparison-intro { padding: 20px 24px; border-bottom: 1px solid var(--border-subtle); }
-  .comparison-intro h1 { font-size: 1.5rem; margin-bottom: 4px; }
-  .comparison-intro p { font-size: 0.875rem; color: var(--text-secondary); }
+  .comparison-intro {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    padding: 0.4rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+  .comparison-intro h1 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .comparison-intro p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
   .app-container {
-    min-height: calc(100vh - 60px);
+    flex: 1 1 0;
+    min-block-size: 0;
+    block-size: calc(100dvh - var(--site-header-height, 56px));
+    max-block-size: 100%;
+    overflow: clip;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -235,12 +315,14 @@
   /* Main Content Layout */
   .main-content {
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr) 340px;
-    gap: 1.25rem;
-    padding: 1.25rem 1.5rem;
-    flex: 1;
+    grid-template-columns: 280px minmax(0, 1fr) clamp(380px, 31vw, 460px);
+    gap: 0.9rem;
+    padding: 0.75rem 1.25rem;
+    flex: 1 1 0;
+    min-block-size: 0;
+    overflow: clip;
     align-items: stretch;
-    max-width: 1720px;
+    max-width: 1760px;
     width: 100%;
     margin: 0 auto;
   }
@@ -249,9 +331,10 @@
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: 1.25rem;
-    overflow-y: auto;
-    transition: all var(--transition-base);
+    padding: 0.95rem 1rem;
+    min-block-size: 0;
+    min-inline-size: 0;
+    transition: border-color var(--transition-base);
     box-shadow: var(--shadow-sm);
   }
 
@@ -262,21 +345,27 @@
   .left-panel {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 145px);
-    max-height: calc(100vh - 145px);
-    position: sticky;
-    top: 75px;
+    block-size: 100%;
+    max-block-size: 100%;
+    overflow: clip;
   }
 
   .center-panel {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    min-height: calc(100vh - 145px);
+    align-items: stretch;
+    justify-content: flex-start;
+    block-size: 100%;
+    max-block-size: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
   }
 
   .chart-wrapper {
     width: 100%;
+    flex: 1 1 0;
+    min-block-size: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -285,10 +374,9 @@
   .right-panel {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 145px);
-    max-height: calc(100vh - 145px);
-    position: sticky;
-    top: 75px;
+    block-size: 100%;
+    max-block-size: 100%;
+    overflow: clip;
   }
 
   /* Mobile Tabs */
@@ -374,10 +462,10 @@
 
   /* Footer */
   .app-footer {
-    padding: 1.25rem 1.5rem;
+    padding: 0.35rem 1.25rem;
     border-top: 1px solid var(--border-subtle);
     background: var(--glass-bg);
-    margin-top: auto;
+    flex-shrink: 0;
   }
 
   .footer-content {
@@ -385,7 +473,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     color: var(--text-muted);
   }
 
@@ -405,13 +493,22 @@
   /* Responsive media queries */
   @media (max-width: 1280px) {
     .main-content {
-      grid-template-columns: 260px minmax(0, 1fr) 300px;
-      gap: 1rem;
-      padding: 1rem;
+      grid-template-columns: 256px minmax(0, 1fr) clamp(345px, 33vw, 410px);
+      gap: 0.75rem;
+      padding: 0.65rem 0.9rem;
     }
   }
 
   @media (max-width: 1024px) {
+    .app-container {
+      block-size: auto;
+      max-block-size: none;
+      min-block-size: calc(100dvh - var(--site-header-height, 56px));
+      overflow: visible;
+    }
+    .comparison-intro {
+      padding: 14px 16px;
+    }
     .desktop-only {
       display: none !important;
     }

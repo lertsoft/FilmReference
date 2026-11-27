@@ -343,6 +343,7 @@
     id="panel-vectorscope"
     role="tabpanel"
     aria-labelledby="tab-vectorscope"
+    class="chart-panel"
     class:hidden-panel={activeView !== "vectorscope"}
   >
     <VectorscopeChart {selectedFilms} {showReference} />
@@ -356,32 +357,21 @@
     class:hidden-panel={activeView !== "assumption"}
   >
     {#if selectedFilms.length > 0}
-      {@const hasVideo = selectedFilms.some(
-        (f) => getAssumptionProfile(f.id)?.basis === "video-transcription",
-      )}
-      {@const hasHeuristic = selectedFilms.some(
-        (f) => getAssumptionProfile(f.id)?.basis === "datasheet-heuristic",
-      )}
+      {@const profiles = selectedFilms.map((f) => getAssumptionProfile(f.id)).filter(Boolean)}
+      {@const onlyParvec = profiles.length > 0 && profiles.every((p) => p!.basis === "parvec-visual-transcription")}
       <div class="data-notice approximate">
-        {#if hasVideo && !hasHeuristic}
-          <strong>Assumption based on Parvec video</strong>
+        {#if onlyParvec}
+          <strong>PARVEC 6-Sector Visual Transcriptions (Uncalibrated)</strong>
           <p>
-            Approximate visual transcriptions from the PARVEC video. They are not calibrated measurements.
-          </p>
-        {:else if hasHeuristic && !hasVideo}
-          <strong>Assumption based on Datasheet & Emulsion Heuristic</strong>
-          <p>
-            6-axis relative saturation curves modeled from manufacturer
-            technical specifications, spectral sensitivity curves, and
-            photographic consensus.
+            Radial sector ratios measured from archived PARVEC Part 1 vectorscope frames and anchored on UltraMax (+7.15%) and Portra 400 (-18%). Not colorimetric patch data; hue rotation is not shown radially.
           </p>
         {:else}
-          <strong>Comparative 6-Axis Profile Assumption</strong>
+          <strong>Assumed 6-Axis Profiles (Not Lab Measurements)</strong>
           <p>
-            Comparing approximate video transcriptions with modeled profiles. Both retain their assumptions and are excluded from verified calculations.
+            Each non-PARVEC curve is a qualitative estimate derived from technical datasheets, confirmed base-stock identity, or manufacturer positioning—never laboratory colorimetry.
           </p>
         {/if}
-        <a href="/research#methodology">How to read this chart</a>
+        <a href="/research#color-methodology">Assumptions &amp; methodology</a>
       </div>
     {/if}
 
@@ -413,9 +403,7 @@
           ></span>
           <span class="legend-text">
             {#if profile}
-              {film.name} · {profile.basis === "video-transcription"
-                ? "video transcription"
-                : "datasheet heuristic"}
+              {film.name} · {profile.label}
             {:else if film.rendition?.approximateOverlay}
               {film.name} · assumption overlay
             {:else}
@@ -444,9 +432,11 @@
 
   .multi-chart-root {
     width: 100%;
+    height: 100%;
+    min-block-size: 0;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 0.65rem;
   }
 
   /* Segmented pill switcher */
@@ -460,16 +450,17 @@
     gap: 0.25rem;
     width: fit-content;
     align-self: center;
+    flex-shrink: 0;
   }
 
   .view-tab-btn {
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 500;
-    min-height:44px;
-    padding: 0.45rem 0.9rem;
+    min-height: 36px;
+    padding: 0.35rem 0.75rem;
     border-radius: 8px;
     background: transparent;
     color: var(--text-secondary);
@@ -491,31 +482,43 @@
   }
 
   /* Radar canvas container */
+  .chart-panel {
+    width: 100%;
+    flex: 1 1 0;
+    min-block-size: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
   .chart-container {
     position: relative;
     width: 100%;
-    min-height:0;
+    flex: 1 1 0;
+    min-block-size: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
   canvas {
+    display: block;
     width: 100%;
-    height: clamp(360px, 50vh, 520px);
-    flex: 0 0 clamp(360px, 50vh, 520px);
+    height: 100%;
+    flex: 1 1 0;
+    min-block-size: 260px;
   }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1.5rem;
-    margin-top: 1rem;
-    padding: 0.75rem 1.5rem;
+    gap: 0.85rem 1.25rem;
+    margin-top: 0.45rem;
+    padding: 0.45rem 0.9rem;
     background: var(--bg-elevated);
     border-radius: 8px;
     transition: background-color 0.25s ease;
+    flex-shrink: 0;
   }
 
   .legend-item {
@@ -543,10 +546,11 @@
   }
 
   .chart-info {
-    margin-top: 0.75rem;
+    margin-top: 0.35rem;
     font-size: 0.7rem;
     color: var(--text-muted);
     font-family: "JetBrains Mono", monospace;
+    flex-shrink: 0;
   }
 
   .info-label {
@@ -557,9 +561,10 @@
   .data-notice {
     width: 100%;
     border-bottom: 1px solid var(--border-subtle);
-    padding: 0.75rem 0;
-    font-size: 0.8rem;
-    line-height: 1.5;
+    padding: 0.45rem 0 0.5rem;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    flex-shrink: 0;
   }
 
   .data-notice.approximate {

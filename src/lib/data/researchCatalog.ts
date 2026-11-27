@@ -387,13 +387,13 @@ export const researchSources: SourceReference[] = [
   },
   {
     "id": "datacolor-patch-values",
-    "title": "SpyderCHECKR color data V2 (mirror)",
-    "author": "Datacolor; hosted by Interfoto",
-    "url": "https://interfoto.fi/files/pdf/SpyderCheckr_Color_Data_V2.pdf",
+    "title": "SpyderCHECKR color data V2",
+    "author": "Datacolor",
+    "url": "https://www.datacolor.com/wp-content/uploads/2018/01/SpyderCheckr_Color_Data_V2.pdf",
     "kind": "manufacturer-datasheet",
-    "official": false,
-    "accessedAt": "2026-09-15",
-    "notes": "Manufacturer-authored reference table hosted by a third party. Confirm patch identifiers, target edition, illuminant and encoding before numerical use."
+    "official": true,
+    "accessedAt": "2026-11-24",
+    "notes": "Official Datacolor reference table; local copy mirrored in static/datasheets. Confirm patch identifiers, target edition, illuminant and encoding before numerical use."
   },
   {
     "id": "chromaxion-checkr",
@@ -489,8 +489,8 @@ export const additionalFilmStocks: FilmStock[] = [
     "formats": [
       "35mm",
       "120",
-      "4x5",
-      "8x10"
+      "4×5",
+      "8×10"
     ],
     "lifecycle": "current",
     "description": "Current Kodak professional product listing. Kept separate from Portra pending primary-source equivalence and generation evidence.",
@@ -516,8 +516,8 @@ export const additionalFilmStocks: FilmStock[] = [
     "formats": [
       "35mm",
       "120",
-      "4x5",
-      "8x10"
+      "4×5",
+      "8×10"
     ],
     "lifecycle": "current",
     "description": "Current Kodak professional product listing. Kept separate from Portra pending primary-source equivalence and generation evidence.",
@@ -669,11 +669,12 @@ export const additionalFilmStocks: FilmStock[] = [
     "formats": [
       "35mm"
     ],
-    "lifecycle": "unknown",
-    "description": "Historical C200 documentation; not a substitute specification for current US Fujifilm 200.",
+    "lifecycle": "discontinued",
+    "description": "Discontinued Japanese C200 formulation; not a substitute specification for current US Fujifilm 200.",
     "bestFor": [],
     "specificationSourceIds": [
-      "fuji-c200-sheet"
+      "fuji-c200-sheet",
+      "fujifilm-superia-xtra-400-status"
     ],
     "verificationStatus": "spec-only",
     "generation": "Historical data-sheet product"
@@ -694,11 +695,12 @@ export const additionalFilmStocks: FilmStock[] = [
     "formats": [
       "35mm"
     ],
-    "lifecycle": "unknown",
-    "description": "Historical Superia documentation; current Fujifilm 400 equivalence is not assumed.",
+    "lifecycle": "discontinued",
+    "description": "Discontinued Superia X-TRA 400 emulsion; current Fujifilm 400 equivalence is not assumed.",
     "bestFor": [],
     "specificationSourceIds": [
-      "fuji-superia-sheet"
+      "fuji-superia-sheet",
+      "fujifilm-superia-xtra-400-status"
     ],
     "verificationStatus": "spec-only",
     "generation": "Historical data-sheet product"
@@ -720,11 +722,12 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm",
       "120"
     ],
-    "lifecycle": "unknown",
-    "description": "Historical professional negative-film reference. Formats reflect the data sheet, not confirmed current supply.",
+    "lifecycle": "discontinued",
+    "description": "Discontinued professional negative film (ended Jan 2021). Formats reflect the historical data sheet.",
     "bestFor": [],
     "specificationSourceIds": [
-      "fuji-pro400h-sheet"
+      "fuji-pro400h-sheet",
+      "fujifilm-pro400h-discontinuation"
     ],
     "verificationStatus": "spec-only",
     "generation": "Historical data-sheet product"
@@ -760,7 +763,7 @@ export const additionalFilmStocks: FilmStock[] = [
     "id": "flic_chrome_100",
     "name": "Flic Film Chrome 100",
     "manufacturer": "Flic Film",
-    "emulsionFamilyId": "eastman-5294",
+    "emulsionFamilyId": "flic-chrome-100",
     "aliases": [],
     "speed": {
       "label": "ISO 100",
@@ -772,8 +775,8 @@ export const additionalFilmStocks: FilmStock[] = [
     "formats": [
       "35mm"
     ],
-    "lifecycle": "current",
-    "description": "Supplier identifies respooled Kodak Ektachrome 100D; no separate controlled rendition measurements.",
+    "lifecycle": "limited",
+    "description": "Flic Film E-6 color reversal stock; live catalog does not currently confirm a specific underlying base emulsion and no controlled rendition measurements exist.",
     "bestFor": [],
     "specificationSourceIds": [
       "flic-film-catalog"
@@ -912,7 +915,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "standard": "manufacturer guidance"
     },
     "type": "Color Negative",
-    "process": "C-41",
+    "process": "C-41 / ECN-2",
     "formats": [
       "35mm"
     ],

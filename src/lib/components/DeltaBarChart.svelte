@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { FilmStock } from "$lib/data/filmStocks";
-  import { formatMeasurement } from "$lib/data/filmStocks";
+  import { filmStocks, formatMeasurement } from "$lib/data/filmStocks";
   import { sourceById } from "$lib/data/sources";
   import { t } from "$lib/i18n";
 
@@ -13,15 +13,25 @@
 
   const colors = ["#ef4444", "#f59e0b", "#8b5cf6"];
 
-  // Reference benchmarks reported in PARVEC Part 1
-  const benchmarkFilms = [
-    { id: "kodak_ultramax_400", name: "UltraMax 400", delta: 7.15, unit: "percent-delta" as const, note: "Spoken increase; ranking chart uses unsigned numbers" },
-    { id: "kodak_colorplus_200", name: "ColorPlus 200", delta: 8, unit: "percent-difference-magnitude" as const, note: "Sign unresolved in narration" },
-    { id: "lomography_color_400", name: "Lomography 400", delta: 8.2, unit: "percent-difference-magnitude" as const, note: "Sign unresolved in narration" },
-    { id: "harman_phoenix_200", name: "Phoenix 200 (1st Gen)", delta: -16, unit: "percent-delta" as const, note: "Reported decrease" },
-    { id: "kodak_portra_400", name: "Portra 400", delta: -18, unit: "percent-delta" as const, note: "Reported decrease" },
-    { id: "lomochrome_color_92", name: "Color ’92", delta: -21, unit: "percent-delta" as const, note: "Reported decrease" },
-  ];
+  // Reference benchmarks derived directly from sourced PARVEC Part 1 film records
+  const benchmarkFilms = filmStocks
+    .filter((f) => f.rendition?.overallSaturationDelta)
+    .map((f) => {
+      const m = f.rendition!.overallSaturationDelta!;
+      return {
+        id: f.id,
+        name: f.name,
+        delta: m.value,
+        unit: m.unit,
+        note:
+          m.unit === "percent-difference-magnitude"
+            ? "Sign unresolved in narration"
+            : f.verificationStatus === "conflicting"
+              ? "Spoken increase; ranking chart uses unsigned Mean Absolute Difference"
+              : "Reported decrease",
+      };
+    })
+    .sort((a, b) => b.delta - a.delta);
 
   let showBenchmarks = $state(false);
 
@@ -191,8 +201,8 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding: 0.5rem 0;
+    gap: 0.75rem;
+    padding: 0.2rem 0;
   }
 
   .chart-header {
@@ -200,7 +210,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem;
-    padding-bottom: 0.75rem;
+    padding-bottom: 0.55rem;
     border-bottom: 1px solid var(--border-subtle);
   }
 
