@@ -34,15 +34,8 @@
 <header class="site-header">
   <div class="header-left">
     <a href="/" class="site-brand" aria-label="Film Color Reference home">
-      <div class="brand-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="2" y="2" width="20" height="20" rx="4" />
-          <line x1="7" y1="2" x2="7" y2="22" />
-          <line x1="17" y1="2" x2="17" y2="22" />
-          <line x1="2" y1="12" x2="22" y2="12" />
-          <circle cx="12" cy="7" r="1.5" fill="currentColor" />
-          <circle cx="12" cy="17" r="1.5" fill="currentColor" />
-        </svg>
+      <div class="brand-icon" aria-hidden="true">
+        <img src="/favicon.svg" alt="" width="36" height="36" class="brand-logo" />
       </div>
       <div class="brand-text">
         <span class="brand-title">{$t.appTitle}</span>
@@ -150,11 +143,13 @@
     justify-content: center;
     width: 36px;
     height: 36px;
-    background: linear-gradient(135deg, #4c1d95 0%, #4338ca 100%);
-    border-radius: 10px;
-    color: #ffffff;
     flex-shrink: 0;
-    box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+  }
+
+  .brand-logo {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   .brand-text {

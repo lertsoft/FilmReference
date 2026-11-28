@@ -14,14 +14,7 @@
   <main id="main-content" class="about-content">
     <div class="hero-section">
       <div class="hero-icon" aria-hidden="true">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="2" y="2" width="20" height="20" rx="4" />
-          <line x1="7" y1="2" x2="7" y2="22" />
-          <line x1="17" y1="2" x2="17" y2="22" />
-          <line x1="2" y1="12" x2="22" y2="12" />
-          <circle cx="12" cy="7" r="1.5" fill="currentColor" />
-          <circle cx="12" cy="17" r="1.5" fill="currentColor" />
-        </svg>
+        <img src="/favicon.svg" alt="" width="80" height="80" class="hero-logo" />
       </div>
       <p class="about-kicker">THE STORY BEHIND THE REFERENCE</p>
       <h1>About Film Color Reference</h1>
@@ -242,13 +235,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 72px;
-    height: 72px;
-    background: linear-gradient(135deg, #4c1d95 0%, #4338ca 100%);
-    border-radius: var(--radius-lg);
-    color: #ffffff;
+    width: 80px;
+    height: 80px;
     margin-bottom: 1.25rem;
-    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.35);
+  }
+
+  .hero-logo {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   .about-kicker {
@@ -523,13 +518,8 @@
     }
 
     .hero-icon {
-      width: 56px;
-      height: 56px;
-    }
-
-    .hero-icon svg {
-      width: 28px;
-      height: 28px;
+      width: 64px;
+      height: 64px;
     }
 
     .credit-card {
