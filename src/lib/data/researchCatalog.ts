@@ -466,7 +466,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "120"
     ],
     "lifecycle": "current",
-    "description": "Tungsten-balanced C-41 film. No Candido test measurements are assigned to this record.",
+    "description": "Tungsten-balanced C-41 film. Kept separate from Candido 800T's PARVEC video test.",
     "bestFor": [],
     "specificationSourceIds": [
       "cinestill-800t"
@@ -493,7 +493,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "8×10"
     ],
     "lifecycle": "current",
-    "description": "Current Kodak professional product listing. Kept separate from Portra pending primary-source equivalence and generation evidence.",
+    "description": "Current Kodak professional film. Kept separate from Portra until Kodak confirms whether they share the exact same emulsion.",
     "bestFor": [],
     "specificationSourceIds": [
       "kodak-ektacolor-160"
@@ -520,7 +520,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "8×10"
     ],
     "lifecycle": "current",
-    "description": "Current Kodak professional product listing. Kept separate from Portra pending primary-source equivalence and generation evidence.",
+    "description": "Current Kodak professional film. Kept separate from Portra until Kodak confirms whether they share the exact same emulsion.",
     "bestFor": [],
     "specificationSourceIds": [
       "kodak-ektacolor-400"
@@ -545,7 +545,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "120"
     ],
     "lifecycle": "current",
-    "description": "Current Kodak professional product listing. Kept separate from Portra pending primary-source equivalence and generation evidence.",
+    "description": "Current Kodak professional film. Kept separate from Portra until Kodak confirms whether they share the exact same emulsion.",
     "bestFor": [],
     "specificationSourceIds": [
       "kodak-ektacolor-800"
@@ -569,7 +569,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "current",
-    "description": "Current Kodak consumer-film product. No color-rendering measurements are published in the linked specification.",
+    "description": "Current Kodak consumer film. Kodak hasn't published technical color curves on the product page.",
     "bestFor": [],
     "specificationSourceIds": [
       "kodak-kodacolor-100"
@@ -593,7 +593,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "current",
-    "description": "Current Kodak consumer-film product. No color-rendering measurements are published in the linked specification.",
+    "description": "Current Kodak consumer film. Kodak hasn't published technical color curves on the product page.",
     "bestFor": [],
     "specificationSourceIds": [
       "kodak-kodacolor-200"
@@ -619,7 +619,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "65mm"
     ],
     "lifecycle": "limited",
-    "description": "Daylight motion-picture negative for digital post-production. Manufacturer documents characteristic and spectral curves.",
+    "description": "Daylight motion-picture negative designed for digital scanning. Kodak publishes full characteristic and spectral curves.",
     "bestFor": [],
     "specificationSourceIds": [
       "kodak-verita-200d"
@@ -646,7 +646,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "Super 8"
     ],
     "lifecycle": "current",
-    "description": "Daylight reversal motion-picture stock; separate from E100 still-film test records.",
+    "description": "Daylight reversal motion-picture film—kept separate from still-camera Ektachrome E100.",
     "bestFor": [],
     "specificationSourceIds": [
       "kodak-ektachrome-100d"
@@ -670,7 +670,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "discontinued",
-    "description": "Discontinued Japanese C200 formulation; not a substitute specification for current US Fujifilm 200.",
+    "description": "Discontinued Japanese C200 formula—not the same product as current US Fujifilm 200.",
     "bestFor": [],
     "specificationSourceIds": [
       "fuji-c200-sheet",
@@ -696,7 +696,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "discontinued",
-    "description": "Discontinued Superia X-TRA 400 emulsion; current Fujifilm 400 equivalence is not assumed.",
+    "description": "Discontinued Superia X-TRA 400 emulsion—kept separate from current US Fujifilm 400.",
     "bestFor": [],
     "specificationSourceIds": [
       "fuji-superia-sheet",
@@ -723,7 +723,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "120"
     ],
     "lifecycle": "discontinued",
-    "description": "Discontinued professional negative film (ended Jan 2021). Formats reflect the historical data sheet.",
+    "description": "Discontinued professional color negative film (ended Jan 2021). Formats come from the archived datasheet.",
     "bestFor": [],
     "specificationSourceIds": [
       "fuji-pro400h-sheet",
@@ -751,7 +751,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "110"
     ],
     "lifecycle": "limited",
-    "description": "Separate Color '92 edition; the original film's PARVEC observations are not transferred.",
+    "description": "Warm-toned edition of Color '92; kept separate from the original roll tested by PARVEC.",
     "bestFor": [],
     "specificationSourceIds": [
       "lomo-sunkissed"
@@ -776,7 +776,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "limited",
-    "description": "Flic Film E-6 color reversal stock; live catalog does not currently confirm a specific underlying base emulsion and no controlled rendition measurements exist.",
+    "description": "Flic Film E-6 slide film; Flic's current catalog doesn't list which master emulsion it uses.",
     "bestFor": [],
     "specificationSourceIds": [
       "flic-film-catalog"
@@ -800,7 +800,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "current",
-    "description": "Supplier identifies respooled Kodak Aerocolor IV. Retail speed and scanning differ from aerial-use guidance.",
+    "description": "Confirmed by Flic Film as respooled Kodak Aerocolor IV; still-film speed and scanning differ from aerial guidance.",
     "bestFor": [],
     "specificationSourceIds": [
       "flic-film-catalog"
@@ -824,7 +824,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "current",
-    "description": "Supplier describes native C-41 stock, not rem-jet-removed motion film.",
+    "description": "Flic Film describes this as a native C-41 stock, not remjet-removed cinema film.",
     "bestFor": [],
     "specificationSourceIds": [
       "flic-film-catalog"
@@ -848,7 +848,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "current",
-    "description": "ISO 400 color film sold in 18-exposure rolls; independent emulsion identity is not established.",
+    "description": "ISO 400 color film sold in 18-exposure rolls; the underlying manufacturer hasn't been confirmed.",
     "bestFor": [],
     "specificationSourceIds": [
       "flic-film-catalog"
@@ -872,7 +872,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "current",
-    "description": "Creative color-negative product. Marketing character is not a quantitative saturation measurement.",
+    "description": "Experimental pre-exposed / effect color negative film.",
     "bestFor": [],
     "specificationSourceIds": [
       "flic-film-catalog"
@@ -896,7 +896,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "unknown",
-    "description": "Aerial-derived film with a clear base that can challenge automatic scanning. Exact source-emulsion identity is not established here.",
+    "description": "Clear-base aerial-derived film that can trick automatic lab scanners; the exact parent stock isn't officially confirmed.",
     "bestFor": [],
     "specificationSourceIds": [
       "santacolor-100"
@@ -920,7 +920,7 @@ export const additionalFilmStocks: FilmStock[] = [
       "35mm"
     ],
     "lifecycle": "current",
-    "description": "Tungsten-balanced AHU film. Supplier rates it at 640 for C-41 or 500 for ECN-2; these workflows must not share measurements.",
+    "description": "Tungsten-balanced AHU film rated at EI 640 in C-41 or EI 500 in ECN-2.",
     "bestFor": [],
     "specificationSourceIds": [
       "reto-amber-640t"

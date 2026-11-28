@@ -42,10 +42,10 @@
 <div class="family-explorer">
   <div class="section-heading">
     <div>
-      <p class="kicker">STOCK FAMILIES &amp; RESPOOLS</p>
-      <h2>Emulsion lineage explorer</h2>
+      <p class="kicker">RESPOOLS &amp; BASE FILMS</p>
+      <h2>Film family explorer</h2>
     </div>
-    <p>Follow solid confirmed respools or inspect dashed unverified proposals.</p>
+    <p>Solid lines mark manufacturer-confirmed respools; dashed lines show suspected or community-discussed links.</p>
   </div>
 
   {#if !filmId}
@@ -58,12 +58,12 @@
           onchange={(e) => focus(e.currentTarget.value)}
         >
           {#each researchFilms as f}
-            <option value={f.id}>{f.name}{f.scope !== "catalog" ? " · supplement" : ""}</option>
+            <option value={f.id}>{f.name}{f.scope !== "catalog" ? " · reference" : ""}</option>
           {/each}
         </select>
       </label>
       <div class="family-shortcuts">
-        <span class="kicker" style="margin-right:0.25rem;">POPULAR LINEAGES</span>
+        <span class="kicker" style="margin-right:0.25rem;">POPULAR FAMILIES</span>
         {#each featuredFamilies as id}
           <button
             type="button"
@@ -79,14 +79,14 @@
   {/if}
 
   <p class="family-legend">
-    <span class="line-key solid"></span> Manufacturer-confirmed relationship
-    <span class="line-key dashed"></span> Proposed / unverified identity
+    <span class="line-key solid"></span> Confirmed by manufacturer
+    <span class="line-key dashed"></span> Suspected or unconfirmed
   </p>
 
   <div class="family-root">
-    <span class="kicker">FOCUSED STOCK</span>
+    <span class="kicker">SELECTED FILM</span>
     <h3>{film.name}</h3>
-    <p>{film.process} · {film.scope === "catalog" ? "Catalog film" : "Research supplement"}</p>
+    <p>{film.process} · {film.scope === "catalog" ? "Catalog film" : "Reference film"}</p>
     <div class="card-actions" style="margin-top:0.65rem;">
       <a class="card-link-primary" href={`/research/films/${film.id}`}>Full film research →</a>
       <a href={`/research?view=resolution&film1=${film.id}`}>Compare resolution</a>
@@ -101,7 +101,7 @@
           <div class="family-node">
             <div class="node-top-row">
               <p class="kicker">
-                {edge.incoming ? "DERIVATIVE / RESPOOL → FOCUSED" : "FOCUSED → PARENT / BASE CANDIDATE"}
+                {edge.incoming ? "RESPOOL OR VARIANT OF THIS FILM" : "BASE OR PARENT FILM"}
               </p>
               <span class="pill" class:established={edge.relation.established} class:proposed={!edge.relation.established}>
                 {edge.relation.label}
@@ -121,12 +121,12 @@
             <p>{edge.relation.finding}</p>
             {#if edge.relation.userProposal}
               <details>
-                <summary>Proposed identification notes</summary>
+                <summary>Notes on this hypothesis</summary>
                 <p>{edge.relation.userProposal}</p>
               </details>
             {/if}
             <details>
-              <summary>Evidence &amp; sources ({edge.relation.sourceIds.length})</summary>
+              <summary>Sources ({edge.relation.sourceIds.length})</summary>
               <ul>
                 {#each edge.relation.sourceIds as id}
                   {@const source = researchSourceById.get(id)}
@@ -136,7 +136,7 @@
                 {/each}
               </ul>
               {#if edge.relation.nextEvidence}
-                <p>Still needed: {edge.relation.nextEvidence}</p>
+                <p>What would confirm this: {edge.relation.nextEvidence}</p>
               {/if}
             </details>
           </div>
@@ -145,11 +145,11 @@
     </ul>
   {:else}
     <p class="empty-message">
-      No underlying-stock relationship is recorded for {film.name}. This does not establish that its formulation is unique.
+      We don't have a recorded base film for {film.name}. That doesn't necessarily mean its emulsion is completely unique—just that no confirmed link is documented here.
     </p>
   {/if}
 
   <p class="fine" style="margin-top:1.25rem;">
-    A solid line shows a manufacturer-confirmed relationship such as a documented respool; it does not prove unchanged resolution, coating generation, or processing curves.
+    A solid line means the brand confirmed a shared base film—it doesn't guarantee identical resolution, coating batch, or C-41 vs. ECN-2 results.
   </p>
 </div>

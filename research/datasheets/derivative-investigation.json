@@ -285,13 +285,13 @@
         "cine-faq",
         "cine-resources"
       ],
-      "finding": "Motion-picture origin is manufacturer-established; 5203 is strongly supported by the technical reference and matching speed/balance. Current coating revision and C-41 MTF equivalence are unconfirmed.",
+      "finding": "CineStill confirms the motion-picture origin, and 5203 is a strong match given its speed and daylight balance—though current coating updates and C-41 MTF performance aren't officially confirmed.",
       "candidateDocumentIds": [
         "kodak_vision3_50d"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "CineStill 50D",
       "candidateDocuments": [
         {
@@ -313,13 +313,13 @@
         "cine-faq",
         "cine-resources"
       ],
-      "finding": "Manufacturer confirms original 500-speed motion-picture base; 5219 is a strong candidate. Current contract-coated still film and C-41 gamma prevent automatic use of Kodak ECN-2 MTF.",
+      "finding": "CineStill confirms the 500-speed motion-picture origin, making 5219 a strong match—though C-41 processing and still-film coating tweaks mean Kodak's ECN-2 MTF sheet doesn't apply directly.",
       "candidateDocumentIds": [
         "kodak_vision3_500t"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "CineStill 800T",
       "candidateDocuments": [
         {
@@ -343,13 +343,13 @@
         "cine-faq",
         "cine-400-repackaged"
       ],
-      "finding": "Manufacturer describes a new film assembled from components/technology across products. Popular 5207 identification is not confirmed by these sources. A second manufacturer FAQ explicitly denies that 400D is a repackaged motion-picture stock without remjet; 250D is already daylight balanced.",
+      "finding": "CineStill describes 400D as a new film built from multiple components with manufacturing partners, and their FAQ explicitly says it is not simply a repackaged motion-picture stock without remjet. That leaves the popular 5207 link unconfirmed.",
       "candidateDocumentIds": [
         "kodak_vision3_250d"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "CineStill 400Dynamic",
       "candidateDocuments": [
         {
@@ -361,7 +361,7 @@
           "calculationCapability": "MTF"
         }
       ],
-      "userProposedRelationship": "Kodak VISION3 250D 5207 base, rated 400 for still photography; retained as a user-proposed working hypothesis, not a confirmed unchanged emulsion."
+      "userProposedRelationship": "Kodak VISION3 250D 5207 base rated at 400 for still photography—kept here as a common community hypothesis rather than a confirmed match."
     },
     {
       "filmId": "film_onehundred_100",
@@ -372,13 +372,13 @@
         "hundred-home",
         "hundred-100"
       ],
-      "finding": "Brand confirms respooling, North American origin and native ISO 125. Those facts and ColorPlus-like appearance do not identify Aerocolor.",
+      "finding": "Hundred Film confirms North American emulsion respooled in Spain at native ISO 125, though looking like ColorPlus doesn't confirm Aerocolor IV.",
       "candidateDocumentIds": [
         "kodak_aerocolor_iv_2460"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Film Onehundred 100",
       "candidateDocuments": [
         {
@@ -400,11 +400,11 @@
         "kodo-200-test",
         "kodo-edge-test"
       ],
-      "finding": "First-hand controlled comparison supports ColorPlus/Kodacolor 200 relationship for sampled rolls. Historical VR lineage remains unverified in checked manufacturer sources; Gold 200 is not established as the same stock.",
+      "finding": "Side-by-side roll tests support a close link between ColorPlus 200 and Kodacolor 200, while older Kodacolor VR lineage and Gold 200 equivalence remain unconfirmed.",
       "candidateDocumentIds": [],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Kodak ColorPlus 200",
       "candidateDocuments": []
     },
@@ -418,13 +418,13 @@
         "ekta-160",
         "portra-family"
       ],
-      "finding": "Speed, formats, characteristic product attributes and distribution context support a Portra 160 rebrand inference. Checked Kodak launch/product pages do not declare exact chemical or coating-revision identity.",
+      "finding": "Speed, available formats, and product descriptions closely mirror Portra 160, though Kodak hasn't published an official statement confirming they're identical.",
       "candidateDocumentIds": [
         "kodak_portra_160"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Kodak EKTACOLOR PRO 160",
       "candidateDocuments": [
         {
@@ -447,13 +447,13 @@
         "ekta-400",
         "portra-family"
       ],
-      "finding": "Speed, formats, characteristic product attributes and distribution context support a Portra 400 rebrand inference. Checked Kodak launch/product pages do not declare exact chemical or coating-revision identity.",
+      "finding": "Speed, available formats, and product descriptions closely mirror Portra 400, though Kodak hasn't published an official statement confirming they're identical.",
       "candidateDocumentIds": [
         "kodak_portra_400"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Kodak EKTACOLOR PRO 400",
       "candidateDocuments": [
         {
@@ -476,13 +476,13 @@
         "ekta-800",
         "portra-family"
       ],
-      "finding": "Speed, formats, characteristic product attributes and distribution context support a Portra 800 rebrand inference. Checked Kodak launch/product pages do not declare exact chemical or coating-revision identity.",
+      "finding": "Speed, available formats, and product descriptions closely mirror Portra 800, though Kodak hasn't published an official statement confirming they're identical.",
       "candidateDocumentIds": [
         "kodak_portra_800"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Kodak EKTACOLOR PRO 800",
       "candidateDocuments": [
         {
@@ -506,13 +506,13 @@
         "kodo-100-test",
         "kodo-edge-test"
       ],
-      "finding": "Kodak confirms existing-stock sub-brand status. First-hand controlled comparison reports slight differences from Pro Image; observed 100-8 signing is a clue, not a complete identity crosswalk.",
+      "finding": "Kodak confirms Kodacolor 100 is a sub-brand of an existing film, though side-by-side tests show subtle differences from Pro Image 100 and the edge markings aren't enough to confirm an exact match.",
       "candidateDocumentIds": [
         "kodak_pro_image_100"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Kodak KODACOLOR 100",
       "candidateDocuments": [
         {
@@ -536,11 +536,11 @@
         "kodo-200-test",
         "kodo-edge-test"
       ],
-      "finding": "Manufacturer establishes rebranding in general; sampled-roll edge markings and controlled comparison support ColorPlus specifically. Neither film has verified R data here; Gold MTF cannot be imported.",
+      "finding": "Kodak confirms Kodacolor is a sub-brand of an existing film, and edge markings plus roll tests point strongly to ColorPlus 200 (not Gold 200).",
       "candidateDocumentIds": [],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Kodak KODACOLOR 200",
       "candidateDocuments": []
     },
@@ -552,11 +552,11 @@
       "sourceIds": [
         "lomo-92"
       ],
-      "finding": "Do not confuse LomoChrome Color 92 with standard Lomography Color Negative 400 or identify it as Kodak by matching ISO.",
+      "finding": "Keep LomoChrome Color '92 separate from Lomography Color Negative 400—and don't assume it's a Kodak film just from its ISO.",
       "candidateDocumentIds": [],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "LomoChrome Color ’92",
       "candidateDocuments": []
     },
@@ -568,11 +568,11 @@
       "sourceIds": [
         "lomo-92"
       ],
-      "finding": "Brand establishes derivation within the Color 92 family. A separate emulsion/palette is described; no mainstream base identity or unchanged resolving-power claim.",
+      "finding": "Lomography confirms Sun-kissed builds on the Color '92 family with a warmer palette—though we don't carry over resolution or color numbers from the original roll.",
       "candidateDocumentIds": [],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "LomoChrome Color '92 Sun-kissed",
       "candidateDocuments": []
     },
@@ -585,11 +585,11 @@
         "lomo-classi",
         "lomo-92"
       ],
-      "finding": "Contract-coater or manufacturing-technology overlap would not establish NC200 identity. The checked brand page supplies no such crosswalk.",
+      "finding": "Lomography describes Classicolor 200 as its own 2025 formula and hasn't confirmed any ORWO NC200 link.",
       "candidateDocumentIds": [],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "LomoChrome Classicolor 200",
       "candidateDocuments": []
     },
@@ -602,11 +602,11 @@
         "adox-announcement",
         "adox-product"
       ],
-      "finding": "Primary descriptions identify a commissioned/co-developed, cold-stored batch. They do not support treating this as simply Agfa Vista or another retail stock. Original Color Mission and later Helios remain separate.",
+      "finding": "ADOX says this was a custom commissioned batch stored in cold storage—not simply rebranded Agfa Vista or another retail stock. Original Color Mission and Helios are separate films.",
       "candidateDocumentIds": [],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "ADOX Color Mission 200",
       "candidateDocuments": []
     },
@@ -619,13 +619,13 @@
         "vivid-japan",
         "vivid-lead"
       ],
-      "finding": "Brand explicitly excludes motion-picture film. Independent lab identity discussion points toward Kodak/Ultramax but supplies no exact coating crosswalk. Vivid is not Vintage Tone or HARMAN Phoenix.",
+      "finding": "ILFORD Japan explicitly says Vivid 400 is not motion-picture film. One lab blog points toward Kodak UltraMax, though there's no official confirmation. Vivid is distinct from Vintage Tone and HARMAN Phoenix.",
       "candidateDocumentIds": [
         "kodak_ultramax_400"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "ILFOCOLOR Vivid 400",
       "candidateDocuments": [
         {
@@ -648,14 +648,14 @@
         "flic-ceo-2",
         "flic-catalog"
       ],
-      "finding": "Official video links Chrome to Ektachrome with different perforations/DX/packaging. It does not speak 5294 or document exact revision identity; current catalog omits Chrome. E100 and 100D must remain distinct candidate sheets.",
+      "finding": "An official Flic Film video compares Chrome 100 directly to Ektachrome (noting different perforations, DX coding, and packaging), though it doesn't name the 5294 code or confirm whether it matches E100 or 100D.",
       "candidateDocumentIds": [
         "kodak_ektachrome_100d",
         "kodak_ektachrome_e100"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Flic Film Chrome 100",
       "candidateDocuments": [
         {
@@ -686,13 +686,13 @@
         "flic-ceo-800",
         "flic-catalog"
       ],
-      "finding": "400-specific official video rules out remjet removal and compares it to Aurora 800. Earlier CEO nondisclosure interview is specifically about 800; it cannot establish 400 as Ultramax.",
+      "finding": "Flic Film's video says Aurora 400 isn't remjet-removed cinema film and compares it to Aurora 800, without naming UltraMax or disclosing the base stock.",
       "candidateDocumentIds": [
         "kodak_ultramax_400"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Flic Film Aurora 400",
       "candidateDocuments": [
         {
@@ -713,11 +713,11 @@
       "sourceIds": [
         "flic-catalog"
       ],
-      "finding": "Manufacturer establishes speed/process and an 18-full-frame roll, not the stock. Apollo 18 is distinct from dubblefilm Apollo 400; a half-frame packaging purpose does not identify emulsion.",
+      "finding": "Flic Film confirms it's an ISO 400 C-41 film in 18-exposure rolls, without naming the underlying emulsion (it's also separate from dubblefilm Apollo 400).",
       "candidateDocumentIds": [],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Flic Film Apollo 18",
       "candidateDocuments": []
     },
@@ -729,14 +729,14 @@
       "sourceIds": [
         "flic-catalog"
       ],
-      "finding": "Older Psychedelic/Street Candy product absent from current manufacturer catalog. NC500 claims remain unsupported here; same nominal speed and muted colors do not prove stock identity.",
+      "finding": "Older Psychedelic/Street Candy stock no longer in Flic's current catalog. Sharing a speed or muted look isn't enough to confirm it's ORWO NC500 or NC400.",
       "candidateDocumentIds": [
         "wolfen_nc500",
         "wolfen_nc400"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "Flic Film Psychedelic 400",
       "candidateDocuments": [
         {
@@ -765,14 +765,14 @@
       "sourceIds": [
         "reto-product"
       ],
-      "finding": "AHU/remjet-free tungsten film with EI 500 ECN-2 is consistent with current 500T technology, but RETO does not name Kodak/5219. AHU is a construction feature, not an exclusive manufacturer identity.",
+      "finding": "Remjet-free AHU tungsten film rated EI 500 in ECN-2 lines up closely with current VISION3 500T, though RETO hasn't officially named Kodak or 5219.",
       "candidateDocumentIds": [
         "kodak_vision3_500t",
         "kodak_vision3_ahu_spec"
       ],
       "exactBaseCodeManufacturerConfirmed": false,
       "directResolutionTransferAllowed": false,
-      "nextEvidenceNeeded": "Obtain a brand-issued exact product/coating crosswalk or inspect a documented, dated retail roll and base-stock control.",
+      "nextEvidenceNeeded": "Official confirmation from the brand, or a controlled side-by-side test of a fresh retail roll against the suspected base film.",
       "name": "RETO AMBER T640 AHU",
       "candidateDocuments": [
         {
@@ -792,11 +792,11 @@
           "calculationCapability": "no-spatial-resolution-input"
         }
       ],
-      "userProposedRelationship": "Kodak VISION3 base; consistent with the recorded 500T candidate but exact current stock code remains undisclosed by RETO."
+      "userProposedRelationship": "Kodak VISION3 base—lines up well with the 500T match, though RETO hasn't confirmed the exact stock code."
     }
   ],
   "supplementary": {
-    "candido_800t": "Archived current 800 Reserve C-41 and ECN-2 sheets explicitly identify VISION3 500T 5219. This stronger identity evidence applies to current Reserve, with earlier tested 800T generation unconfirmed; C-41 is not Kodak ECN-2 MTF.",
+    "candido_800t": "Current 800 Reserve C-41 and ECN-2 sheets explicitly name VISION3 500T 5219. That confirms the current Reserve stock, though earlier Candido 800T batches aren't confirmed identical—and C-41 results differ from Kodak's ECN-2 MTF.",
     "flic_cine_color": {
       "scope": "Named cinema line outside the original 20 unresolved films; must not be generalized across the Flic brand.",
       "products": [
@@ -816,7 +816,7 @@
             "sha256": "b4613661abed641671329eff3bd7d5686b268eb26b954ef1c27ea68f363caca6",
             "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-50D-5203-7203-technical-information.pdf"
           },
-          "resolutionUse": "Use the named Kodak sheet as a base-stock ECN-2 reference with its original test conditions; it is not a new measurement of a Flic retail roll or a C-41 result."
+          "resolutionUse": "Use the Kodak sheet as an ECN-2 base-film reference—it reflects Kodak's original test conditions, not a C-41 roll or a separate Flic test."
         },
         {
           "product": "Flic Cine Color 200T",
@@ -834,7 +834,7 @@
             "sha256": "6208b3938416434bb74fc628d102b59cd60cb1704510202496b46197796ec624",
             "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-200T-5213-7213-technical-information.pdf"
           },
-          "resolutionUse": "Use the named Kodak sheet as a base-stock ECN-2 reference with its original test conditions; it is not a new measurement of a Flic retail roll or a C-41 result."
+          "resolutionUse": "Use the Kodak sheet as an ECN-2 base-film reference—it reflects Kodak's original test conditions, not a C-41 roll or a separate Flic test."
         },
         {
           "product": "Flic Cine Color 250D",
@@ -852,7 +852,7 @@
             "sha256": "70adb298a7aabb285d986b720e07c87c27eb2361f0925aea2b15903c08282e16",
             "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-250D-5207-7207-technical-information.pdf"
           },
-          "resolutionUse": "Use the named Kodak sheet as a base-stock ECN-2 reference with its original test conditions; it is not a new measurement of a Flic retail roll or a C-41 result."
+          "resolutionUse": "Use the Kodak sheet as an ECN-2 base-film reference—it reflects Kodak's original test conditions, not a C-41 roll or a separate Flic test."
         },
         {
           "product": "Flic Cine Color 500T",
@@ -870,7 +870,7 @@
             "sha256": "6d037d8090373ee50d10bedfff3df14777a575dd107c50edcafc7ec5862d0972",
             "sourceUrl": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-5219-7219-technical-information.pdf"
           },
-          "resolutionUse": "Use the named Kodak sheet as a base-stock ECN-2 reference with its original test conditions; it is not a new measurement of a Flic retail roll or a C-41 result."
+          "resolutionUse": "Use the Kodak sheet as an ECN-2 base-film reference—it reflects Kodak's original test conditions, not a C-41 roll or a separate Flic test."
         }
       ]
     }

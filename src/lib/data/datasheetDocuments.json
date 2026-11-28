@@ -1500,7 +1500,7 @@
       "status": "technical-data",
       "documentId": "harman_phoenix_ii_200",
       "checkedAt": "2026-10-02",
-      "reason": "Manufacturer-linked July 2025 Phoenix II sheet; distinct from original Phoenix. No numeric resolving-power or MTF specification located.",
+      "reason": "Manufacturer-linked July 2025 Phoenix II sheet; kept separate from original Phoenix. No MTF or resolving-power figure in the PDF.",
       "checkedSourceIds": [
         "harman-phoenix-ii",
         "harman-phoenix-ii-sheet"
@@ -1549,7 +1549,7 @@
       "status": "historical-manufacturer-sheet",
       "documentId": "kodak_pro_image_100",
       "checkedAt": "2026-10-02",
-      "reason": "Manufacturer-authored July 1997 sheet retrieved from a third-party archive. Historical guidance; does not prove the present coating is unchanged. No MTF or numeric resolving-power specification located.",
+      "reason": "Archived July 1997 Kodak datasheet (via third-party mirror). Useful historical reference, though it doesn't prove the current coating is unchanged and includes no MTF or resolving-power data.",
       "checkedSourceIds": [
         "kodak-professional-catalog",
         "kodak-proimage-archive"
@@ -1559,7 +1559,7 @@
       "status": "product-guide",
       "documentId": "lomography_color_100",
       "checkedAt": "2026-10-02",
-      "reason": "Manufacturer exposure and processing guide; not a quantitative resolution specification.",
+      "reason": "Manufacturer exposure and processing guide; doesn't include MTF or resolution data.",
       "checkedSourceIds": [
         "lomo-color-100",
         "lomo-color-100-guide"
@@ -1569,7 +1569,7 @@
       "status": "product-guide",
       "documentId": "lomography_color_800",
       "checkedAt": "2026-10-02",
-      "reason": "Manufacturer exposure and processing guide; not a quantitative resolution specification.",
+      "reason": "Manufacturer exposure and processing guide; doesn't include MTF or resolution data.",
       "checkedSourceIds": [
         "lomo-color-800",
         "lomo-color-800-guide"
@@ -1579,7 +1579,7 @@
       "status": "product-guide",
       "documentId": "lomochrome_metropolis",
       "checkedAt": "2026-10-02",
-      "reason": "Manufacturer family guide; no quantitative resolution specification or coating-generation equivalence established.",
+      "reason": "Manufacturer family guide; doesn't include MTF curves or confirm specific coating editions.",
       "checkedSourceIds": [
         "lomography-lomochrome",
         "lomo-metropolis-guide"
@@ -1599,7 +1599,7 @@
       "status": "product-guide",
       "documentId": "lomochrome_turquoise",
       "checkedAt": "2026-10-02",
-      "reason": "Manufacturer exposure and processing guide; no quantitative resolution specification located.",
+      "reason": "Manufacturer exposure and processing guide; no MTF or resolving-power data included.",
       "checkedSourceIds": [
         "lomography-lomochrome",
         "lomo-turquoise-guide"
@@ -1609,7 +1609,7 @@
       "status": "underlying-stock-reference",
       "documentId": "kodak_aerocolor_iv_2460",
       "checkedAt": "2026-10-02",
-      "reason": "Flic explicitly identifies Elektra as respoolled Kodak Aerocolor IV. The historical aerial sheet is underlying-stock guidance, not an Elektra-specific measurement.",
+      "reason": "Flic explicitly lists Elektra as respooled Kodak Aerocolor IV. This historical aerial sheet is a base-film reference, not a test of Flic's retail roll.",
       "identitySourceId": "flic-film-catalog",
       "checkedSourceIds": [
         "flic-film-catalog",
@@ -1620,7 +1620,7 @@
       "status": "underlying-stock-reference",
       "documentId": "kodak_ektachrome_100d",
       "checkedAt": "2026-10-02",
-      "reason": "ILFORD Japan identifies Eastman 5294 as the base film. The Kodak sheet is underlying-stock guidance; coating-generation equivalence is not established.",
+      "reason": "ILFORD Japan identifies Eastman 5294 as the base film. This Kodak sheet is a base-film reference—batch age and coating version aren't confirmed.",
       "identitySourceId": "ilfochrome-japan",
       "checkedSourceIds": [
         "ilfochrome-100",
@@ -1631,7 +1631,7 @@
     "cinestill_50d": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Product, technical FAQ and manufacturer resource index checked. No exact CineStill film PDF located. Linked legacy Kodak 5203/5219 URLs returned 404; chemistry-kit instructions and Kodak ECN-2 curves do not establish this C-41 product’s resolution.",
+      "reason": "We checked CineStill's product pages, FAQ, and downloads, and didn't find a standalone CineStill PDF datasheet. Older Kodak 5203/5219 links on their site return 404, and Kodak's ECN-2 curves aren't a direct substitute for C-41 CineStill.",
       "checkedSourceIds": [
         "cinestill-catalog",
         "cinestill-50d",
@@ -1642,7 +1642,7 @@
     "film_onehundred_100": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Supplier/product identity resolved as Hundred Film 1Hundred: official branding matches the repository image, and product/FAQ pages describe the stock. No downloadable film PDF located. North American emulsion origin and retailer Aerocolor claims do not establish a named base stock.",
+      "reason": "Confirmed as Hundred Film 1Hundred from their product and FAQ pages, though no downloadable PDF datasheet is available and the exact base emulsion isn't named.",
       "checkedSourceIds": [
         "parvec-part-1",
         "hundred-film-product",
@@ -1652,7 +1652,7 @@
     "kodak_colorplus_200": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "No matching manufacturer PDF located. Historical GOLD / VR / PRO IMAGE sheets do not establish this product’s specifications.",
+      "reason": "No official downloadable PDF found for this stock. Older Gold, VR, or Pro Image sheets can't be treated as exact specs here.",
       "checkedSourceIds": [
         "kodak-professional-catalog",
         "kodak-film-resource-index"
@@ -1661,7 +1661,7 @@
     "lomochrome_color_92": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Product pages and manufacturer download index checked; no guide for this exact product/generation located. Other LomoChrome guides are not substituted.",
+      "reason": "Checked Lomography's product pages and downloads—there isn't a PDF guide for this exact edition yet, and other LomoChrome guides aren't interchangeable.",
       "checkedSourceIds": [
         "lomography-lomochrome",
         "lomography-download-index",
@@ -1671,7 +1671,7 @@
     "candido_800t": {
       "status": "family-guide",
       "checkedAt": "2026-10-02",
-      "reason": "Current Candido 800 Reserve C-41 technical sheet, with a separate ECN-2 sheet in supplemental downloads. Current-version reference: same coating generation as the earlier tested Candido 800T is unconfirmed. No spatial MTF or resolving-power value appears in either sheet.",
+      "reason": "Current Candido 800 Reserve C-41 datasheet (with an ECN-2 sheet in supplemental downloads). Applies to current Reserve rolls—it doesn't confirm whether the earlier tested Candido 800T used the same version, and neither sheet includes MTF numbers.",
       "checkedSourceIds": [
         "parvec-part-1",
         "candido-faq",
@@ -1684,7 +1684,7 @@
     "cinestill_400d": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Product, technical FAQ and manufacturer resource index checked. No exact CineStill film PDF located. Linked legacy Kodak 5203/5219 URLs returned 404; chemistry-kit instructions and Kodak ECN-2 curves do not establish this C-41 product’s resolution.",
+      "reason": "We checked CineStill's product pages, FAQ, and downloads, and didn't find a standalone CineStill PDF datasheet. Older Kodak 5203/5219 links on their site return 404, and Kodak's ECN-2 curves aren't a direct substitute for C-41 CineStill.",
       "checkedSourceIds": [
         "cinestill-400d",
         "cinestill-resource-downloads"
@@ -1693,7 +1693,7 @@
     "lomochrome_classicolor_200": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Product pages and manufacturer download index checked; no guide for this exact product/generation located. Other LomoChrome guides are not substituted.",
+      "reason": "Checked Lomography's product pages and downloads—there isn't a PDF guide for this exact edition yet, and other LomoChrome guides aren't interchangeable.",
       "checkedSourceIds": [
         "lomography-lomochrome",
         "lomo-classicolor",
@@ -1703,7 +1703,7 @@
     "adox_color_mission_200": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Original Color Mission 200 announcement and manufacturer-designated Fotoimpex product page checked; no exact-film PDF located. Linked m.adoxphoto.com microsite could not be inspected because certificate verification failed. Helios is a separate product.",
+      "reason": "Checked ADOX's announcement and Fotoimpex's product page—no PDF datasheet is available for Color Mission 200 (the linked microsite failed TLS verification, and Helios is a different film).",
       "checkedSourceIds": [
         "adox-color-mission",
         "adox-color-mission-fotoimpex"
@@ -1712,7 +1712,7 @@
     "ilfocolor_vintage_400_plus": {
       "status": "technical-data",
       "checkedAt": "2026-10-02",
-      "reason": "Exact 10 September 2024 V2 manufacturer sheet downloaded through the browser and visually/content verified. It has a density/log-exposure characteristic curve, not spatial MTF or a resolving-power value.",
+      "reason": "Official Sept 10, 2024 V2 datasheet from ILFORD. Includes a density curve, though no MTF or resolving-power numbers.",
       "checkedSourceIds": [
         "ilfocolor-catalog",
         "ilfocolor-vintage-japan",
@@ -1724,7 +1724,7 @@
     "ilfocolor_vivid_400": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Global catalog inspected successfully in the browser; Japanese product and launch pages checked. No exact Vivid 400 technical PDF located. Vintage Tone 400+ is a different product and is not substituted.",
+      "reason": "Checked ILFOCOLOR's global catalog and Japanese launch pages—no PDF datasheet is posted for Vivid 400 yet (Vintage Tone 400+ is a different film).",
       "checkedSourceIds": [
         "ilfocolor-catalog",
         "ilfocolor-vivid-japan",
@@ -1734,7 +1734,7 @@
     "cinestill_800t": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Product, technical FAQ and manufacturer resource index checked. No exact CineStill film PDF located. Linked legacy Kodak 5203/5219 URLs returned 404; chemistry-kit instructions and Kodak ECN-2 curves do not establish this C-41 product’s resolution.",
+      "reason": "We checked CineStill's product pages, FAQ, and downloads, and didn't find a standalone CineStill PDF datasheet. Older Kodak 5203/5219 links on their site return 404, and Kodak's ECN-2 curves aren't a direct substitute for C-41 CineStill.",
       "checkedSourceIds": [
         "cinestill-800t",
         "cinestill-faq",
@@ -1744,7 +1744,7 @@
     "kodak_ektacolor_pro_160": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Current Kodak product page checked; no EKTACOLOR PRO PDF located. PORTRA documents are not substituted without document-specific manufacturer evidence.",
+      "reason": "Checked Kodak's current product page—no EKTACOLOR PRO PDF is published yet, and Portra datasheets aren't substituted without official confirmation.",
       "checkedSourceIds": [
         "kodak-ektacolor-160",
         "kodak-film-resource-index"
@@ -1753,7 +1753,7 @@
     "kodak_ektacolor_pro_400": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Current Kodak product page checked; no EKTACOLOR PRO PDF located. PORTRA documents are not substituted without document-specific manufacturer evidence.",
+      "reason": "Checked Kodak's current product page—no EKTACOLOR PRO PDF is published yet, and Portra datasheets aren't substituted without official confirmation.",
       "checkedSourceIds": [
         "kodak-ektacolor-400",
         "kodak-film-resource-index"
@@ -1762,7 +1762,7 @@
     "kodak_ektacolor_pro_800": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Current Kodak product page checked; no EKTACOLOR PRO PDF located. PORTRA documents are not substituted without document-specific manufacturer evidence.",
+      "reason": "Checked Kodak's current product page—no EKTACOLOR PRO PDF is published yet, and Portra datasheets aren't substituted without official confirmation.",
       "checkedSourceIds": [
         "kodak-ektacolor-800",
         "kodak-film-resource-index"
@@ -1771,7 +1771,7 @@
     "kodak_kodacolor_100": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "No matching manufacturer PDF located. Historical GOLD / VR / PRO IMAGE sheets do not establish this product’s specifications.",
+      "reason": "No official downloadable PDF found for this stock. Older Gold, VR, or Pro Image sheets can't be treated as exact specs here.",
       "checkedSourceIds": [
         "kodak-kodacolor-100",
         "kodak-film-resource-index"
@@ -1780,7 +1780,7 @@
     "kodak_kodacolor_200": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "No matching manufacturer PDF located. Historical GOLD / VR / PRO IMAGE sheets do not establish this product’s specifications.",
+      "reason": "No official downloadable PDF found for this stock. Older Gold, VR, or Pro Image sheets can't be treated as exact specs here.",
       "checkedSourceIds": [
         "kodak-kodacolor-200",
         "kodak-film-resource-index"
@@ -1789,7 +1789,7 @@
     "lomochrome_color_92_sunkissed": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Product pages and manufacturer download index checked; no guide for this exact product/generation located. Other LomoChrome guides are not substituted.",
+      "reason": "Checked Lomography's product pages and downloads—there isn't a PDF guide for this exact edition yet, and other LomoChrome guides aren't interchangeable.",
       "checkedSourceIds": [
         "lomo-sunkissed",
         "lomography-download-index",
@@ -1799,7 +1799,7 @@
     "flic_chrome_100": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Current manufacturer homepage/catalog and exact-product PDF searches checked. Only black-and-white UltraPan development charts were linked; no matching color-film PDF or sufficiently specific manufacturer base-stock identity located.",
+      "reason": "Checked Flic Film's current catalog and downloads—only B&W UltraPan dev charts are linked, with no color film PDF or confirmed base stock.",
       "checkedSourceIds": [
         "flic-film-catalog",
         "flic-home-download-research"
@@ -1808,7 +1808,7 @@
     "flic_aurora_400": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Current manufacturer homepage/catalog and exact-product PDF searches checked. Only black-and-white UltraPan development charts were linked; no matching color-film PDF or sufficiently specific manufacturer base-stock identity located.",
+      "reason": "Checked Flic Film's current catalog and downloads—only B&W UltraPan dev charts are linked, with no color film PDF or confirmed base stock.",
       "checkedSourceIds": [
         "flic-film-catalog",
         "flic-home-download-research"
@@ -1817,7 +1817,7 @@
     "flic_apollo_18": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Current manufacturer homepage/catalog and exact-product PDF searches checked. Only black-and-white UltraPan development charts were linked; no matching color-film PDF or sufficiently specific manufacturer base-stock identity located.",
+      "reason": "Checked Flic Film's current catalog and downloads—only B&W UltraPan dev charts are linked, with no color film PDF or confirmed base stock.",
       "checkedSourceIds": [
         "flic-film-catalog",
         "flic-home-download-research"
@@ -1826,7 +1826,7 @@
     "flic_psychedelic_400": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "Current manufacturer homepage/catalog and exact-product PDF searches checked. Only black-and-white UltraPan development charts were linked; no matching color-film PDF or sufficiently specific manufacturer base-stock identity located.",
+      "reason": "Checked Flic Film's current catalog and downloads—only B&W UltraPan dev charts are linked, with no color film PDF or confirmed base stock.",
       "checkedSourceIds": [
         "flic-film-catalog",
         "flic-home-download-research"
@@ -1835,7 +1835,7 @@
     "santacolor_100": {
       "status": "product-guide",
       "checkedAt": "2026-10-02",
-      "reason": "Exact SantaColor 100 Professional specification guide issued by Italian distributor Polyphoto and hosted by Fotospina. Distributor guidance, not a manufacturer resolution measurement. It does not name Aerocolor IV 2460; the rejected base-stock substitution remains excluded.",
+      "reason": "Distributor spec guide for SantaColor 100 Professional (Polyphoto via Fotospina). Helpful for handling and formats, though it doesn't list MTF numbers or confirm Aerocolor IV 2460 as the base.",
       "checkedSourceIds": [
         "santacolor-100",
         "santacolor-polyphoto-guide"
@@ -1845,7 +1845,7 @@
     "reto_amber_t640_ahu": {
       "status": "not-located",
       "checkedAt": "2026-10-02",
-      "reason": "No product-specific PDF located in the checked manufacturer pages. Product-page specifications remain available; no other film’s sheet is substituted.",
+      "reason": "Checked RETO's product and FAQ pages—specs are listed on the site, though no downloadable PDF is available.",
       "checkedSourceIds": [
         "reto-amber-640t",
         "reto-support-index"

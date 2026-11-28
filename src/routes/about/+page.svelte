@@ -2,6 +2,7 @@
   import SeoHead from "$lib/components/SeoHead.svelte";
   import { filmFaqs, faqSchema, structuredData } from "$lib/seo";
   import { t } from "$lib/i18n";
+  import { openFeedback, FEEDBACK_EMAIL } from "$lib/feedback.svelte";
 </script>
 
 <SeoHead title="About & Film Photography FAQ | Film Color Reference" description="Learn how Film Color Reference compares film stocks, documents sources and handles missing data. Read answers about film color, datasheets and resolution." />
@@ -52,28 +53,28 @@
         <li>
           <span class="color-dot" style="background: var(--accent-primary);"></span>
           <div>
-            <strong>Manufacturer specification</strong>
-            <span>ISO/EI, process, formats, generation, and lifecycle are attributed to first-party sources.</span>
+            <strong>Manufacturer specs</strong>
+            <span>ISO/EI, process, formats, film version, and current production status come straight from the makers' own docs.</span>
           </div>
         </li>
         <li>
           <span class="color-dot" style="background: var(--accent-secondary);"></span>
           <div>
-            <strong>Rendition study</strong>
-            <span>Measurements remain tied to a named workflow, method, source, confidence, and uncertainty.</span>
+            <strong>Color comparisons</strong>
+            <span>Every color note stays tied to its workflow and source, so you can see how confident the data is and what's still unknown.</span>
           </div>
         </li>
         <li>
           <span class="color-dot" style="background: var(--accent-success);"></span>
           <div>
-            <strong>Analysis evidence</strong>
-            <span>Exact timestamps and archived frames make transcription auditable; public crops remain rights-gated.</span>
+            <strong>Direct video timestamps</strong>
+            <span>PARVEC color observations link right back to the exact second in the video, while original video frames stay private unless cleared.</span>
           </div>
         </li>
       </ul>
       <p>{$t.howItWorksOutro}</p>
       <div class="research-link-card">
-        <a href="/research">Browse calculation audit and technical reference library →</a>
+        <a href="/research">Explore film datasheets, families &amp; resolution research →</a>
       </div>
     </section>
 
@@ -82,7 +83,7 @@
       {#each filmFaqs as faq}
         <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>
       {/each}
-      <p><a href="/">Compare film stocks</a> or <a href="/research">browse the technical reference library</a>.</p>
+      <p><a href="/">Compare film stocks</a> or <a href="/research">browse datasheets and research</a>.</p>
     </section>
 
     <section class="content-section">
@@ -157,6 +158,25 @@
       </div>
     </section>
 
+    <section class="content-section feedback-section" id="contact">
+      <h2>Spotted a mistake or have a suggestion?</h2>
+      <p>
+        This is an independent project, and film stocks, links, and datasheets change all the time. If you notice a broken PDF, a missing emulsion, a typo, or an idea to make the site more useful, drop me a note.
+      </p>
+      <div class="feedback-actions">
+        <button
+          type="button"
+          class="feedback-primary-btn"
+          onclick={() => openFeedback({ topic: "fix", contextLabel: "About page" })}
+        >
+          Send a note
+        </button>
+        <span class="feedback-email-text">
+          or email <a href={`mailto:${FEEDBACK_EMAIL}`}>{FEEDBACK_EMAIL}</a>
+        </span>
+      </div>
+    </section>
+
     <div class="cta-section">
       <a href="/" class="cta-button">
         <svg
@@ -184,6 +204,14 @@
           <a href="https://ron.nyc" target="_blank" rel="noopener noreferrer">Ronny</a>
         {/if}
       {/each}
+      <span class="footer-dot">•</span>
+      <button
+        type="button"
+        class="footer-feedback-btn"
+        onclick={() => openFeedback({ topic: "idea", contextLabel: "About page" })}
+      >
+        {$t.feedbackButton}
+      </button>
     </p>
   </footer>
 </div>
@@ -428,6 +456,65 @@
 
   .about-footer a {
     color: var(--accent-primary);
+  }
+
+  .footer-dot {
+    margin: 0 0.45rem;
+    color: var(--border-medium);
+  }
+
+  .footer-feedback-btn {
+    color: var(--accent-primary);
+    font-size: inherit;
+    font-weight: 500;
+    padding: 0;
+  }
+
+  .footer-feedback-btn:hover {
+    text-decoration: underline;
+  }
+
+  .feedback-section {
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .feedback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 0.75rem;
+  }
+
+  .feedback-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.6rem 1.25rem;
+    background: var(--accent-primary);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast);
+  }
+
+  .feedback-primary-btn:hover {
+    background: var(--accent-primary-hover);
+  }
+
+  .feedback-email-text {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .feedback-email-text a {
+    color: var(--accent-primary);
+    font-weight: 500;
   }
 
   @media (max-width: 640px) {

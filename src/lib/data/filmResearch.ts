@@ -35,32 +35,32 @@ export const researchSources = [
 export const researchSourceById = new Map(researchSources.map(s => [s.id, s]));
 const catalog: ResearchFilm[] = filmStocks.map(f => ({ ...f, scope: "catalog" }));
 const supplements: ResearchFilm[] = [
-  { id: "kodak_tmax_100", name: "Kodak T-MAX 100", manufacturer: "Kodak", process: "B&W · D-76 test", formats: [], description: "Article supplement. Published resolving power and approximate MTF50 refer to the documented developer and test conditions.", scope: "supplement" },
-  { id: "kodak_tmax_400", name: "Kodak T-MAX 400", manufacturer: "Kodak", process: "B&W · D-76 test", formats: [], description: "Supplemental black-and-white film record. Published resolving power is usable; the selected curve does not cross MTF50.", scope: "supplement" },
-  { id: "adox_cms20_ii", name: "ADOX CMS 20 II PRO", manufacturer: "ADOX", process: "B&W · ADOTECH IV", formats: [], description: "Article supplement. Its laboratory high-contrast target result requires the dedicated development conditions.", scope: "supplement" }
+  { id: "kodak_tmax_100", name: "Kodak T-MAX 100", manufacturer: "Kodak", process: "B&W · D-76 test", formats: [], description: "B&W benchmark film. Published resolving power and MTF50 readings apply to Kodak's documented D-76 developer test.", scope: "supplement" },
+  { id: "kodak_tmax_400", name: "Kodak T-MAX 400", manufacturer: "Kodak", process: "B&W · D-76 test", formats: [], description: "B&W benchmark film. Published resolving power is usable, though the published MTF curve doesn't drop to 50% in the plotted range.", scope: "supplement" },
+  { id: "adox_cms20_ii", name: "ADOX CMS 20 II PRO", manufacturer: "ADOX", process: "B&W · ADOTECH IV", formats: [], description: "Ultra-high-resolution B&W benchmark. Its lab resolving power depends on using ADOX's dedicated ADOTECH IV developer.", scope: "supplement" }
 ];
 // Keep the IDs in the research ledger, including the article-only CMS record.
 supplements[2].id = ledger.supplementalFilmIds.find(id => id.includes("cms")) ?? supplements[2].id;
 const cineProducts = derivatives.supplementary.flic_cine_color.products;
 const cineFilms: ResearchFilm[] = cineProducts.map(p => ({
   id: `flic_cine_color_${p.kodak35mmCode}`, name: p.product, manufacturer: "Flic Film", process: p.process,
-  formats: ["35mm"], generation: "Catalog marks no longer being produced; retail batch unestablished",
+  formats: ["35mm"], generation: "Marked as discontinued in Flic's catalog; exact retail batch unknown",
   description: p.resolutionUse, scope: "product-line"
 }));
 export const researchFilms = [...catalog, ...supplements, ...cineFilms];
 export const researchFilmById = new Map(researchFilms.map(f => [f.id, f]));
 const labels: Record<string, string> = {
-  "strong-base-candidate": "Strong base-stock evidence",
-  "no-single-base-established": "Proposed base · unresolved",
-  "base-undisclosed": "Base undisclosed",
-  "strong-sampled-roll-evidence": "Strong sampled-roll evidence",
-  "probable-not-manufacturer-certified": "Probable rebrand",
-  "exact-stock-unresolved": "Exact stock unresolved",
-  "no-mainstream-identity-established": "No mainstream identity established",
-  "family-confirmed-exact-coating-unresolved": "Family variant confirmed",
-  "candidate-only": "Proposed base · unconfirmed",
-  "family-confirmed-exact-code-unresolved": "Family confirmed · code unresolved",
-  "plausible-exact-code-unconfirmed": "Plausible base · code unconfirmed"
+  "strong-base-candidate": "Strong base-film match",
+  "no-single-base-established": "Suspected base (unconfirmed)",
+  "base-undisclosed": "Base film undisclosed",
+  "strong-sampled-roll-evidence": "Strong roll-test evidence",
+  "probable-not-manufacturer-certified": "Likely rebrand (unconfirmed)",
+  "exact-stock-unresolved": "Exact base film unknown",
+  "no-mainstream-identity-established": "No known mainstream base",
+  "family-confirmed-exact-coating-unresolved": "Same family (version unconfirmed)",
+  "candidate-only": "Suspected base (unconfirmed)",
+  "family-confirmed-exact-code-unresolved": "Family confirmed (code unknown)",
+  "plausible-exact-code-unconfirmed": "Likely base (code unknown)"
 };
 const documentMap = new Map(datasheetDocuments.map(d => [d.id, d]));
 export const stockRelationships: StockRelationship[] = derivatives.films.map(f => ({
@@ -74,21 +74,21 @@ export const stockRelationships: StockRelationship[] = derivatives.films.map(f =
   nextEvidence: f.nextEvidenceNeeded, userProposal: "userProposedRelationship" in f ? String(f.userProposedRelationship) : undefined
 }));
 stockRelationships.push(
-  { filmId: "flic_elektra_100", candidate: "Kodak AEROCOLOR IV 2460", label: "Manufacturer-confirmed respool", finding: "Flic names Aerocolor IV. Its historical AN-6 chart is base-stock guidance, not a C-41 retail-film measurement.", established: true, targetIds: ["kodak_aerocolor_iv_2460"], documentIds: ["kodak_aerocolor_iv_2460"], sourceIds: ["flic-film-catalog"] },
-  { filmId: "ilfochrome_100", candidate: "Kodak EKTACHROME 100D 5294", label: "Manufacturer-confirmed base", finding: "ILFORD Japan identifies Eastman 5294. Current sheet revision and retail batch equivalence remain separate questions.", established: true, targetIds: ["kodak_ektachrome_100d"], documentIds: ["kodak_ektachrome_100d"], sourceIds: ["ilfochrome-japan"] },
-  { filmId: "candido_800t", candidate: "Current Reserve: VISION3 500T 5219", label: "Current version confirmed · older sample unresolved", finding: derivatives.supplementary.candido_800t, established: false, targetIds: ["kodak_vision3_500t"], documentIds: ["candido_800_reserve_c41", "candido_800_reserve_ecn2"].filter(id => documentMap.has(id)), sourceIds: ["candido-800-reserve-c41-sheet", "candido-800-reserve-ecn2-sheet"] }
+  { filmId: "flic_elektra_100", candidate: "Kodak AEROCOLOR IV 2460", label: "Confirmed respool", finding: "Flic names Aerocolor IV as the base film. Keep in mind Kodak's AN-6 aerial chart is a base-film reference, not a C-41 test of Flic's roll.", established: true, targetIds: ["kodak_aerocolor_iv_2460"], documentIds: ["kodak_aerocolor_iv_2460"], sourceIds: ["flic-film-catalog"] },
+  { filmId: "ilfochrome_100", candidate: "Kodak EKTACHROME 100D 5294", label: "Confirmed base film", finding: "ILFORD Japan identifies Eastman 5294 as the base film, though exact batch age and coating version aren't specified.", established: true, targetIds: ["kodak_ektachrome_100d"], documentIds: ["kodak_ektachrome_100d"], sourceIds: ["ilfochrome-japan"] },
+  { filmId: "candido_800t", candidate: "Current Reserve: VISION3 500T 5219", label: "Current version confirmed · older roll unconfirmed", finding: derivatives.supplementary.candido_800t, established: false, targetIds: ["kodak_vision3_500t"], documentIds: ["candido_800_reserve_c41", "candido_800_reserve_ecn2"].filter(id => documentMap.has(id)), sourceIds: ["candido-800-reserve-c41-sheet", "candido-800-reserve-ecn2-sheet"] }
 );
 for (const [i, p] of cineProducts.entries()) stockRelationships.push({
-  filmId: cineFilms[i].id, candidate: `${p.baseStock} / ${p.kodak35mmCode}`, label: "Manufacturer-confirmed respool",
-  finding: "Flic explicitly names the Kodak VISION3 base and ECN-2 process. The archived Kodak sheet is a base-stock reference; the Flic retail roll was not independently measured.",
+  filmId: cineFilms[i].id, candidate: `${p.baseStock} / ${p.kodak35mmCode}`, label: "Confirmed respool",
+  finding: "Flic names the Kodak VISION3 base film and ECN-2 chemistry. The Kodak datasheet is a base-film reference—the Flic retail roll itself wasn't tested separately.",
   established: true, targetIds: p.document.id ? [p.document.id] : [], documentIds: [p.document.id], sourceIds: ["derivative:flic-catalog"]
 });
 export const relationshipByFilmId = new Map(stockRelationships.map(r => [r.filmId, r]));
 export const criteria: { id: Criterion; label: string; explanation: string }[] = [
-  { id: "MTF50", label: "MTF50", explanation: "Frequency where contrast transfer falls to 50%. Graph readings are approximate; ranges span color-layer curves, not confidence bounds." },
-  { id: "low", label: "Low contrast", explanation: "Published resolving power for a 1.6:1 test target. This is a different test from MTF50." },
-  { id: "high", label: "High contrast", explanation: "Published resolving power for a 1000:1 target. A laboratory target can reveal much finer detail than an ordinary scene." },
-  { id: "MTF10", label: "Partial MTF10", explanation: "Only the identified layer reaches 10% in the published plot. No complete film-wide MTF10 result is available; missing tails are not extrapolated." }
+  { id: "MTF50", label: "MTF50", explanation: "Where contrast drops to 50% on the MTF chart. Readings are approximate, and ranges show the spread across red, green, and blue layers." },
+  { id: "low", label: "Low contrast", explanation: "Manufacturer resolving power on a 1.6:1 test target—closer to everyday contrast than a 1000:1 lab chart." },
+  { id: "high", label: "High contrast", explanation: "Manufacturer resolving power on a 1000:1 lab target—shows maximum theoretical detail rather than typical real-world contrast." },
+  { id: "MTF10", label: "Partial MTF10", explanation: "Only the listed color layer reaches 10% inside the published graph, so this isn't a full-film MTF10 score." }
 ];
 export function matchesCriterion(input: ResolutionInput, criterion: Criterion) {
   return criterion === "low" ? input.criterion === "resolving-power-target" && input.testObjectContrast === "1.6:1" :
@@ -122,7 +122,7 @@ export function inputLabel(i: ResolutionInput) {
   return i.criterion === "resolving-power-target" ? `Resolving power · ${i.testObjectContrast}` : i.criterion === "MTF10-partial-layer" ? `Partial MTF10 · ${(i.visibleCurveLabels ?? []).join(", ")}` : "Approximate MTF50";
 }
 export function evidenceLabel(r: ResolutionResult) {
-  return r.basis === "conditional" ? "Conditional base-stock scenario" : r.basis === "base" ? "Base-stock estimate" : r.input.derivation === "manufacturer-published-number" ? "Published resolving power" : "Approximate graph reading";
+  return r.basis === "conditional" ? "Suspected base film" : r.basis === "base" ? "Base-film estimate" : r.input.derivation === "manufacturer-published-number" ? "Published figure" : "Read from MTF graph";
 }
 export function publicDocumentPath(path: string | null) {
   if (!path) return;
@@ -139,14 +139,14 @@ export function getCandidateDocuments(id: string) {
 }
 export function documentationSummary(id: string) {
   const review = getFilmDocumentation(id);
-  return review ? documentationLabels[review.status] : researchFilmById.get(id)?.scope === "product-line" ? "Underlying-stock reference" : getResearchDocuments(id).length ? "Research supplement reference" : "No matching document";
+  return review ? documentationLabels[review.status] : researchFilmById.get(id)?.scope === "product-line" ? "Base-film datasheet" : getResearchDocuments(id).length ? "Reference sheet" : "No matching PDF";
 }
 export function resolutionSummary(id: string) {
   const own = resolutionInputs.filter(i => i.filmId === id && !i.proxy);
-  if (own.some(i => i.derivation === "manufacturer-published-number")) return "Published resolving power";
-  if (own.length) return "Approximate MTF reading";
-  if (resolutionInputs.some(i => i.filmId === id && i.proxy) || (relationshipByFilmId.get(id)?.established && relationshipByFilmId.get(id)?.targetIds.some(t => resolutionInputs.some(i => i.filmId === t)))) return "Base-stock estimate";
-  return "Resolution unavailable";
+  if (own.some(i => i.derivation === "manufacturer-published-number")) return "Published figure";
+  if (own.length) return "Read from MTF graph";
+  if (resolutionInputs.some(i => i.filmId === id && i.proxy) || (relationshipByFilmId.get(id)?.established && relationshipByFilmId.get(id)?.targetIds.some(t => resolutionInputs.some(i => i.filmId === t)))) return "Base-film estimate";
+  return "No resolution data";
 }
 export function sourcesForFilm(id: string) {
   const film = filmStocks.find(f => f.id === id);

@@ -15,14 +15,14 @@ export const datasheetDocumentById = new Map(datasheetDocuments.map((doc) => [do
 export const filmDocumentation: Record<string, FilmDocumentation> = audit.films as Record<string, FilmDocumentation>;
 export const datasheetAuditDate = audit.auditedAt;
 export const documentationLabels: Record<DocumentationStatus, string> = {
-  "technical-data": "Film technical sheet",
+  "technical-data": "Technical datasheet",
   "product-guide": "Film guide",
-  "family-guide": "Family guide · generation unconfirmed",
-  "historical-manufacturer-sheet": "Historical technical sheet",
-  "underlying-stock-reference": "Underlying-stock reference",
-  "not-located": "Matching PDF not located",
-  "source-unavailable": "Datasheet investigation incomplete",
-  "unverified": "Identity needs investigation",
+  "family-guide": "Family guide (edition unconfirmed)",
+  "historical-manufacturer-sheet": "Archived datasheet",
+  "underlying-stock-reference": "Base-film datasheet",
+  "not-located": "No PDF found yet",
+  "source-unavailable": "Still checking sources",
+  "unverified": "Needs verification",
 };
 
 export function getFilmDocumentation(filmId: string): FilmDocumentation | undefined {

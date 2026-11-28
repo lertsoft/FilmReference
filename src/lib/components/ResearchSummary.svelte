@@ -6,8 +6,8 @@
 </script>
 <section class="research-summary" aria-label="Film research summary">
   <h4>Film research</h4>
-  <dl><div><dt>Documents</dt><dd>{documentationSummary(filmId)}</dd></div><div><dt>Stock relationship</dt><dd>{relation?.label ?? "No relationship recorded"}</dd></div><div><dt>Resolution</dt><dd>{resolutionSummary(filmId)}</dd></div></dl>
-  {#if result}<p><strong>~{formatRange(result.input.cyclesPerMmRange.map(r => calculateSampling(r, 36, 24)!.megapixels))} MP</strong> · MTF50 · 36 × 24 mm<br /><span>{evidenceLabel(result)}.{result.input.cyclesPerMmRange[0] !== result.input.cyclesPerMmRange[1] ? " Range spans color layers." : ""}</span><br /><span class="mp-assumption">Assumes 2× Nyquist sampling on cycles/mm across a 36 × 24 mm frame; curve readings and base-stock proxies are not measurements of your scanned roll.</span></p>{/if}
+  <dl><div><dt>Datasheet</dt><dd>{documentationSummary(filmId)}</dd></div><div><dt>Base film</dt><dd>{relation?.label ?? "None recorded"}</dd></div><div><dt>Resolution</dt><dd>{resolutionSummary(filmId)}</dd></div></dl>
+  {#if result}<p><strong>~{formatRange(result.input.cyclesPerMmRange.map(r => calculateSampling(r, 36, 24)!.megapixels))} MP</strong> · MTF50 · 36 × 24 mm<br /><span>{evidenceLabel(result)}.{result.input.cyclesPerMmRange[0] !== result.input.cyclesPerMmRange[1] ? " Range spans RGB layers." : ""}</span><br /><span class="mp-assumption">Ballpark 35mm estimate using 2× Nyquist sampling on published MTF curves—your lens, developer, and scanner will affect real-world sharpness.</span></p>{/if}
   <a href={`/research/films/${filmId}`}>Full research →</a>
   <a href={`/research?view=resolution&film1=${filmId}`}>Explore resolution →</a>
 </section>

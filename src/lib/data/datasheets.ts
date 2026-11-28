@@ -336,7 +336,7 @@ export const filmDatasheets: Record<string, FilmDatasheet> = {
     official: true,
     documentKind: "technical-data",
     sourceUrl: "https://www.harmanphoto.co.uk/amfile/file/download/file/1968/product/2208/",
-    notes: "Manufacturer-linked July 2025 Phoenix II sheet; distinct from original Phoenix. No numeric resolving-power or MTF specification located.",
+    notes: "Manufacturer-linked July 2025 Phoenix II sheet; kept separate from original Phoenix. No MTF or resolving-power figure in the PDF.",
   },
   harman_red_125: {
     filmId: "harman_red_125",
@@ -385,7 +385,7 @@ export const filmDatasheets: Record<string, FilmDatasheet> = {
     publicationCode: "AS-2652",
     fileSizeBytes: 268593,
     official: true,
-    notes: "Flic Film explicitly identifies Elektra as respoolled KODAK Aerocolor IV on its current catalog page. This historical Kodak aerial sheet is base-stock guidance, not an independent Elektra performance measurement.",
+    notes: "Flic Film explicitly lists Elektra as respooled Kodak Aerocolor IV. This historical aerial sheet is a base-film reference, not a test of Flic's retail roll.",
     documentKind: "underlying-stock-reference",
     sourceUrl: "https://www.kodak.com/content/pdfs/amc/KODAK-AEROCOLOR-IV-Negative-Film-2460-datasheet-en.pdf",
   },
@@ -412,7 +412,7 @@ export const filmDatasheets: Record<string, FilmDatasheet> = {
     official: true,
     documentKind: "historical-manufacturer-sheet",
     sourceUrl: "https://analogfilm.space/assets/kodak-proimage-100.n3IH3y40.pdf",
-    notes: "Manufacturer-authored July 1997 sheet retrieved from a third-party archive. Historical guidance; does not prove the present coating is unchanged. No MTF or numeric resolving-power specification located.",
+    notes: "Archived July 1997 Kodak datasheet (via third-party mirror). Useful historical reference, though it doesn't prove the current coating is unchanged and includes no MTF or resolving-power data.",
     publicationCode: "E-4L",
   },
   lomography_color_100: {
@@ -425,7 +425,7 @@ export const filmDatasheets: Record<string, FilmDatasheet> = {
     official: true,
     documentKind: "product-guide",
     sourceUrl: "https://cdn.downloads.lomography.com/downloads/color-negative-100-film-guide.pdf",
-    notes: "Manufacturer exposure and processing guide; not a quantitative resolution specification.",
+    notes: "Manufacturer exposure and processing guide; doesn't include MTF or resolution data.",
   },
   lomography_color_800: {
     filmId: "lomography_color_800",
@@ -437,7 +437,7 @@ export const filmDatasheets: Record<string, FilmDatasheet> = {
     official: true,
     documentKind: "product-guide",
     sourceUrl: "https://cdn.downloads.lomography.com/downloads/color-negative-800-film-guide.pdf",
-    notes: "Manufacturer exposure and processing guide; not a quantitative resolution specification.",
+    notes: "Manufacturer exposure and processing guide; doesn't include MTF or resolution data.",
   },
   lomochrome_metropolis: {
     filmId: "lomochrome_metropolis",
@@ -449,7 +449,7 @@ export const filmDatasheets: Record<string, FilmDatasheet> = {
     official: true,
     documentKind: "product-guide",
     sourceUrl: "https://cdn.downloads.lomography.com/downloads/lomochrome-metropolis-film-guide.pdf",
-    notes: "Manufacturer family guide; no quantitative resolution specification or coating-generation equivalence established.",
+    notes: "Manufacturer family guide; doesn't include MTF curves or confirm specific coating editions.",
   },
   lomochrome_purple: {
     filmId: "lomochrome_purple",
@@ -473,7 +473,7 @@ export const filmDatasheets: Record<string, FilmDatasheet> = {
     official: true,
     documentKind: "product-guide",
     sourceUrl: "https://cdn.downloads.lomography.com/downloads/turquoise-film-guide.pdf",
-    notes: "Manufacturer exposure and processing guide; no quantitative resolution specification located.",
+    notes: "Manufacturer exposure and processing guide; no MTF or resolving-power data included.",
   },
   ilfochrome_100: {
     filmId: "ilfochrome_100",
@@ -498,7 +498,7 @@ export const filmDatasheets: Record<string, FilmDatasheet> = {
     official: true,
     documentKind: "technical-data",
     sourceUrl: "https://ilfocolor.com/wp-content/uploads/2024/09/datasheet_ILFORD_VintageTone400_V2.pdf",
-    notes: "Exact 10 September 2024 V2 manufacturer sheet downloaded through the browser and visually/content verified. It has a density/log-exposure characteristic curve, not spatial MTF or a resolving-power value.",
+    notes: "Official Sept 10, 2024 V2 datasheet from ILFORD. Includes a density curve, though no MTF or resolving-power numbers.",
     revision: "10 September 2024 V2",
   },
   santacolor_100: {
@@ -523,7 +523,7 @@ export const filmDatasheets: Record<string, FilmDatasheet> = {
     official: true,
     documentKind: "family-guide",
     sourceUrl: "https://www.candidocollective.com/s/Candido-800-Reserve-C-41-Technical-Data-Sheet.pdf",
-    notes: "Current Candido 800 Reserve C-41 technical sheet, with a separate ECN-2 sheet in supplemental downloads. Current-version reference: same coating generation as the earlier tested Candido 800T is unconfirmed. No spatial MTF or resolving-power value appears in either sheet.",
+    notes: "Current Candido 800 Reserve C-41 datasheet (with an ECN-2 sheet in supplemental downloads). Applies to current Reserve rolls—it doesn't confirm whether the earlier tested Candido 800T used the same version, and neither sheet includes MTF numbers.",
   },
 };
 

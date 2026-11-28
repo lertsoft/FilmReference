@@ -26,19 +26,19 @@ export function breadcrumbSchema(origin: string, items: Breadcrumb[]) {
 export const filmFaqs = [
 	{
 		question: 'How do I compare film stocks?',
-		answer: 'Select up to three films on the comparison page to see their specifications and available color research. Use the research library to find technical sheets, check stock relationships, or compare resolution at the same frame size and test criterion.'
+		answer: 'Pick up to three films on the comparison page to view their specs, datasheets, and color notes side by side. Head to the Research tab when you want to read the original PDFs, check which films share a base emulsion, or compare resolution at different frame sizes.'
 	},
 	{
 		question: 'Does a film stock have one fixed color palette?',
-		answer: 'Exposure, lighting, development and scanning all affect color. The observations here describe a particular source and workflow. They do not predict the exact colors of your photographs.'
+		answer: 'Not really—lighting, exposure, lab chemistry, and how a negative is scanned and inverted all change the final colors. The notes here show how a stock behaved in a specific test or datasheet, not a rigid rule for every roll you shoot.'
 	},
 	{
 		question: 'Can film resolution be converted to megapixels?',
-		answer: 'A published spatial frequency can be converted to an ideal two-sample equivalent for a chosen frame size. The result depends on the test contrast and development conditions. It is not a measured digital-camera rating; ISO and grain alone cannot supply the calculation.'
+		answer: 'Sort of, as a ballpark figure. If a manufacturer publishes an MTF or resolving-power number in cycles/mm, you can convert it to an ideal 2× Nyquist pixel equivalent for a given frame size. That number depends heavily on target contrast and developer—and ISO or visible grain alone cannot give you a megapixel figure.'
 	},
 	{
 		question: 'Why do some films have no datasheet or resolution value?',
-		answer: 'The reviewed sources did not establish a matching document or usable resolution input for every film. Missing values remain unavailable. Related-stock documents are labeled separately because they do not establish the retail film’s performance.'
+		answer: 'Many smaller brands and rebadged films don’t publish full technical sheets or MTF curves. Rather than guessing, we leave those fields blank and keep base-film datasheets clearly labeled so they aren’t confused with an independent test of the retail roll.'
 	}
 ];
 

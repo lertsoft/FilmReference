@@ -24,10 +24,10 @@ export interface FilmAssumptionProfile {
 }
 
 const PARVEC_LIMITATION =
-  "PARVEC has not published raw SpyderCHECKR 24 per-patch coordinates or its aggregate formula; scanner inversion and lab chemistry can alter hue positions.";
+  "PARVEC hasn't published raw SpyderCHECKR 24 patch numbers or its exact summary formula; scanner inversion and lab chemistry can also shift colors.";
 
 const QUALITATIVE_UNKNOWN =
-  "Not tested in PARVEC Part 1; no densitometric or SpyderCHECKR 24 per-hue measurement table is available here.";
+  "Not tested in PARVEC Part 1, and no per-color lab measurements are available yet.";
 
 export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
   // --- 14 PARVEC Part 1 Films (Uncalibrated Visual Transcriptions from Archived Video Frames) ---
@@ -36,7 +36,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription measured from PARVEC frame 1412s, normalized to the white vectorscope ring and anchored near PARVEC's reported +7.15% increase.",
     notes: "Above-reference warmth with elevated yellow, green, cyan, and magenta extension relative to neutral reference vectors.",
@@ -56,7 +56,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 1459s showing elevated cyan, yellow, and magenta with slightly restrained green relative to UltraMax.",
     notes: "PARVEC notes greens shift yellowward and overall vector spread is within ~8.2% Mean Absolute Difference (sign unresolved).",
@@ -75,7 +75,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 964s showing elevated yellow and cyan with lower magenta extension.",
     notes: "Warm consumer palette with strong cyan/yellow separation and subdued pink/magenta vector tips.",
@@ -94,7 +94,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from the left scope of PARVEC side-by-side frame 1080s, showing slightly shorter green, cyan, and magenta vectors than ColorPlus 200.",
     notes: "Current US-market Fujifilm 200 sits near reference length on blue/yellow with restrained red, green, cyan, and magenta.",
@@ -113,7 +113,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 1042s showing elevated cyan and yellow rays with markedly pulled-back magenta (~0.6x).",
     notes: "Pronounced cyan and warm yellow vector reach alongside heavily restrained magenta/violet saturation in the Part 1 frame.",
@@ -132,7 +132,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 708s ('1 Hundred Film'), showing elevated red, green, cyan, and strong magenta vectors.",
     notes: "Vibrant boutique film in PARVEC Part 1 with extended cool-green/cyan/magenta reach and muted yellow.",
@@ -151,7 +151,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 567s showing strong cyan/blue/yellow reach alongside compressed green and short magenta (~0.6x).",
     notes: "Balanced daylight rendering with strong cyan vector extension and visibly short pink/magenta ray around 335°.",
@@ -170,7 +170,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 891s showing balanced near-reference vectors across all six hue families.",
     notes: "Restrained commercial skin-tone palette hugging 0.9x–1.0x reference vector length.",
@@ -189,7 +189,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 645s aligning with PARVEC's statement that Ektar evenly desaturates several hues, notably greens and cyans, while preserving red/blue balance.",
     notes: "Contrary to consumer expectations, PARVEC Part 1 notes balanced-to-desaturated chart vectors on Ektar 100 rather than inflated consumer chroma.",
@@ -208,7 +208,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 1624s (titled 'Candido 800T') showing active red/yellow/cyan vectors with pulled-back green and magenta.",
     notes: "Tested under PARVEC's standardized tungsten/C-41 workflow; #10 chart slot displays both Candido 800T and CineStill 800T.",
@@ -227,7 +227,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 1220s showing extreme red/green/cyan extensions paired with collapsed magenta (~0.2x) and muted deep blue (~0.7x), consistent with -16% overall difference.",
     notes: "First-generation Phoenix collapses violet/magenta vectors near center while rotating reds toward orange/yellow and blues toward cyan.",
@@ -246,7 +246,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 1328s aligning with the reported -18% overall saturation drop: muted warm/green/cyan vectors with only deep blue reaching full reference scale.",
     notes: "PARVEC explicitly notes restrained saturation across most hues ('only blue stands out') in Part 1.",
@@ -262,7 +262,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 1560s reflecting the -21% reported saturation drop: restrained red, yellow, green, and magenta paired with active cyan/blue vectors.",
     notes: "Lowest overall saturation score reported in PARVEC Part 1 (-21%), driven by muted warm and green channels.",
@@ -278,7 +278,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "parvec-visual-transcription",
     confidence: "uncalibrated-visual-transcription",
     sourceId: "parvec-part-1",
-    label: "PARVEC Visual Transcription",
+    label: "PARVEC Video Reading",
     summary:
       "6-sector radial transcription from PARVEC frame 859s showing broadly subdued vectors (0.7x–0.9x except blue at 1.0x); excluded from Part 1 numerical ranking.",
     notes: "Subdued vectors reflect a tested roll that PARVEC explicitly excluded ('-') from its final ranking due to exposure/development issues.",
@@ -299,7 +299,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-portra-800",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis shape inferred from Kodak E4040 datasheet positioning (warm skin reproduction, slightly richer color than Portra 400).",
     notes: "Warm skin-tone preservation with restrained cool saturation; characteristic Portra curve.",
     assumptions: [
@@ -314,7 +314,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "fujifilm-400",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis estimate inferred from the local Fujifilm 400 technical data sheet.",
     notes: "Consumer daylight negative film balanced for lively green, yellow, and neutral-to-cool blues.",
     assumptions: [
@@ -329,7 +329,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "harman-phoenix-ii",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis estimate inferred from HARMAN's Phoenix II technical datasheet notes on improved green/blue separation vs. Gen 1.",
     notes: "Second-generation HARMAN emulsion with improved green separation and punchy warm primaries relative to Gen 1 Phoenix.",
     assumptions: [
@@ -344,7 +344,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "harman-red-125",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative redscale 6-axis profile inferred from HARMAN Red 125 datasheet layer order and exposure guidance.",
     notes: "Creative redscale emulsion; heavy red/orange/amber saturation with suppressed cool wavelengths.",
     assumptions: [
@@ -359,7 +359,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "harman-switch-azure",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative false-color 6-axis estimate inferred from HARMAN Switch Azure 125 technical datasheet.",
     notes: "Creative false-color negative film with strong cool-axis cyan/blue response and shifted warm channels.",
     assumptions: [
@@ -374,7 +374,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-ektachrome-e100",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis shape inferred from Kodak E100 E-4000 datasheet (neutral tone scale with moderately enhanced cool/primary chroma).",
     notes: "Professional E-6 reversal; clean neutral scale with rich blues and saturated primaries.",
     assumptions: [
@@ -388,7 +388,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "fujifilm-reversal",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative neutral reference shape inferred from Fujifilm AF3-036E Provia 100F datasheet.",
     notes: "Medium-saturation professional reversal benchmark with balanced reproduction across hues and cool-clean highlights.",
     assumptions: [
@@ -402,7 +402,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "fujifilm-velvia-50",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative high-saturation reversal profile inferred from Fujifilm AF3-960E Velvia 50 datasheet.",
     notes: "High-saturation daylight reversal film with intense greens, magentas, reds, and deep blues.",
     assumptions: [
@@ -416,7 +416,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "fujifilm-velvia-100",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative high-saturation reversal profile inferred from Fujifilm AF3-147E Velvia 100 datasheet.",
     notes: "High-saturation daylight reversal film with pronounced magenta/red and green vibrancy.",
     assumptions: [
@@ -430,7 +430,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "lomo-color-100",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis estimate inferred from Lomography's Color Negative 100 product information sheet.",
     notes: "Fine-grain daylight color negative positioned for rich primary saturation.",
     assumptions: [
@@ -444,7 +444,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "lomo-color-800",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis estimate inferred from Lomography's Color Negative 800 product information sheet.",
     notes: "High-speed color negative marketed for punchy warm and everyday low-light color.",
     assumptions: [
@@ -458,7 +458,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "lomography-lomochrome",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative muted 6-axis estimate inferred from Lomography's LomoChrome Metropolis guide PDF.",
     notes: "Creative muted palette with reduced chroma across all channels and pronounced contrast.",
     assumptions: [
@@ -472,7 +472,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "lomography-lomochrome",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative color-shift 6-axis estimate inferred from Lomography's LomoChrome family guide PDF.",
     notes: "False-color emulsion shifting green wavelengths dramatically toward violet/magenta.",
     assumptions: [
@@ -487,7 +487,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "lomography-lomochrome",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative color-shift 6-axis estimate inferred from Lomography's LomoChrome Turquoise guide PDF.",
     notes: "Creative color-shifting emulsion swinging warm tones into cyan/turquoise while blues turn warm.",
     assumptions: [
@@ -502,7 +502,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "wolfen-nc400",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative muted 6-axis estimate inferred from Filmotec's WOLFEN NC400 technical datasheet.",
     notes: "Filmotec Agfa-heritage color negative with muted greens and understated vintage palette.",
     assumptions: [
@@ -516,7 +516,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "wolfen-nc500",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative muted 6-axis estimate inferred from Filmotec's WOLFEN NC500 datasheet (rated ISO 400).",
     notes: "Low-saturation vintage aesthetic with muted greens and earthy warm balance; manufacturer specifies ISO 400/27°.",
     assumptions: [
@@ -530,7 +530,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "ilfocolor-catalog",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis estimate inferred from the ILFOCOLOR Vintage Tone 400 Plus datasheet.",
     notes: "Vintage-toned ISO 400 negative positioned for warm yellow lean and soft pastel separation.",
     assumptions: [
@@ -544,7 +544,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-vision3",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 1.0x reference cinema baseline inferred from Kodak VISION3 50D (5203/7203) ECN-2 documentation.",
     notes: "Daylight-balanced motion-picture negative engineered for neutral gradable color and fine grain.",
     assumptions: [
@@ -559,7 +559,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-vision3",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative tungsten-balance 6-axis estimate inferred from Kodak VISION3 200T (5213/7213) datasheet.",
     notes: "3200K tungsten motion-picture negative showing cool cyan/blue emphasis if evaluated un-filtered in daylight.",
     assumptions: [
@@ -573,7 +573,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-vision3",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative daylight cinema baseline inferred from Kodak VISION3 250D (5207/7207) datasheet.",
     notes: "Daylight motion-picture negative engineered for gradable color and wide exposure latitude.",
     assumptions: [
@@ -587,7 +587,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-vision3",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative high-speed tungsten 6-axis estimate inferred from Kodak VISION3 500T (5219/7219) datasheet.",
     notes: "3200K tungsten cinema stock showing elevated cool cyan/blue response under uncorrected daylight.",
     assumptions: [
@@ -601,7 +601,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-aerocolor-iv",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis estimate inferred from Kodak AEROCOLOR IV 2460 (AS-2652) aerial technical datasheet.",
     notes: "Clear-base aerial reconnaissance emulsion with high contrast and saturated warm sensitivity under ground C-41 scans.",
     assumptions: [
@@ -615,7 +615,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-verita-200d",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative neutral 1.0x baseline inferred from Kodak VERITA 200D (5206/7206) technical datasheet.",
     notes: "Daylight motion-picture negative formulated for clean digital scanning and balanced color separation.",
     assumptions: [
@@ -629,7 +629,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-ektachrome-100d",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative daylight reversal 6-axis estimate inferred from Kodak EKTACHROME 100D (5294/7294) datasheet.",
     notes: "Daylight color reversal motion-picture film; crisp whites and rich cyan/blue/magenta response.",
     assumptions: [
@@ -643,7 +643,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "fuji-c200-sheet",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis estimate inferred from Fujifilm's historical AF3-207E Fujicolor C200 datasheet.",
     notes: "Discontinued Japanese Fujicolor C200 formulation known for cool-leaning foliage greens and crisp daylight balance.",
     assumptions: [
@@ -657,7 +657,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "fuji-superia-sheet",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis estimate inferred from Fujifilm's historical AF3-155E Superia X-TRA 400 (4th color layer) datasheet.",
     notes: "Discontinued 4-color-layer emulsion known for vibrant greens and cyan mixed-light correction.",
     assumptions: [
@@ -671,7 +671,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "datasheet-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "fuji-pro400h-sheet",
-    label: "Datasheet Qualitative Estimate",
+    label: "Datasheet Estimate",
     summary: "Qualitative 6-axis estimate inferred from Fujifilm's historical AF3-173E PRO 400H datasheet.",
     notes: "Discontinued 4th-color-layer professional film noted for pastel tonalities and clean cyan/green separation.",
     assumptions: [
@@ -687,7 +687,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "base-stock-analogy-estimate",
     confidence: "qualitative-estimate",
     sourceId: "ilfochrome-100",
-    label: "Base-Stock Analogy Estimate",
+    label: "Base-Film Estimate",
     summary: "Qualitative shape transferred by documented Eastman 5294 base identity; no separate ILFOCHROME colorimetric measurement exists.",
     notes: "ILFORD ILFOCOLOR identifies ILFOCHROME 100 as respooled Eastman 5294 (Ektachrome 100D).",
     assumptions: [
@@ -702,7 +702,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "base-stock-analogy-estimate",
     confidence: "qualitative-estimate",
     sourceId: "flic-film-catalog",
-    label: "Base-Stock Analogy Estimate",
+    label: "Base-Film Estimate",
     summary: "Qualitative shape transferred by documented Kodak Aerocolor IV 2460 base identity under C-41 still-film use.",
     notes: "Flic Film identifies Elektra 100 as respooled Kodak Aerocolor IV 2460.",
     assumptions: [
@@ -719,7 +719,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "cinestill-400d",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial profile based on CineStill 400Dynamic's manufacturer product page; no technical datasheet PDF is available.",
     notes: "Daylight-balanced C-41 color negative film with balanced warm tones; not assumed identical to Vision3 250D without testing.",
     assumptions: [
@@ -734,7 +734,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "cinestill-800t",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative tungsten-balance editorial estimate; PARVEC's Candido 800T results are NOT transferred here.",
     notes: "Tungsten-balanced C-41 film known for cool daylight bias and halation; kept strictly independent from Candido 800T.",
     assumptions: [
@@ -749,7 +749,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "lomo-classicolor",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from Lomography's Classicolor 200 product page; no downloadable datasheet PDF exists.",
     notes: "2025-formula handcrafted LomoChrome emulsion marketed for natural skin tones and subtle warmth.",
     assumptions: [
@@ -763,7 +763,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "adox-color-mission",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from ADOX's product page; ADOX publishes no PDF technical datasheet for Color Mission 200.",
     notes: "Vibrant small-batch emulsion with lively primaries.",
     assumptions: [
@@ -777,7 +777,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "ilfocolor-catalog",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from ILFOCOLOR catalog descriptions; only Vintage Tone 400 Plus has a published datasheet.",
     notes: "Consumer ISO 400 film marketed for vivid color and moderate contrast.",
     assumptions: [
@@ -791,7 +791,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-ektacolor-160",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from Kodak Alaris regional product listing; no downloadable Ektacolor Pro 160 datasheet exists.",
     notes: "Portrait negative listing modeled qualitatively as neutral-to-restrained skin-tone rendering.",
     assumptions: [
@@ -805,7 +805,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-ektacolor-400",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from Kodak Alaris regional product listing; no downloadable Ektacolor Pro 400 datasheet exists.",
     notes: "Professional 400-speed portrait negative listing.",
     assumptions: [
@@ -819,7 +819,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-ektacolor-800",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from Kodak Alaris regional product listing; no downloadable Ektacolor Pro 800 datasheet exists.",
     notes: "High-speed portrait negative listing.",
     assumptions: [
@@ -833,7 +833,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-kodacolor-100",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from Kodak product page; no public Kodacolor 100 datasheet PDF has been released.",
     notes: "Direct-market consumer daylight negative positioned for classic warm Kodak color.",
     assumptions: [
@@ -847,7 +847,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "kodak-kodacolor-200",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from Kodak product page; no public Kodacolor 200 datasheet PDF has been released.",
     notes: "Direct-market consumer daylight negative positioned for warm everyday color.",
     assumptions: [
@@ -861,7 +861,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "lomo-sunkissed",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from Lomography product page; distinct edition whose PARVEC values are not copied from Color '92.",
     notes: "Warm-shifted edition of Color '92 marketed for golden highlights and amber tones.",
     assumptions: [
@@ -876,7 +876,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "flic-film-catalog",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative E-6 slide editorial estimate; live Flic Film catalog does not confirm an underlying base emulsion or publish a datasheet.",
     notes: "Flic Film E-6 reversal stock; no verified base-stock identification or PDF datasheet is available.",
     assumptions: [
@@ -890,7 +890,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "flic-film-catalog",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from Flic Film's catalog listing; no downloadable PDF datasheet exists.",
     notes: "Consumer ISO 400 color negative stock marketed for warm everyday saturation.",
     assumptions: [
@@ -904,7 +904,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "flic-film-catalog",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate from Flic Film's catalog listing; no downloadable PDF datasheet exists.",
     notes: "18-exposure ISO 400 daylight color negative stock.",
     assumptions: [
@@ -918,7 +918,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "flic-film-catalog",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate reflecting Flic Film's pre-exposed/effect film description; behavior varies roll to roll.",
     notes: "Experimental effect color negative film producing strong magenta/red/blue shifts.",
     assumptions: [
@@ -932,7 +932,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "santacolor-100",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative editorial estimate inferred from SantaColor 100 distributor guidance (clear-base C-41); does not assume unconfirmed Aerocolor IV 2460.",
     notes: "Clear-base aerial-derived ISO 100 C-41 negative; distributor guide documents format/handling without spectrophotometric color data.",
     assumptions: [
@@ -947,7 +947,7 @@ export const assumptionProfiles: Record<string, FilmAssumptionProfile> = {
     basis: "editorial-qualitative-estimate",
     confidence: "qualitative-estimate",
     sourceId: "reto-amber-640t",
-    label: "Editorial Qualitative Estimate",
+    label: "Editorial Estimate",
     summary: "Qualitative tungsten-balance editorial estimate from RETO Amber T640 AHU listing; no technical PDF datasheet is published.",
     notes: "Tungsten-balanced AHU stock rated at EI 640 (C-41) or EI 500 (ECN-2); cool cyan/blue emphasis in daylight.",
     assumptions: [

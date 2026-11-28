@@ -246,21 +246,20 @@
         </svg>
       </div>
       <div class="notice-content">
-        <strong>No source overlay available</strong>
+        <strong>No video vectorscope overlay</strong>
         <p>
-          None of the selected films have a transcribed source overlay.
-          The 14 PARVEC study films have approximate visual transcriptions from the video; these are uncalibrated and not used for calculations.
+          None of the films you picked were in PARVEC's Part 1 video test, so there isn't a vectorscope frame to trace here.
         </p>
         <div class="notice-tips">
-          Tip: Switch to the <strong>Profile estimates</strong> tab to view clearly labeled qualitative assumptions, or select a PARVEC film (e.g. CineStill 50D, Kodak Gold 200, Portra 400).
+          Tip: Switch to <strong>Estimated profiles</strong> above to see our datasheet-based estimates, or pick a PARVEC film (like CineStill 50D, Kodak Gold 200, or Portra 400).
         </div>
       </div>
     </div>
   {:else if overlayFilms.length > 0 && withoutOverlayFilms.length > 0}
     <div class="vectorscope-notice subtle">
       <p>
-        Plotting uncalibrated PARVEC visual transcriptions for <strong>{overlayFilms.map((f) => f.name).join(", ")}</strong>.
-        {withoutOverlayFilms.map((f) => f.name).join(", ")} {withoutOverlayFilms.length === 1 ? "has" : "have"} no video vectorscope evidence (open Profile estimates to inspect labeled qualitative assumptions).
+        Showing PARVEC video readings for <strong>{overlayFilms.map((f) => f.name).join(", ")}</strong>.
+        {withoutOverlayFilms.map((f) => f.name).join(", ")} {withoutOverlayFilms.length === 1 ? "wasn't" : "weren't"} in the video (switch to Estimated profiles to view our ballpark shape).
       </p>
     </div>
   {/if}
@@ -300,7 +299,7 @@
   {/if}
 
   <div class="geometry-note">
-    <strong>Assumptions &amp; Limitations:</strong> Plotted shapes are uncalibrated 60° radial visual transcriptions of archived PARVEC Part 1 vectorscope frames anchored against UltraMax 400 (+7.15%) and Portra 400 (-18%). Hue-angle rotation (such as Harman Phoenix's red-to-orange and blue-to-cyan shifts) cannot be shown on fixed radial spokes, and raw SpyderCHECKR 24 patch tables remain unpublished.
+    <strong>Keep in mind:</strong> These shapes are read visually from PARVEC's Part 1 vectorscope frames, anchored to UltraMax 400 (+7.15%) and Portra 400 (-18%). Fixed spokes show saturation strength rather than hue shifts (like Phoenix's reds leaning orange), and raw patch spreadsheets haven't been published yet.
   </div>
 </div>
 

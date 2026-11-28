@@ -191,7 +191,7 @@
 
   <footer class="chart-footer">
     <div class="scientific-note">
-      <strong>Scientific Integrity Note:</strong> Relative saturation change is defined as <code>100 * (S_film / S_ref - 1)</code>. Films reporting negative deltas (like Portra 400 at -18%) rendered less saturated than the digital baseline. Unsigned values (ColorPlus and Lomography 400) reflect narration differences whose algebraic sign is ambiguous in the ranking graphic.
+      <strong>How to read these numbers:</strong> Relative saturation change is <code>100 * (S_film / S_ref - 1)</code>. Negative scores (like Portra 400 at -18%) mean the film rendered less saturated than the digital baseline. ColorPlus and Lomography 400 are marked "sign unresolved" because the video's narration and ranking graphic don't clarify + vs. -.
     </div>
   </footer>
 </div>

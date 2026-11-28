@@ -19,6 +19,8 @@
   } from "$lib/data/filmResearch";
   import { getFilmDocumentation, getSupplementalDocuments } from "$lib/data/datasheetAudit";
   import FilmFamilyExplorer from "$lib/components/FilmFamilyExplorer.svelte";
+  import { openFeedback } from "$lib/feedback.svelte";
+  import { t } from "$lib/i18n";
   import "$lib/components/research.css";
 
   let { data }: { data: { filmId: string } } = $props();
@@ -34,7 +36,7 @@
   const documentation = $derived(getFilmDocumentation(film.id));
 </script>
 
-<SeoHead title={`${film.name} Datasheets & Resolution | Film Color Reference`} description={`Find ${film.name} technical datasheets, ${film.process} processing details, stock relationships and resolution research, with sources and documented gaps.`} />
+<SeoHead title={`${film.name} Datasheets & Resolution | Film Color Reference`} description={`Find ${film.name} technical datasheets, ${film.process} processing details, base film links, and resolution estimates.`} />
 
 <div class="research-workbench">
   <div class="detail-header">
@@ -43,15 +45,15 @@
         <line x1="19" y1="12" x2="5" y2="12" />
         <polyline points="12 19 5 12 12 5" />
       </svg>
-      <span>All researched films</span>
+      <span>Back to all films</span>
     </a>
-    <span class="detail-badge">{film.scope === "catalog" ? "Catalog Film" : "Research Supplement"}</span>
+    <span class="detail-badge">{film.scope === "catalog" ? "Color catalog" : "Reference film"}</span>
   </div>
 
   <main id="main-content">
     <section class="research-detail-intro">
       <p class="kicker">
-        {film.manufacturer} • {film.process} • CHECKED {researchDate}
+        {film.manufacturer} • {film.process} • UPDATED {researchDate}
       </p>
       <h1>{film.name}</h1>
       <p>{film.description}</p>
@@ -61,24 +63,24 @@
           <dd>{film.process}</dd>
         </div>
         <div>
-          <dt>Catalog formats</dt>
-          <dd>{film.formats.length ? film.formats.join(", ") : "Not asserted for this supplement"}</dd>
+          <dt>Formats</dt>
+          <dd>{film.formats.length ? film.formats.join(", ") : "Varies / not listed for this reference"}</dd>
         </div>
         <div>
-          <dt>Generation</dt>
-          <dd>{film.generation ?? "Not established in this record"}</dd>
+          <dt>Version / edition</dt>
+          <dd>{film.generation ?? "Standard / not specified"}</dd>
         </div>
       </dl>
     </section>
 
     <dl class="detail-statuses">
       <div>
-        <dt>DOCUMENTS</dt>
+        <dt>DATASHEET</dt>
         <dd>{documentationSummary(film.id)}</dd>
       </div>
       <div>
-        <dt>STOCK RELATIONSHIP</dt>
-        <dd>{relation?.label ?? "No relationship recorded"}</dd>
+        <dt>BASE FILM</dt>
+        <dd>{relation?.label ?? "None recorded"}</dd>
       </div>
       <div>
         <dt>RESOLUTION</dt>
@@ -87,18 +89,18 @@
     </dl>
 
     <nav class="detail-nav" aria-label="Film research sections">
-      <a href="#documents">Documents &amp; PDFs</a>
-      <a href="#relationship">Stock lineage</a>
-      <a href="#resolution">Resolution equivalent</a>
-      <a href="#sources">Sources &amp; audit</a>
-      <a href={`/research?view=resolution&film1=${film.id}`}>Open playground →</a>
+      <a href="#documents">Datasheets</a>
+      <a href="#relationship">Film family</a>
+      <a href="#resolution">Resolution</a>
+      <a href="#sources">Sources</a>
+      <a href={`/research?view=resolution&film1=${film.id}`}>Compare resolution →</a>
     </nav>
 
     <section id="documents">
       <div class="section-heading">
         <div>
-          <p class="kicker">DOCUMENTS &amp; EDITIONS</p>
-          <h2>Original Technical Sheets</h2>
+          <p class="kicker">DATASHEETS &amp; GUIDES</p>
+          <h2>Technical sheets</h2>
         </div>
       </div>
       {#if documentation}
@@ -110,12 +112,12 @@
           <h3>{doc.title}</h3>
           {#if getDocumentCapability(doc.id)}
             <p>
-              <strong>Resolution content:</strong>
+              <strong>Resolution data in PDF:</strong>
               {getDocumentCapability(doc.id)!.calculationCapability.replaceAll("-", " ")}. {getDocumentCapability(doc.id)!.reviewNotes}
             </p>
           {/if}
           <p>
-            {doc.publisher} · Checked {doc.verifiedAt}. {doc.hosting === "manufacturer" ? "Manufacturer-hosted." : `Hosting: ${doc.hosting}.`}
+            {doc.publisher} · Last checked {doc.verifiedAt}. {doc.hosting === "manufacturer" ? "Official manufacturer PDF." : `Source: ${doc.hosting}.`}
           </p>
           <div class="document-actions">
             {#if publicDocumentPath(doc.repositoryPath)}
@@ -125,23 +127,23 @@
             <a href={doc.sourceUrl} target="_blank" rel="noreferrer">Original source ↗</a>
           </div>
           <details>
-            <summary>Document identity &amp; checksum</summary>
-            <p>The title retains the document edition where identified. Research check dates are not publication dates. Consult the PDF for printed revision and process conditions.</p>
+            <summary>File details &amp; checksum</summary>
+            <p>Dates shown here reflect when we last checked the link, not when the PDF was originally published. Check the PDF itself for revision dates and lab conditions.</p>
             <p class="fine">SHA-256: {doc.sha256}</p>
           </details>
         </article>
       {:else}
-        <p class="empty-message">A matching downloadable PDF was not located in the reviewed sources. Available product-page evidence is listed below.</p>
+        <p class="empty-message">We haven't found an official downloadable PDF for this film yet. The manufacturer pages we checked are listed under Sources below.</p>
       {/each}
 
       {#if supplementalDocs.length}
-        <h3>Supplemental manufacturer guides</h3>
-        <p>Additional manufacturer guides hosted locally for scanning, remjet-free processing or format coverage for {film.name}.</p>
+        <h3>Extra manufacturer guides</h3>
+        <p>Additional manufacturer notes hosted locally covering scanning, remjet-free processing, or format details for {film.name}.</p>
         {#each supplementalDocs as doc}
           <article class="document-card">
             <p class="kicker">{doc.kind.replaceAll("-", " ")} • {doc.pageCount} PAGES</p>
             <h3>{doc.title}</h3>
-            <p>{doc.publisher} · Checked {doc.verifiedAt}.</p>
+            <p>{doc.publisher} · Last checked {doc.verifiedAt}.</p>
             <div class="document-actions">
               {#if publicDocumentPath(doc.repositoryPath)}
                 <a href={publicDocumentPath(doc.repositoryPath)} target="_blank" rel="noreferrer">View PDF ↗</a>
@@ -150,7 +152,7 @@
               <a href={doc.sourceUrl} target="_blank" rel="noreferrer">Original source ↗</a>
             </div>
             <details>
-              <summary>Document identity &amp; checksum</summary>
+              <summary>File details &amp; checksum</summary>
               <p class="fine">SHA-256: {doc.sha256}</p>
             </details>
           </article>
@@ -158,15 +160,15 @@
       {/if}
 
       {#if candidates.length}
-        <h3>Related stock references</h3>
-        <p>These describe the named base or candidate stock. They are not a matching technical sheet for {film.name}.</p>
+        <h3>Related base-film sheets</h3>
+        <p>These sheets are for the confirmed or suspected parent stock—they aren't a direct datasheet for {film.name}.</p>
         {#each candidates as doc}
           <article class="document-card">
-            <span class="pill">{relation?.established ? "Base-stock reference" : "Candidate reference"}</span>
+            <span class="pill">{relation?.established ? "Confirmed base film" : "Suspected base film"}</span>
             <h3>{doc.title}</h3>
             {#if getDocumentCapability(doc.id)}
               <p>
-                <strong>Resolution content:</strong>
+                <strong>Resolution data in PDF:</strong>
                 {getDocumentCapability(doc.id)!.calculationCapability.replaceAll("-", " ")}. {getDocumentCapability(doc.id)!.reviewNotes}
               </p>
             {/if}
@@ -186,8 +188,8 @@
     <section id="relationship">
       <div class="section-heading">
         <div>
-          <p class="kicker">STOCK FAMILY &amp; ORIGIN</p>
-          <h2>Emulsion Lineage</h2>
+          <p class="kicker">FILM FAMILY</p>
+          <h2>Base film &amp; respools</h2>
         </div>
       </div>
       <FilmFamilyExplorer filmId={film.id} />
@@ -196,16 +198,16 @@
     <section id="resolution">
       <div class="section-heading">
         <div>
-          <p class="kicker">RESOLUTION ESTIMATES</p>
-          <h2>Spatial Frequency &amp; Equivalent MP</h2>
+          <p class="kicker">RESOLUTION</p>
+          <h2>Sharpness &amp; megapixel estimates</h2>
         </div>
         <a href={`/research?view=resolution&film1=${film.id}`}>Compare in playground →</a>
       </div>
-      <p>Results below use a 36 × 24 mm image area and ideal two-sample spatial sampling. Approximate graph readings retain their source process; a color-layer envelope is not an uncertainty interval.</p>
+      <p>Estimates below use a 35mm frame (36 × 24 mm) and ideal 2× Nyquist sampling. Numbers read off MTF graphs reflect the source film's original chemistry, and ranges span the red, green, and blue layers.</p>
       <div class="detail-inputs">
         {#each inputs as input}
           <article class="detail-input">
-            <span class="pill">{input.proxy ? "Base-stock estimate" : input.derivation === "manufacturer-published-number" ? "Manufacturer-published input" : "Approximate graph reading"}</span>
+            <span class="pill">{input.proxy ? "Base-film estimate" : input.derivation === "manufacturer-published-number" ? "Published figure" : "Read from MTF graph"}</span>
             <h3>{inputLabel(input)}</h3>
             <strong>~{formatRange(input.cyclesPerMmRange.map((r) => calculateSampling(r, 36, 24)!.megapixels))} MP</strong>
             <p>{formatRange(input.cyclesPerMmRange)} cycles/mm · 36 × 24 mm</p>
@@ -214,13 +216,13 @@
               <p>{input.proxyConditions}</p>
             {/if}
             <a href={sourcePageUrl(input)} target="_blank" rel="noreferrer">
-              {input.page ? `Inspect source page ${input.page}` : "Inspect specification page"} ↗
+              {input.page ? `Open source PDF (page ${input.page})` : "Open source page"} ↗
             </a>
             <details>
-              <summary>Calculation &amp; units</summary>
+              <summary>Math &amp; units</summary>
               <p>MP = 36 × 24 × (2 × R)² / 1,000,000</p>
               <p>Original unit: {input.originalUnit}. {input.unitInterpretation ?? "Spatial frequency from the labeled MTF axis."}</p>
-              <p>Derivation: {input.derivation.replaceAll("-", " ")}. Formal uncertainty is not established for digitized curves.</p>
+              <p>Method: {input.derivation.replaceAll("-", " ")}. Graph-digitized numbers are approximate.</p>
               {#if input.missingLayersReason}
                 <p>{input.missingLayersReason}</p>
               {/if}
@@ -228,16 +230,16 @@
           </article>
         {:else}
           <p class="empty-message">
-            No product-specific spatial-resolution input is established here. {relation?.targetIds.length
-              ? "You can explore a labeled base-stock scenario in the playground; it does not establish this retail film’s performance."
-              : "ISO, visible grain and sensitometric curves cannot fill this gap."}
+            We don't have resolution data for this film yet. {relation?.targetIds.length
+              ? "You can try a what-if comparison using the suspected base film in the playground, though it isn't a direct test of this retail roll."
+              : "ISO and grain size alone can't be converted into a resolution number."}
           </p>
         {/each}
       </div>
       {#if inputs.some((i) => i.evidenceFile)}
         <details>
-          <summary>Inspect annotated chart excerpts</summary>
-          <p>Audit excerpts show approximate threshold readings across several source films. Follow the source-page link for this film’s complete axes, process and legend.</p>
+          <summary>See annotated MTF chart readings</summary>
+          <p>These annotated excerpts show where we read the 50% and 10% thresholds on the manufacturer MTF graphs. Open the source PDF link above for the full original chart.</p>
           <img
             class="audit-image"
             src="/research-assets/mtf-chart-audit.webp"
@@ -259,26 +261,66 @@
     <section id="sources">
       <div class="section-heading">
         <div>
-          <p class="kicker">INSPECTABLE EVIDENCE</p>
-          <h2>Sources &amp; Audit Trail</h2>
+          <p class="kicker">REFERENCES</p>
+          <h2>Sources &amp; notes</h2>
         </div>
       </div>
       {#if relation?.nextEvidence}
-        <p><strong>Still needed:</strong> {relation.nextEvidence}</p>
+        <p><strong>What would confirm this:</strong> {relation.nextEvidence}</p>
       {/if}
       {#each references as source}
         <article class="research-source">
-          <p class="kicker">{source.type.replaceAll("-", " ")} • CHECKED {source.checkedAt}</p>
+          <p class="kicker">{source.type.replaceAll("-", " ")} • LAST CHECKED {source.checkedAt}</p>
           <h3><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a></h3>
           <p>{source.finding}</p>
         </article>
       {:else}
-        <p>No additional identity source recorded.</p>
+        <p>No extra sources listed.</p>
       {/each}
-      <p class="fine">Historical editions, coating revisions, development and retail batches retain their own scope. Research supplements do not change the main color-film catalog.</p>
+      <p class="fine">Older batches, coating updates, and different processing labs can change how any roll behaves.</p>
+
+      <div class="feedback-callout">
+        <p>Have a better datasheet for {film.name}, or spot something wrong here?</p>
+        <button
+          type="button"
+          class="feedback-callout-btn"
+          onclick={() =>
+            openFeedback({
+              topic: "fix",
+              contextLabel: film.name,
+              pagePath: `/research/films/${film.id}`,
+            })}
+        >
+          Suggest a fix for {film.name} →
+        </button>
+      </div>
     </section>
   </main>
 </div>
+
+<footer class="research-footer">
+  <p>
+    {#each $t.madeWith.split("<RONNY>") as part, i}
+      <span>{part}</span>
+      {#if i < $t.madeWith.split("<RONNY>").length - 1}
+        <a href="https://ron.nyc" target="_blank" rel="noopener noreferrer">Ronny</a>
+      {/if}
+    {/each}
+    <span class="footer-dot">•</span>
+    <button
+      type="button"
+      class="footer-feedback-btn"
+      onclick={() =>
+        openFeedback({
+          topic: "fix",
+          contextLabel: film.name,
+          pagePath: `/research/films/${film.id}`,
+        })}
+    >
+      {$t.feedbackButton}
+    </button>
+  </p>
+</footer>
 
 <style>
   .detail-header {

@@ -9,6 +9,7 @@
   import AttributionBanner from "$lib/components/AttributionBanner.svelte";
   import { globalSearchQuery } from "$lib/data/searchStore";
   import { t } from "$lib/i18n";
+  import { openFeedback } from "$lib/feedback.svelte";
 
   let { data } = $props();
   let selectedFilms: FilmStock[] = $state(
@@ -71,9 +72,22 @@
   <div class="comparison-intro">
     <h1>Compare film stocks</h1>
     <p>
-      Choose up to three films to compare specifications and color research. <a
-        href="/research">Browse datasheets and resolution research</a
-      >.
+      Choose up to three films to compare specs and color notes. <a
+        href="/research">Browse datasheets &amp; resolution research</a
+      >
+      <span class="intro-feedback-mobile mobile-only">
+        · <button
+          type="button"
+          class="inline-feedback-link"
+          onclick={() =>
+            openFeedback({
+              topic: "fix",
+              contextLabel: selectedFilms.map((f) => f.name).join(", "),
+            })}
+        >
+          {$t.feedbackButton}
+        </button>
+      </span>
     </p>
   </div>
 
@@ -268,6 +282,18 @@
           {/if}
         {/each}
       </span>
+      <span class="footer-divider">•</span>
+      <button
+        type="button"
+        class="footer-feedback-btn"
+        onclick={() =>
+          openFeedback({
+            topic: "fix",
+            contextLabel: selectedFilms.map((f) => f.name).join(", "),
+          })}
+      >
+        {$t.feedbackButton}
+      </button>
     </div>
   </footer>
 </div>
@@ -490,6 +516,23 @@
     text-decoration: underline;
   }
 
+  .footer-feedback-btn,
+  .inline-feedback-link {
+    color: var(--accent-primary);
+    font-weight: 500;
+    font-size: inherit;
+    padding: 0;
+  }
+
+  .footer-feedback-btn:hover,
+  .inline-feedback-link:hover {
+    text-decoration: underline;
+  }
+
+  .intro-feedback-mobile {
+    display: none;
+  }
+
   /* Responsive media queries */
   @media (max-width: 1280px) {
     .main-content {
@@ -514,6 +557,10 @@
     }
     .mobile-only {
       display: flex !important;
+    }
+
+    .intro-feedback-mobile.mobile-only {
+      display: inline !important;
     }
 
     .mobile-tabs {

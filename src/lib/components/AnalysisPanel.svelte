@@ -150,7 +150,7 @@
                     <polyline points="2 17 12 22 22 17" />
                     <polyline points="2 12 12 17 22 12" />
                   </svg>
-                  <span>Assumed 6-Axis Profile</span>
+                  <span>Estimated 6-Color Profile</span>
                 </div>
                 <span class="assumption-basis-badge {assumption.basis}">
                   {assumption.label}
@@ -167,10 +167,10 @@
                 {/each}
               </div>
               <details class="assumption-details" open>
-                <summary>Assumptions &amp; gaps disclosure</summary>
+                <summary>How this estimate was made</summary>
                 <div class="assumption-breakdown">
                   <div class="assumption-block">
-                    <span class="assumption-sublabel">Assumptions used</span>
+                    <span class="assumption-sublabel">What it's based on</span>
                     <ul>
                       {#each assumption.assumptions as item}
                         <li>{item}</li>
@@ -178,7 +178,7 @@
                     </ul>
                   </div>
                   <div class="assumption-block">
-                    <span class="assumption-sublabel">Not measured / unknown</span>
+                    <span class="assumption-sublabel">What's still unknown</span>
                     <ul>
                       {#each assumption.unknowns as item}
                         <li>{item}</li>
@@ -187,7 +187,7 @@
                   </div>
                   {#if assumptionSource}
                     <div class="assumption-source-row">
-                      <span>Basis source:</span>
+                      <span>Source:</span>
                       <a
                         href={assumptionSource.url}
                         target="_blank"
@@ -235,7 +235,7 @@
               <p class="datasheet-title-text">{ds.title}</p>
               {#if ds.documentKind !== "technical-data"}
                 <p class="datasheet-scope-caveat">
-                  Scope note: {documentationLabels[ds.documentKind]} — not a full sensitometric technical data sheet.
+                  Note: This is a {documentationLabels[ds.documentKind].toLowerCase()}, not a full technical datasheet.
                 </p>
               {/if}
               {#if ds.notes}
@@ -305,7 +305,7 @@
               <p class="datasheet-notes-text">{review.reason}</p>
               <a
                 href="/research#datasheets"
-                class="datasheet-action-btn secondary">Datasheet findings ↗</a
+                class="datasheet-action-btn secondary">See research notes ↗</a
               >
               {#if supplementalDocs.length > 0}
                 <div class="supplemental-docs-list">
@@ -443,21 +443,20 @@
             {:else if film.rendition?.saturationByHue}
               <div class="delta-notice-inline">
                 <p>
-                  No overall saturation aggregate reported in source video.
-                  6-axis hue approximations available in Assumption chart.
+                  No overall saturation score was reported in the video—check the Estimated profiles tab for the 6-color shape.
                 </p>
               </div>
             {:else}
               <div class="delta-notice-inline">
                 <p>
-                  No reported saturation delta published for this film stock.
+                  No saturation test data for this film yet.
                 </p>
               </div>
             {/if}
           </section>
 
           <div class="spec-section-header">
-            <h4>Manufacturer Specifications</h4>
+            <h4>Specs</h4>
           </div>
           <dl class="spec-grid">
             <div>
@@ -469,7 +468,7 @@
               <dd>{film.process}</dd>
             </div>
             <div>
-              <dt>Lifecycle</dt>
+              <dt>Status</dt>
               <dd>{film.lifecycle}</dd>
             </div>
             <div>
@@ -477,8 +476,8 @@
               <dd>{film.formats.join(", ")}</dd>
             </div>
             <div>
-              <dt>Generation</dt>
-              <dd>{film.generation ?? "not established"}</dd>
+              <dt>Version</dt>
+              <dd>{film.generation ?? "Not specified"}</dd>
             </div>
             <div>
               <dt>Emulsion family</dt>
@@ -487,25 +486,24 @@
           </dl>
 
           <details class="supporting-details">
-            <summary>Study notes &amp; sources</summary>
+            <summary>Color notes &amp; sources</summary>
             {#if film.bestFor && film.bestFor.length}
               <section class="block applications-block">
-                <h4>Recommended Applications</h4>
+                <h4>Good for</h4>
                 <div class="tag-list">
                   {#each film.bestFor as tag}
                     <span class="app-tag">{tag}</span>
                   {/each}
                 </div>
                 <p class="fine-print">
-                  Manufacturer marketing and community guidance; not
-                  experimental color measurements.
+                  Based on manufacturer and photographer notes, not lab tests.
                 </p>
               </section>
             {/if}
 
             {#if film.rendition}
               <section class="block rendition-block">
-                <h4>Empirical Rendition Study (PARVEC Part 1)</h4>
+                <h4>PARVEC Part 1 Color Test</h4>
                 <p>{film.rendition.summary}</p>
                 {#if film.rendition.saturationByHue}
                   <div class="metric">
@@ -524,7 +522,7 @@
                   </dl>
                 {/if}
                 <details>
-                  <summary>Method and limitations</summary>
+                  <summary>Test setup &amp; limits</summary>
                   <p>{film.rendition.methodology}</p>
                   <ul>
                     {#each film.rendition.limitations as limitation}<li>
@@ -535,15 +533,14 @@
               </section>
             {:else}
               <section class="block withheld">
-                <b>Specification record only.</b> No defensible rendition study is
-                attached, so no numeric color result is shown.
+                <b>Specs only for now.</b> We don't have color test measurements for this film yet, so no numeric score is shown.
               </section>
             {/if}
 
             {#if evidence}
               <section class="block evidence">
                 <div class="evidence-heading">
-                  <h4>PARVEC analysis frame</h4>
+                  <h4>PARVEC video frame</h4>
                   <span>{evidence.timestampLabel}</span>
                 </div>
                 {#if evidence.rightsStatus === "cleared" && evidence.publicPath}
@@ -558,14 +555,11 @@
                 {:else}
                   <div class="rights-gate">
                     <span
-                      >Frame archived · rights review {evidence.rightsStatus ===
-                      "pending-review"
-                        ? "pending"
-                        : "requires link-only use"}</span
+                      >Screenshot archived locally for reference</span
                     ><a
                       href={evidence.deepLink}
                       target="_blank"
-                      rel="noopener noreferrer">Open timestamped source ↗</a
+                      rel="noopener noreferrer">Watch at {evidence.timestampLabel} ↗</a
                     >
                   </div>
                 {/if}

@@ -361,17 +361,17 @@
       {@const onlyParvec = profiles.length > 0 && profiles.every((p) => p!.basis === "parvec-visual-transcription")}
       <div class="data-notice approximate">
         {#if onlyParvec}
-          <strong>PARVEC 6-Sector Visual Transcriptions (Uncalibrated)</strong>
+          <strong>PARVEC 6-Color Video Readings (Approximate)</strong>
           <p>
-            Radial sector ratios measured from archived PARVEC Part 1 vectorscope frames and anchored on UltraMax (+7.15%) and Portra 400 (-18%). Not colorimetric patch data; hue rotation is not shown radially.
+            Shapes read visually from PARVEC Part 1 vectorscope frames and anchored to UltraMax (+7.15%) and Portra 400 (-18%). They show saturation strength, not hue shifts like reds leaning orange.
           </p>
         {:else}
-          <strong>Assumed 6-Axis Profiles (Not Lab Measurements)</strong>
+          <strong>Estimated 6-Color Profiles (Not Lab Measurements)</strong>
           <p>
-            Each non-PARVEC curve is a qualitative estimate derived from technical datasheets, confirmed base-stock identity, or manufacturer positioning—never laboratory colorimetry.
+            Any film not tested in PARVEC Part 1 uses an educated visual estimate based on its datasheet, confirmed base film, or brand notes—not a lab measurement.
           </p>
         {/if}
-        <a href="/research#color-methodology">Assumptions &amp; methodology</a>
+        <a href="/research#color-methodology">How these estimates work →</a>
       </div>
     {/if}
 

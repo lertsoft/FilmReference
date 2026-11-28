@@ -75,10 +75,10 @@
 <div class="resolution-playground">
   <div class="section-heading">
     <div>
-      <p class="kicker">01 / SIDE-BY-SIDE COMPARISON</p>
+      <p class="kicker">01 / SIDE-BY-SIDE</p>
       <h2>Compare film resolution by frame size</h2>
     </div>
-    <p>Pick up to 3 films, choose a frame format and test criterion—comparison cards update live below.</p>
+    <p>Pick up to 3 films, choose a frame format and test type—the cards below update live.</p>
   </div>
 
   <!-- Unified Controls Toolbar -->
@@ -123,7 +123,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>Test criterion</legend>
+        <legend>Test type</legend>
         <div class="segmented">
           {#each criteria as c}
             <button
@@ -139,15 +139,15 @@
       </fieldset>
 
       <label>
-        Evidence scope
+        Data to include
         <select
-          aria-label="Resolution evidence scope"
+          aria-label="Resolution data scope"
           value={state.scope}
           onchange={(e) => updateResearchUrl({ scope: e.currentTarget.value })}
         >
-          <option value="product">Product-specific inputs only</option>
-          <option value="base">Include confirmed base-stock estimates</option>
-          <option value="conditional">Explore proposed base-stock scenarios</option>
+          <option value="product">This film's own data only</option>
+          <option value="base">Include confirmed base films</option>
+          <option value="conditional">Include suspected base films (what-if)</option>
         </select>
       </label>
     </div>
@@ -156,8 +156,8 @@
     {#if state.scope !== "product"}
       <p class="notice" style="margin:0.75rem 0 0;">
         {state.scope === "conditional"
-          ? "Proposed stock identities are assumptions. Values describe the named source stock with its original process and generation."
-          : "Base-stock estimates retain the source stock’s process and generation. They are not independent retail-film measurements."}
+          ? "Suspected base films are unconfirmed. These numbers come from the parent stock using its original chemistry and version."
+          : "Base-film estimates use the parent stock's original chemistry and version—they aren't independent lab tests of the respooled roll."}
       </p>
     {/if}
   </div>
@@ -230,7 +230,7 @@
             {formatRange(samples.map((s) => s.widthPixels), 0)} × {formatRange(samples.map((s) => s.heightPixels), 0)} samples · {formatRange(result.input.cyclesPerMmRange)} cycles/mm
           </p>
           <details>
-            <summary>Calculation trace &amp; source page</summary>
+            <summary>Math &amp; source page</summary>
             <p>{result.note}</p>
             <p>Original unit: {result.input.originalUnit}. {result.input.unitInterpretation ?? "MTF frequency is stated in cycles/mm."}</p>
             <p>MP = {state.width} × {state.height} × (2 × R)² / 1,000,000</p>
@@ -243,8 +243,8 @@
           </details>
         {:else}
           <div class="unavailable">
-            <strong>Unavailable</strong>
-            <p>No usable {criteria.find((c) => c.id === state.criterion)!.label} input in this evidence scope.</p>
+            <strong>No data for this test</strong>
+            <p>No {criteria.find((c) => c.id === state.criterion)!.label} measurement found with the current filter.</p>
             <p class="fine">{resolutionSummary(row.film.id)}</p>
           </div>
         {/if}
@@ -255,14 +255,14 @@
             <dd>{row.film.process}</dd>
           </div>
           <div class:differs={new Set(rows.map((r) => documentationSummary(r.film.id))).size > 1}>
-            <dt>Documentation</dt>
+            <dt>Datasheet</dt>
             <dd>{documentationSummary(row.film.id)}</dd>
           </div>
-          <div class:differs={new Set(rows.map((r) => r.relation?.candidate ?? "No recorded base")).size > 1}>
-            <dt>Underlying stock</dt>
+          <div class:differs={new Set(rows.map((r) => r.relation?.candidate ?? "None recorded")).size > 1}>
+            <dt>Base film</dt>
             <dd>
-              {row.relation?.candidate ?? "No recorded base relationship"}
-              <span>{row.relation?.label ?? "Product-specific record"}</span>
+              {row.relation?.candidate ?? "None recorded"}
+              <span>{row.relation?.label ?? "Standalone film"}</span>
             </dd>
           </div>
         </dl>
@@ -274,10 +274,10 @@
   <!-- Interactive Frame Area Sliders -->
   <div class="section-heading face-off-heading">
     <div>
-      <p class="kicker">02 / CUSTOM FRAME DIMENSIONS</p>
-      <h2>Adjust exact frame width &amp; height</h2>
+      <p class="kicker">02 / CUSTOM FRAME SIZE</p>
+      <h2>Fine-tune frame width &amp; height</h2>
     </div>
-    <p>Highlighted rows above differ between selections. Results use ideal 2× Nyquist spatial sampling.</p>
+    <p>Rows highlighted above differ between your selected films. Estimates use ideal 2× Nyquist sampling.</p>
   </div>
 
   <div class="playground-grid">
@@ -333,7 +333,7 @@
         </label>
       </div>
       <p class="fine">
-        A {state.width} × {state.height} mm frame scanned at 4,000 PPI yields ~{(((state.width / 25.4) * 4000 * (state.height / 25.4) * 4000) / 1e6).toFixed(1)}M pixels; scanner file size does not establish resolved optical detail.
+        Scanning a {state.width} × {state.height} mm frame at 4,000 PPI produces a ~{(((state.width / 25.4) * 4000 * (state.height / 25.4) * 4000) / 1e6).toFixed(1)}M pixel file—but higher scan DPI can't add optical detail that isn't already on the film.
       </p>
     </div>
 
@@ -363,7 +363,7 @@
   </div>
 
   <details class="resolution-catalogue">
-    <summary>Browse all {catalogueRows.length} catalog films at {criteria.find((c) => c.id === state.criterion)!.label} ({state.width} × {state.height} mm)</summary>
+    <summary>Browse all {catalogueRows.length} color films at {criteria.find((c) => c.id === state.criterion)!.label} ({state.width} × {state.height} mm)</summary>
     <div class="catalogue-results">
       {#each catalogueRows as row}
         <div class="catalogue-row">
@@ -377,7 +377,7 @@
             <span class="fine">{evidenceLabel(row.result)}</span>
           {:else}
             <span class="cat-mp muted">—</span>
-            <span class="fine">Unavailable at this criterion / scope</span>
+            <span class="fine">No data for this test</span>
           {/if}
           <button type="button" onclick={() => selectFilm(0, row.film.id)}>Load slot 1</button>
         </div>

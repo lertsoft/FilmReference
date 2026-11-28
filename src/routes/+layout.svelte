@@ -2,6 +2,7 @@
 	import "../app.css";
 	import SiteHeader from "$lib/components/SiteHeader.svelte";
 	import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
+	import FeedbackDialog from "$lib/components/FeedbackDialog.svelte";
 	import { page } from "$app/state";
 	import { onMount } from "svelte";
 	import { browser, dev } from "$app/environment";
@@ -27,3 +28,4 @@
 <SiteHeader />
 {#if crumbs.length}<Breadcrumbs items={crumbs} />{/if}
 {@render children()}
+<FeedbackDialog />

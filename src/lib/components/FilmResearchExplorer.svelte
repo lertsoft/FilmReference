@@ -18,6 +18,7 @@
     formatRange,
   } from "$lib/data/filmResearch";
   import { getReferenceDocuments } from "$lib/data/datasheetAudit";
+  import { openFeedback } from "$lib/feedback.svelte";
 
   type SortMode = "name" | "mp-desc" | "pdf-first" | "manufacturer";
   let sortBy: SortMode = $state("name");
@@ -119,10 +120,10 @@
   );
 
   const views = [
-    { id: "films", title: "Films & PDFs", detail: `${researchCounts.catalog} catalog stocks` },
-    { id: "resolution", title: "Resolution compare", detail: "Frame size & MP" },
-    { id: "family", title: "Stock families", detail: "Emulsion lineage" },
-    { id: "sources", title: "Sources & method", detail: "Audit & rules" },
+    { id: "films", title: "Films & PDFs", detail: `${researchCounts.catalog} color stocks` },
+    { id: "resolution", title: "Resolution", detail: "Frame size & MP" },
+    { id: "family", title: "Film families", detail: "Respools & base stocks" },
+    { id: "sources", title: "Method & sources", detail: "How it works & links" },
   ];
 
   function viewHref(viewId: string) {
@@ -135,15 +136,15 @@
 <div class="research-workbench">
   <section class="research-intro" class:compact={view !== "films"}>
     <div>
-      <p class="kicker">RESEARCH WORKBENCH · CHECKED {researchDate}</p>
-      <h1>{view === "films" ? "Datasheets, resolution & stock research" : views.find((v) => v.id === view)?.title}</h1>
-      <p>Verify original technical PDFs, compare equivalent sampling megapixels side by side, and trace manufacturer-confirmed stock families.</p>
+      <p class="kicker">FILM RESEARCH · UPDATED {researchDate}</p>
+      <h1>{view === "films" ? "Datasheets, resolution & film families" : views.find((v) => v.id === view)?.title}</h1>
+      <p>Browse official manufacturer PDFs, estimate how film resolution compares across frame sizes, and trace which stocks share a base emulsion.</p>
     </div>
     <div class="coverage-strip">
-      <div><strong>{researchCounts.catalog}</strong><span>catalog films</span></div>
+      <div><strong>{researchCounts.catalog}</strong><span>color films</span></div>
       <div><strong>{researchCounts.downloads}</strong><span>with PDFs</span></div>
-      <div><strong>{researchCounts.productInputs}</strong><span>MP inputs</span></div>
-      <div><strong>{researchCounts.gaps}</strong><span>PDF gaps</span></div>
+      <div><strong>{researchCounts.productInputs}</strong><span>with resolution data</span></div>
+      <div><strong>{researchCounts.gaps}</strong><span>missing PDFs</span></div>
     </div>
   </section>
 
@@ -208,7 +209,7 @@
             class:active={urlState.documents === "all" && urlState.resolution === "all" && urlState.process === "all"}
             onclick={() => updateResearchUrl({ documents: "all", resolution: "all", process: "all" })}
           >
-            All coverage
+            All films
           </button>
           <button
             type="button"
@@ -232,7 +233,7 @@
             class:active={urlState.resolution === "available"}
             onclick={() => updateResearchUrl({ resolution: urlState.resolution === "available" ? "all" : "available" })}
           >
-            Has MP input
+            Has resolution data
           </button>
           <span class="chip-divider" aria-hidden="true"></span>
           {#each quickProcesses as proc}
@@ -249,7 +250,7 @@
 
         <div class="toolbar-footer">
           <span class="fine" aria-live="polite">
-            Showing <strong>{visibleFilms.length}</strong> records · Pick up to 3 cards to compare side by side
+            Showing <strong>{visibleFilms.length}</strong> films · Pick up to 3 to compare resolution
           </span>
           <div class="toolbar-right-actions">
             {#if hasFilters}
@@ -276,15 +277,15 @@
               <summary>More filters</summary>
               <div class="more-filters-popover">
                 <label>
-                  Stock relationship
+                  Base film relationship
                   <select
                     value={urlState.relationship}
                     onchange={(e) => updateResearchUrl({ relationship: e.currentTarget.value })}
                   >
                     <option value="all">All relationships</option>
-                    <option value="established">Established relationship</option>
-                    <option value="proposed">Proposed / unresolved</option>
-                    <option value="none">No relationship recorded</option>
+                    <option value="established">Confirmed base film</option>
+                    <option value="proposed">Suspected / unconfirmed</option>
+                    <option value="none">No base film listed</option>
                   </select>
                 </label>
                 <label class="check-label">
@@ -293,7 +294,7 @@
                     checked={urlState.supplements}
                     onchange={(e) => updateResearchUrl({ supplements: e.currentTarget.checked ? "1" : "0" })}
                   />
-                  Include B&amp;W article supplements &amp; Flic Cine Color
+                  Include B&amp;W reference films &amp; Flic Cine Color
                 </label>
               </div>
             </details>
@@ -342,7 +343,7 @@
 
             <div class="status-strip">
               {#if primaryDoc}
-                <span class="status-pill ok">PDF hosted</span>
+                <span class="status-pill ok">PDF available</span>
               {:else}
                 <span class="status-pill muted">No PDF</span>
               {/if}
@@ -353,18 +354,18 @@
                   {preview.basis !== "product" ? "· base" : "· MTF50"}
                 </span>
               {:else}
-                <span class="status-pill muted">No MTF50</span>
+                <span class="status-pill muted">No MTF data</span>
               {/if}
 
               {#if rel}
                 <span class="status-pill" class:ok={rel.established} class:proposed={!rel.established}>
-                  {rel.established ? "Confirmed family" : "Proposed base"}
+                  {rel.established ? "Confirmed base" : "Suspected base"}
                 </span>
               {/if}
             </div>
 
             <p class="card-summary">
-              {documentationSummary(f.id)}{#if rel} · Candidate: <strong>{rel.candidate}</strong>{/if}
+              {documentationSummary(f.id)}{#if rel} · {rel.established ? "Base film:" : "Suspected base:"} <strong>{rel.candidate}</strong>{/if}
             </p>
 
             <div class="card-actions">
@@ -380,7 +381,7 @@
               {/if}
               <a href={`/research?view=resolution&film1=${f.id}`}>Resolution</a>
               {#if rel}
-                <a href={`/research?view=family&family=${f.id}`}>Lineage</a>
+                <a href={`/research?view=family&family=${f.id}`}>Family</a>
               {/if}
             </div>
           </article>
@@ -428,14 +429,25 @@
       {/if}
 
       <details class="supplement-links">
-        <summary>Article B&amp;W supplements &amp; Flic Cine Color records ({researchFilms.filter((f) => f.scope !== "catalog").length})</summary>
-        <p class="fine">These records supplement the 60-film color catalog with monochrome MTF benchmarks or discontinued respool documentation.</p>
+        <summary>Reference B&amp;W films &amp; Flic Cine Color ({researchFilms.filter((f) => f.scope !== "catalog").length})</summary>
+        <p class="fine">These extra stocks aren't part of the 60-film color catalog, but they're useful MTF benchmarks and respool references.</p>
         <ul>
           {#each researchFilms.filter((f) => f.scope !== "catalog") as supplement}
             <li><a href={`/research/films/${supplement.id}`}>{supplement.name}</a></li>
           {/each}
         </ul>
       </details>
+
+      <div class="feedback-callout">
+        <p>Spotted a broken PDF, missing stock, or something that looks off?</p>
+        <button
+          type="button"
+          class="feedback-callout-btn"
+          onclick={() => openFeedback({ topic: "datasheet", contextLabel: "Research library" })}
+        >
+          Suggest a fix →
+        </button>
+      </div>
     </section>
   {:else if view === "resolution"}
     <ResolutionPlayground />
@@ -445,31 +457,32 @@
     <section id="methodology">
       <div class="section-heading">
         <div>
-          <p class="kicker">METHOD &amp; LIMITS</p>
-          <h2>Resolution methods &amp; assumption rules</h2>
+          <p class="kicker">HOW IT WORKS</p>
+          <h2>Resolution math &amp; limits</h2>
         </div>
       </div>
       <div class="method-grid">
         <article>
-          <h3>The MP calculation</h3>
+          <h3>How megapixels are estimated</h3>
           <p><code>MP = W × H × (2 × R)² / 1,000,000</code></p>
-          <p>W and H are frame dimensions in millimetres; R is spatial frequency in cycles/mm. This is an ideal two-sample Nyquist equivalent, not an independently established camera rating.</p>
+          <p>W and H are the frame width and height in millimetres, and R is the spatial frequency in cycles/mm. It gives a theoretical 2× Nyquist equivalent—helpful for comparing frame sizes, not a real-world camera test.</p>
         </article>
         <article>
-          <h3>Choose a criterion first</h3>
-          <p>Low/high-contrast target tests, MTF50, and partial MTF10 answer different questions. Graph readings are approximate; color-layer ranges are not statistical confidence intervals.</p>
+          <h3>Why the test type matters</h3>
+          <p>Low-contrast targets (1.6:1), high-contrast targets (1000:1), MTF50, and partial MTF10 measure very different things. Numbers read off MTF graphs are approximate, and differences between RGB layers aren't error bars.</p>
         </article>
         <article>
-          <h3>Stock identity &amp; processing</h3>
-          <p>Coating generation and chemistry matter. Historical aerial AN-6 or cinema ECN-2 curves cannot be assumed to equal retail C-41 roll performance.</p>
+          <h3>Base film vs. retail roll</h3>
+          <p>Chemistry and film versions change results. Old aerial AN-6 sheets or cinema ECN-2 curves don't automatically match what you'll get from a retail C-41 roll.</p>
         </article>
         <article>
-          <h3>Original units &amp; audit ledgers</h3>
-          <p>{researchCounts.productInputs} catalog films have own calculation inputs; {researchCounts.baseEstimates} have recorded base-stock proxies. Inspect both canonical machine-readable ledgers:</p>
-          <p><a href="/research-assets/calculation-inputs.json" download>Download calculation ledger (JSON)</a> · <a href="/research-assets/derivative-investigation.json" download>Download relationship audit (JSON)</a></p>
+          <h3>Raw data downloads</h3>
+          <p>{researchCounts.productInputs} color films have their own resolution numbers, and {researchCounts.baseEstimates} use confirmed base-film proxies. Want to inspect the raw numbers? Download the JSON files behind this page:</p>
+          <p><a href="/research-assets/calculation-inputs.json" download>Calculation data (JSON)</a> · <a href="/research-assets/derivative-investigation.json" download>Film family notes (JSON)</a></p>
         </article>
         <article class="span-2">
-          <h3>Local reference &amp; target PDFs hosted for offline auditing</h3>
+          <h3>Reference guides &amp; target sheets</h3>
+          <p class="fine" style="margin-bottom: 0.5rem;">Extra target charts and reference catalogs hosted locally so you can open them directly:</p>
           <ul class="ref-pdf-list">
             {#each referenceDocs as doc}
               <li>
@@ -485,10 +498,10 @@
     <section id="library">
       <div class="section-heading">
         <div>
-          <p class="kicker">SOURCE LIBRARY</p>
-          <h2>Research sources ({matchingSources.length})</h2>
+          <p class="kicker">REFERENCES</p>
+          <h2>Sources ({matchingSources.length})</h2>
         </div>
-        <p>Access dates record when sources were last checked, not publication or retail supply status.</p>
+        <p>Dates show when we last checked each link, not when a film was released or discontinued.</p>
       </div>
 
       <div class="toolbar-card">
@@ -544,7 +557,7 @@
           <article class="research-source-card">
             <div class="source-card-meta">
               <span class="kicker">{s.type.replaceAll("-", " ")}</span>
-              <span class="fine">Checked {s.checkedAt}</span>
+              <span class="fine">Last checked {s.checkedAt}</span>
             </div>
             <h3><a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a></h3>
             <p>{s.finding}</p>
