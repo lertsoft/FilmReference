@@ -1,39 +1,90 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { FilmStock } from "$lib/data/filmStocks";
-  import { t } from "$lib/i18n";
 
   interface Props {
     selectedFilms: FilmStock[];
     showReference: boolean;
+    onSwitchToProfile?: () => void;
+    onApplyPreset?: (ids: string[]) => void;
   }
 
-  let { selectedFilms, showReference }: Props = $props();
+  let {
+    selectedFilms,
+    showReference,
+    onSwitchToProfile,
+    onApplyPreset,
+  }: Props = $props();
 
-  const overlayFilms = $derived(selectedFilms.filter((f) => f.rendition?.approximateOverlay));
-  const withoutOverlayFilms = $derived(selectedFilms.filter((f) => !f.rendition?.approximateOverlay));
+  const overlayEntries = $derived(
+    selectedFilms
+      .map((film, slotIdx) => ({ film, slotIdx }))
+      .filter(({ film }) => Boolean(film.rendition?.approximateOverlay)),
+  );
+  const withoutOverlayFilms = $derived(
+    selectedFilms.filter((f) => !f.rendition?.approximateOverlay),
+  );
 
   let canvas: HTMLCanvasElement;
   let ctx: CanvasRenderingContext2D | null = null;
+  let activeChannelIdx: number | null = $state(null);
+  let lockedChannelIdx: number | null = $state(null);
 
-  // The 6 standard broadcast vectorscope target points:
-  // Red = 0°, Yellow = 60°, Green = 120°, Cyan = 180°, Blue = 240°, Magenta = 300°
+  const inspectedIdx = $derived(activeChannelIdx ?? lockedChannelIdx);
+
   const targets = [
-    { label: "R", name: "Red", angleDeg: 0, color: "#ef4444" },
-    { label: "Y", name: "Yellow", angleDeg: 60, color: "#eab308" },
-    { label: "G", name: "Green", angleDeg: 120, color: "#22c55e" },
-    { label: "C", name: "Cyan", angleDeg: 180, color: "#06b6d4" },
-    { label: "B", name: "Blue", angleDeg: 240, color: "#3b82f6" },
-    { label: "M", name: "Magenta", angleDeg: 300, color: "#d946ef" },
+    { key: "red" as const, label: "R", name: "Red", angleDeg: 0, cssVar: "--film-red", fallback: "#ef4444" },
+    { key: "yellow" as const, label: "Y", name: "Yellow", angleDeg: 60, cssVar: "--film-yellow", fallback: "#eab308" },
+    { key: "green" as const, label: "G", name: "Green", angleDeg: 120, cssVar: "--film-green", fallback: "#22c55e" },
+    { key: "cyan" as const, label: "C", name: "Cyan", angleDeg: 180, cssVar: "--film-cyan", fallback: "#06b6d4" },
+    { key: "blue" as const, label: "B", name: "Blue", angleDeg: 240, cssVar: "--film-blue", fallback: "#3b82f6" },
+    { key: "magenta" as const, label: "M", name: "Magenta", angleDeg: 300, cssVar: "--film-magenta", fallback: "#d946ef" },
   ];
 
-  function getComputedColor(varName: string): string {
-    if (typeof window === "undefined") return "";
-    return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+  const slotCssVars = ["--comparison-1", "--comparison-2", "--comparison-3"] as const;
+  const slotFallbacks = ["#e5484d", "#3b9eff", "#30b983"] as const;
+
+  function getComputedColor(varName: string, fallback: string): string {
+    if (typeof window === "undefined") return fallback;
+    const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    return val || fallback;
   }
 
   function degToRad(deg: number): number {
     return (deg * Math.PI) / 180;
+  }
+
+  function handlePointerMove(e: PointerEvent) {
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const dx = e.clientX - rect.left - rect.width / 2;
+    const dy = -(e.clientY - rect.top - rect.height / 2);
+    const dist = Math.hypot(dx, dy);
+    const maxR = Math.min(rect.width, rect.height) * 0.48;
+    if (dist < 14 || dist > maxR) {
+      activeChannelIdx = null;
+      return;
+    }
+    let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+    if (deg < 0) deg += 360;
+    const nearest = Math.round(deg / 60) % 6;
+    activeChannelIdx = nearest;
+  }
+
+  function handlePointerLeave() {
+    activeChannelIdx = null;
+  }
+
+  function handleCanvasClick() {
+    if (activeChannelIdx !== null) {
+      lockedChannelIdx = lockedChannelIdx === activeChannelIdx ? null : activeChannelIdx;
+    } else {
+      lockedChannelIdx = null;
+    }
+  }
+
+  function toggleChannelLock(idx: number) {
+    lockedChannelIdx = lockedChannelIdx === idx ? null : idx;
   }
 
   function drawScope() {
@@ -56,81 +107,95 @@
     const centerX = width / 2;
     const centerY = height / 2;
     const maxVal = Math.max(
-      1.25,
-      ...overlayFilms.flatMap((f) =>
-        Object.values(f.rendition?.approximateOverlay?.values ?? {}),
+      1.28,
+      ...overlayEntries.flatMap(({ film }) =>
+        Object.values(film.rendition?.approximateOverlay?.values ?? {}),
       ),
     );
-    const maxRadius = (Math.min(centerX, centerY) * 0.88) / maxVal;
+    const maxRadius = (Math.min(centerX, centerY) * 0.82) / maxVal;
 
     ctx.clearRect(0, 0, width, height);
 
     const isLight = document.documentElement.classList.contains("light");
-    const gridColor = isLight ? "rgba(0, 0, 0, 0.1)" : "rgba(255, 255, 255, 0.08)";
-    const axisColor = isLight ? "rgba(0, 0, 0, 0.2)" : "rgba(255, 255, 255, 0.18)";
-    const textMuted = isLight ? "#64748b" : "#94a3b8";
+    const gridColor = getComputedColor("--chart-grid", isLight ? "rgba(23,22,20,0.09)" : "rgba(242,241,237,0.08)");
+    const axisColor = getComputedColor("--chart-axis", isLight ? "rgba(23,22,20,0.18)" : "rgba(242,241,237,0.16)");
+    const textMuted = getComputedColor("--text-muted", isLight ? "#65625b" : "#8f8d85");
+    const scopeBg = getComputedColor("--bg-scope", isLight ? "#f7f6f1" : "#0c0c0b");
 
-    // 1. Draw Concentric Graticule Rings (25%, 50%, 75%, 100% reference baseline, 125%)
+    // 1. Concentric Graticule Rings (25%, 50%, 75%, 100% baseline, 125%)
     const rings = [0.25, 0.5, 0.75, 1.0, 1.25];
     rings.forEach((ratio, idx) => {
+      const r = maxRadius * ratio;
       ctx!.beginPath();
-      ctx!.arc(centerX, centerY, maxRadius * ratio, 0, Math.PI * 2);
-      ctx!.strokeStyle = idx === 3 ? (isLight ? "rgba(0, 0, 0, 0.35)" : "rgba(255, 255, 255, 0.35)") : gridColor;
-      ctx!.lineWidth = idx === 3 ? 1.5 : 1;
-      if (idx === 3) {
-        ctx!.setLineDash([4, 4]);
-      } else {
-        ctx!.setLineDash([]);
-      }
+      ctx!.arc(centerX, centerY, r, 0, Math.PI * 2);
+      ctx!.strokeStyle =
+        idx === 3
+          ? isLight
+            ? "rgba(23, 22, 20, 0.34)"
+            : "rgba(242, 241, 237, 0.32)"
+          : gridColor;
+      ctx!.lineWidth = idx === 3 ? 1.35 : 1;
+      ctx!.setLineDash(idx === 3 ? [4, 4] : []);
       ctx!.stroke();
       ctx!.setLineDash([]);
+
+      // Subtle scale markers on the 50% and 100% rings
+      if (ratio === 0.5 || ratio === 1.0) {
+        ctx!.fillStyle = textMuted;
+        ctx!.font = "500 10px 'JetBrains Mono', monospace";
+        ctx!.textAlign = "left";
+        ctx!.textBaseline = "bottom";
+        ctx!.fillText(`${ratio.toFixed(1)}×`, centerX + 5, centerY - r - 2);
+      }
     });
 
-    // 2. Crosshair Center Axes (I and Q lines & Hue spokes)
-    ctx.strokeStyle = axisColor;
-    ctx.lineWidth = 1;
-    targets.forEach((tgt) => {
+    // 2. Hue Spokes
+    targets.forEach((tgt, idx) => {
       const rad = degToRad(tgt.angleDeg);
+      const isHighlighted = inspectedIdx === idx;
+      const spokeLen = maxRadius * (maxVal * 1.03);
       ctx!.beginPath();
       ctx!.moveTo(centerX, centerY);
-      ctx!.lineTo(
-        centerX + Math.cos(rad) * (maxRadius * 1.3),
-        centerY - Math.sin(rad) * (maxRadius * 1.3)
-      );
+      ctx!.lineTo(centerX + Math.cos(rad) * spokeLen, centerY - Math.sin(rad) * spokeLen);
+      ctx!.strokeStyle = isHighlighted
+        ? getComputedColor(tgt.cssVar, tgt.fallback)
+        : axisColor;
+      ctx!.lineWidth = isHighlighted ? 1.8 : 1;
       ctx!.stroke();
     });
 
-    // Center origin dot
+    // Origin cross
     ctx.beginPath();
-    ctx.arc(centerX, centerY, 3, 0, Math.PI * 2);
-    ctx.fillStyle = isLight ? "rgba(0, 0, 0, 0.6)" : "rgba(255, 255, 255, 0.7)";
+    ctx.arc(centerX, centerY, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = isLight ? "rgba(23, 22, 20, 0.5)" : "rgba(242, 241, 237, 0.65)";
     ctx.fill();
 
-    // 3. Draw Target Boxes & Labels for the 6 primary/secondary colors
-    const boxSize = 10;
-    const labelDistance = maxRadius * 1.15;
-    targets.forEach((tgt) => {
+    // 3. Target Reticle Boxes & Edge Labels
+    const boxSize = 9;
+    const labelDistance = maxRadius * (maxVal * 1.13);
+    targets.forEach((tgt, idx) => {
       const rad = degToRad(tgt.angleDeg);
+      const color = getComputedColor(tgt.cssVar, tgt.fallback);
+      const isHighlighted = inspectedIdx === idx;
       const targetX = centerX + Math.cos(rad) * maxRadius;
       const targetY = centerY - Math.sin(rad) * maxRadius;
 
-      // Small target reticle box
-      ctx!.strokeStyle = tgt.color;
-      ctx!.lineWidth = 1.5;
+      ctx!.strokeStyle = color;
+      ctx!.lineWidth = isHighlighted ? 2.2 : 1.4;
       ctx!.strokeRect(targetX - boxSize / 2, targetY - boxSize / 2, boxSize, boxSize);
 
-      // Label at spoke edge
       const labelX = centerX + Math.cos(rad) * labelDistance;
       const labelY = centerY - Math.sin(rad) * labelDistance;
-
-      ctx!.fillStyle = tgt.color;
-      ctx!.font = "600 13px 'JetBrains Mono', monospace";
+      ctx!.fillStyle = color;
+      ctx!.font = isHighlighted
+        ? "700 13px 'JetBrains Mono', monospace"
+        : "600 12px 'JetBrains Mono', monospace";
       ctx!.textAlign = "center";
       ctx!.textBaseline = "middle";
       ctx!.fillText(tgt.label, labelX, labelY);
     });
 
-    // 4. Draw Digital Target Reference (Baseline 1.0 circle)
+    // 4. Digital Target Reference Polygon (1.0x)
     if (showReference) {
       ctx.beginPath();
       targets.forEach((tgt, i) => {
@@ -141,35 +206,34 @@
         else ctx!.lineTo(x, y);
       });
       ctx.closePath();
-      ctx.strokeStyle = isLight ? "rgba(100, 116, 139, 0.45)" : "rgba(156, 163, 175, 0.45)";
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = isLight ? "rgba(113, 110, 102, 0.55)" : "rgba(155, 152, 145, 0.5)";
+      ctx.lineWidth = 1.4;
       ctx.setLineDash([3, 3]);
       ctx.stroke();
-      ctx.fillStyle = isLight ? "rgba(100, 116, 139, 0.05)" : "rgba(156, 163, 175, 0.05)";
+      ctx.fillStyle = isLight ? "rgba(113, 110, 102, 0.05)" : "rgba(155, 152, 145, 0.05)";
       ctx.fill();
       ctx.setLineDash([]);
     }
 
-    // 5. Plot PARVEC Approximate Video Overlays
-    const filmColors = ["#ef4444", "#f59e0b", "#8b5cf6"];
-    selectedFilms.forEach((film, filmIdx) => {
-      const color = filmColors[filmIdx % filmColors.length];
+    // 5. Plot PARVEC Overlays using each film's true slot color
+    overlayEntries.forEach(({ film, slotIdx }) => {
+      const strokeColor = getComputedColor(
+        slotCssVars[slotIdx % 3],
+        slotFallbacks[slotIdx % 3],
+      );
       const overlay = film.rendition?.approximateOverlay;
       if (!overlay) return;
 
-      const values = overlay.values;
-      const points: { x: number; y: number }[] = [];
-      targets.forEach((tgt) => {
+      const points = targets.map((tgt) => {
         const rad = degToRad(tgt.angleDeg);
-        const key = tgt.name.toLowerCase() as keyof typeof values;
-        const ratio = Math.max(0.15, values[key] ?? 1.0);
+        const ratio = Math.max(0.15, overlay.values[tgt.key] ?? 1.0);
         const r = maxRadius * ratio;
-        const px = centerX + Math.cos(rad) * r;
-        const py = centerY - Math.sin(rad) * r;
-        points.push({ x: px, y: py });
+        return {
+          x: centerX + Math.cos(rad) * r,
+          y: centerY - Math.sin(rad) * r,
+        };
       });
 
-      // Draw Polygon shape
       ctx!.beginPath();
       points.forEach((pt, i) => {
         if (i === 0) ctx!.moveTo(pt.x, pt.y);
@@ -177,22 +241,23 @@
       });
       ctx!.closePath();
 
-      // Translucent fill
-      ctx!.fillStyle = color + "22";
+      ctx!.save();
+      ctx!.globalAlpha = 0.14;
+      ctx!.fillStyle = strokeColor;
       ctx!.fill();
+      ctx!.restore();
 
-      // Solid outline
-      ctx!.strokeStyle = color;
-      ctx!.lineWidth = 2.5;
+      ctx!.strokeStyle = strokeColor;
+      ctx!.lineWidth = 2.25;
       ctx!.stroke();
 
-      // Vertex dots
-      points.forEach((pt) => {
+      points.forEach((pt, ptIdx) => {
+        const isHighlighted = inspectedIdx === ptIdx;
         ctx!.beginPath();
-        ctx!.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-        ctx!.fillStyle = color;
+        ctx!.arc(pt.x, pt.y, isHighlighted ? 5.5 : 3.8, 0, Math.PI * 2);
+        ctx!.fillStyle = strokeColor;
         ctx!.fill();
-        ctx!.strokeStyle = isLight ? "#ffffff" : "#0d0d12";
+        ctx!.strokeStyle = scopeBg;
         ctx!.lineWidth = 1.5;
         ctx!.stroke();
       });
@@ -200,67 +265,77 @@
   }
 
   $effect(() => {
-    // Redraw whenever inputs change
-    if (selectedFilms || showReference) {
-      requestAnimationFrame(drawScope);
-    }
+    selectedFilms;
+    showReference;
+    inspectedIdx;
+    requestAnimationFrame(drawScope);
   });
 
   onMount(() => {
     ctx = canvas?.getContext("2d") ?? null;
     drawScope();
 
-    const handleResize = () => {
-      requestAnimationFrame(drawScope);
-    };
-
-    const ro = typeof ResizeObserver !== "undefined" && canvas
-      ? new ResizeObserver(() => requestAnimationFrame(drawScope))
-      : null;
+    const ro =
+      typeof ResizeObserver !== "undefined" && canvas
+        ? new ResizeObserver(() => requestAnimationFrame(drawScope))
+        : null;
     if (ro && canvas) ro.observe(canvas);
 
+    const themeObserver = new MutationObserver(() => requestAnimationFrame(drawScope));
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    const handleResize = () => requestAnimationFrame(drawScope);
     window.addEventListener("resize", handleResize);
     return () => {
       ro?.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener("resize", handleResize);
     };
   });
 </script>
 
 <div class="vectorscope-container">
-  <header class="scope-header">
-    <div class="header-titles">
-      <h4>{$t.viewVectorscope}</h4>
-      <p class="subtitle">{$t.viewVectorscopeDesc}</p>
+  {#if selectedFilms.length === 0}
+    <div class="scope-notice neutral">
+      <p>Select up to three film stocks on the left, or load a PARVEC anchor pair to begin.</p>
+      {#if onApplyPreset}
+        <button
+          type="button"
+          class="notice-action"
+          onclick={() => onApplyPreset?.(["kodak_portra_400", "kodak_ultramax_400"])}
+        >
+          Load Portra 400 vs UltraMax 400
+        </button>
+      {/if}
     </div>
-    <span class="polar-badge">Hue angle: 0°–360°</span>
-  </header>
-
-  {#if selectedFilms.length > 0 && overlayFilms.length === 0}
-    <div class="vectorscope-notice">
-      <div class="notice-icon" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
-        </svg>
-      </div>
-      <div class="notice-content">
-        <strong>No video vectorscope overlay</strong>
+  {:else if overlayEntries.length === 0}
+    <div class="scope-notice warn">
+      <div class="notice-body">
+        <strong>No PARVEC video vectorscope frame</strong>
         <p>
-          None of the films you picked were in PARVEC's Part 1 video test, so there isn't a vectorscope frame to trace here.
+          None of the selected stocks were tested in PARVEC Part 1. Switch to 6-Color Profile for datasheet- and family-based estimates.
         </p>
-        <div class="notice-tips">
-          Tip: Switch to <strong>Estimated profiles</strong> above to see our datasheet-based estimates, or pick a PARVEC film (like CineStill 50D, Kodak Gold 200, or Portra 400).
-        </div>
       </div>
+      {#if onSwitchToProfile}
+        <button type="button" class="notice-action" onclick={onSwitchToProfile}>
+          Open 6-Color Profile →
+        </button>
+      {/if}
     </div>
-  {:else if overlayFilms.length > 0 && withoutOverlayFilms.length > 0}
-    <div class="vectorscope-notice subtle">
+  {:else if withoutOverlayFilms.length > 0}
+    <div class="scope-notice subtle">
       <p>
-        Showing PARVEC video readings for <strong>{overlayFilms.map((f) => f.name).join(", ")}</strong>.
-        {withoutOverlayFilms.map((f) => f.name).join(", ")} {withoutOverlayFilms.length === 1 ? "wasn't" : "weren't"} in the video (switch to Estimated profiles to view our ballpark shape).
+        Plotting PARVEC frames for <strong>{overlayEntries.map((e) => e.film.name).join(", ")}</strong>.
+        {withoutOverlayFilms.map((f) => f.name).join(", ")} not in Part 1.
       </p>
+      {#if onSwitchToProfile}
+        <button type="button" class="notice-link-btn" onclick={onSwitchToProfile}>
+          View all in 6-Color Profile →
+        </button>
+      {/if}
     </div>
   {/if}
 
@@ -269,38 +344,83 @@
     <canvas
       bind:this={canvas}
       role="img"
-      aria-label="Vectorscope chromaticity polar scope"
+      aria-label="Vectorscope chromaticity polar scope. Use the channel buttons below to inspect individual hue values."
       class="scope-canvas"
+      onpointermove={handlePointerMove}
+      onpointerleave={handlePointerLeave}
+      onclick={handleCanvasClick}
     ></canvas>
-  </div>
 
-  <div class="scope-legend">
-    <div class="target-pills">
-      {#each targets as tgt}
-        <span class="target-pill" style="--tgt-color: {tgt.color}">
-          <span class="pill-dot"></span>
-          <strong>{tgt.label}</strong>: {tgt.name} ({tgt.angleDeg}°)
+    <!-- Live Hover / Focus Channel HUD -->
+    {#if inspectedIdx !== null && overlayEntries.length > 0}
+      {@const ch = targets[inspectedIdx]}
+      <div class="channel-hud" role="status" aria-live="polite">
+        <span class="hud-channel">
+          <span class="hud-dot" style="background: var({ch.cssVar})"></span>
+          <strong>{ch.name}</strong>
+          <span class="hud-angle">{ch.angleDeg}°</span>
         </span>
-      {/each}
-    </div>
+        <div class="hud-values">
+          {#each overlayEntries as { film, slotIdx }}
+            {@const val = film.rendition?.approximateOverlay?.values[ch.key]}
+            {#if typeof val === "number"}
+              <span class="hud-item">
+                <span class="hud-series-dot" style="background: var({slotCssVars[slotIdx]})"></span>
+                <span class="hud-film">{film.name}</span>
+                <strong class="tabular-nums">{val.toFixed(2)}×</strong>
+              </span>
+            {/if}
+          {/each}
+        </div>
+      </div>
+    {/if}
   </div>
 
-  {#if overlayFilms.length > 0}
-    <div class="film-chips">
-      {#each overlayFilms as f, idx}
-        {@const color = ["#ef4444", "#f59e0b", "#8b5cf6"][idx % 3]}
-        <div class="film-chip">
-          <span class="chip-dot" style="background: {color}"></span>
-          <span class="chip-name">{f.name}</span>
-          <span class="chip-badge">Approximate Video Overlay</span>
-        </div>
+  <!-- Interactive Channel Inspector Bar (also serves as accessible legend) -->
+  <div class="channel-bar" role="group" aria-label="Inspect hue channel">
+    {#each targets as tgt, idx}
+      <button
+        type="button"
+        class="channel-btn"
+        class:active={inspectedIdx === idx}
+        style="--ch-color: var({tgt.cssVar})"
+        aria-pressed={lockedChannelIdx === idx}
+        onmouseenter={() => (activeChannelIdx = idx)}
+        onmouseleave={() => (activeChannelIdx = null)}
+        onclick={() => toggleChannelLock(idx)}
+      >
+        <span class="ch-dot" aria-hidden="true"></span>
+        <span class="ch-code">{tgt.label}</span>
+        <span class="ch-name">{tgt.name}</span>
+      </button>
+    {/each}
+  </div>
+
+  {#if overlayEntries.length > 0}
+    <div class="film-legend" aria-label="Plotted films">
+      {#if showReference}
+        <span class="legend-chip reference">
+          <span class="chip-line dashed" aria-hidden="true"></span>
+          <span>1.0× Digital Target</span>
+        </span>
+      {/if}
+      {#each overlayEntries as { film, slotIdx }}
+        <span class="legend-chip">
+          <span class="chip-dot" style="background: var({slotCssVars[slotIdx]})" aria-hidden="true"></span>
+          <span class="chip-name">{film.name}</span>
+          <span class="chip-tag">PARVEC frame</span>
+        </span>
       {/each}
     </div>
   {/if}
 
-  <div class="geometry-note">
-    <strong>Keep in mind:</strong> These shapes are read visually from PARVEC's Part 1 vectorscope frames, anchored to UltraMax 400 (+7.15%) and Portra 400 (-18%). Fixed spokes show saturation strength rather than hue shifts (like Phoenix's reds leaning orange), and raw patch spreadsheets haven't been published yet.
-  </div>
+  <details class="scope-disclosure">
+    <summary>Calibration &amp; scope limits</summary>
+    <p>
+      Shapes are transcribed visually from PARVEC Part 1 vectorscope frames, anchored to UltraMax 400 (+7.15%) and Portra 400 (-18%). Fixed spokes compare saturation strength rather than hue rotation (such as Phoenix reds leaning orange), and raw per-patch spreadsheets have not been published.
+      <a href="/research?view=sources#color-methodology">Read color methodology →</a>
+    </p>
+  </details>
 </div>
 
 <style>
@@ -310,125 +430,229 @@
     min-block-size: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
-  .scope-header {
+  .scope-notice {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+    font-size: 0.77rem;
+    color: var(--text-secondary);
     flex-shrink: 0;
   }
 
-  .header-titles h4 {
-    font-size: 0.98rem;
-    font-weight: 700;
+  .scope-notice.warn {
+    border-color: var(--accent-warning-border);
+    background: var(--accent-warning-tint);
+  }
+
+  .notice-body strong {
+    display: block;
     color: var(--text-primary);
+    font-size: 0.79rem;
+    margin-bottom: 0.1rem;
+  }
+
+  .notice-body p,
+  .scope-notice p {
     margin: 0;
+    line-height: 1.4;
   }
 
-  .header-titles .subtitle {
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    margin-top: 0.15rem;
-  }
-
-  .polar-badge {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
+  .notice-action {
+    font-size: 0.75rem;
     font-weight: 600;
-    padding: 0.25rem 0.6rem;
-    background: rgba(6, 182, 212, 0.12);
-    color: var(--accent-secondary);
-    border: 1px solid rgba(6, 182, 212, 0.25);
-    border-radius: var(--radius-full);
+    padding: 0.34rem 0.68rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent-primary);
+    color: var(--accent-primary-ink);
     white-space: nowrap;
+  }
+
+  .notice-action:hover {
+    background: var(--accent-primary-hover);
+  }
+
+  .notice-link-btn {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    white-space: nowrap;
+  }
+
+  .notice-link-btn:hover {
+    text-decoration: underline;
   }
 
   .canvas-wrapper {
     position: relative;
     width: 100%;
     flex: 1 1 0;
-    min-block-size: 260px;
+    min-block-size: 290px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at center, rgba(20, 20, 30, 0.7) 0%, rgba(10, 10, 15, 0.95) 100%);
-    border-radius: var(--radius-lg);
+    background: var(--bg-scope);
+    border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);
     overflow: hidden;
-    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
-  }
-
-  :global(.light) .canvas-wrapper {
-    background: radial-gradient(circle at center, rgba(248, 250, 252, 0.8) 0%, rgba(241, 245, 249, 0.95) 100%);
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.04);
   }
 
   .scope-canvas {
     display: block;
     width: 100%;
     height: 100%;
+    cursor: crosshair;
   }
 
-  .scope-legend {
+  .channel-hud {
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
     display: flex;
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
+    gap: 0.4rem 0.85rem;
+    padding: 0.42rem 0.68rem;
+    border-radius: var(--radius-sm);
+    background: var(--chrome-bg);
+    border: 1px solid var(--border-medium);
+    font-size: 0.74rem;
+    pointer-events: none;
+  }
+
+  .hud-channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    color: var(--text-primary);
+  }
+
+  .hud-dot,
+  .hud-series-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .hud-angle {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .hud-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.8rem;
+  }
+
+  .hud-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    color: var(--text-secondary);
+  }
+
+  .hud-film {
+    max-width: 130px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud-item strong {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+  }
+
+  .channel-bar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.3rem;
+    flex-shrink: 0;
+  }
+
+  .channel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.35rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .channel-btn:hover,
+  .channel-btn.active {
+    border-color: var(--ch-color);
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+  }
+
+  .ch-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ch-color);
+    flex-shrink: 0;
+  }
+
+  .ch-code {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.7rem;
+  }
+
+  .ch-name {
+    font-size: 0.7rem;
+  }
+
+  .film-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 0.4rem;
     flex-shrink: 0;
   }
 
-  .target-pills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem;
-  }
-
-  .target-pill {
+  .legend-chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    font-size: 0.72rem;
-    font-family: 'JetBrains Mono', monospace;
-    padding: 0.18rem 0.5rem;
-    background: var(--bg-card);
+    gap: 0.38rem;
+    padding: 0.24rem 0.58rem;
+    background: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-full);
-    color: var(--text-secondary);
-  }
-
-  .pill-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--tgt-color);
-  }
-
-  .film-chips {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  .film-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.7rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border-medium);
     border-radius: var(--radius-sm);
-    font-size: 0.75rem;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
   }
 
   .chip-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .chip-line.dashed {
+    width: 14px;
+    border-top: 2px dashed var(--chart-reference);
   }
 
   .chip-name {
@@ -436,76 +660,40 @@
     color: var(--text-primary);
   }
 
-  .chip-badge {
-    font-size: 0.65rem;
-    padding: 0.1rem 0.35rem;
-    background: rgba(245, 158, 11, 0.14);
-    color: var(--accent-warning);
-    border: 1px solid rgba(245, 158, 11, 0.28);
-    border-radius: 4px;
-    font-weight: 500;
-  }
-
-  .vectorscope-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-    padding: 0.55rem 0.75rem;
-    background: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.25);
-    border-radius: var(--radius-md);
-    font-size: 0.78rem;
-    flex-shrink: 0;
-  }
-
-  .vectorscope-notice.subtle {
-    background: rgba(139, 92, 246, 0.08);
-    border-color: rgba(139, 92, 246, 0.2);
-    color: var(--text-secondary);
-  }
-
-  .notice-icon {
-    color: var(--accent-warning);
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .notice-content strong {
-    display: block;
-    color: var(--accent-warning);
-    margin-bottom: 0.25rem;
-  }
-
-  .notice-content p {
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  .notice-tips {
-    margin-top: 0.4rem;
-    font-size: 0.75rem;
+  .chip-tag {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
     color: var(--text-muted);
   }
 
-  .geometry-note {
-    font-size: 0.73rem;
-    color: var(--text-secondary);
-    line-height: 1.45;
-    padding: 0.55rem 0.75rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
+  .scope-disclosure {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.35rem;
+    font-size: 0.74rem;
+    color: var(--text-muted);
     flex-shrink: 0;
   }
 
-  .geometry-note strong {
+  .scope-disclosure summary {
+    cursor: pointer;
+    font-weight: 500;
     color: var(--text-secondary);
+    user-select: none;
   }
 
-  @media (max-width: 640px) {
+  .scope-disclosure p {
+    margin-top: 0.35rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 720px) {
+    .ch-name {
+      display: none;
+    }
+
     .canvas-wrapper {
-      height: 300px;
+      min-block-size: 270px;
+      height: 310px;
     }
   }
 </style>

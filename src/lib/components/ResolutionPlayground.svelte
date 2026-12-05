@@ -16,104 +16,138 @@
     sourcePageUrl,
   } from "$lib/data/filmResearch";
 
-  const state = $derived(readResearchState(page.url.searchParams));
+  const rState = $derived(readResearchState(page.url.searchParams));
+  let catalogSort: "mp" | "name" = $state("mp");
+
+  const slotColors = [
+    "var(--comparison-1)",
+    "var(--comparison-2)",
+    "var(--comparison-3)",
+  ];
+
   const rows = $derived(
-    state.filmIds.map((id) => ({
+    rState.filmIds.map((id) => ({
       film: researchFilmById.get(id)!,
       relation: relationshipByFilmId.get(id),
       result: getResolution(
         id,
-        state.criterion,
-        state.scope,
-        page.url.searchParams.get(`candidate-${id}`) ?? undefined
+        rState.criterion,
+        rState.scope,
+        page.url.searchParams.get(`candidate-${id}`) ?? undefined,
       ),
-    }))
+    })),
   );
-  const catalogueRows = $derived(
-    researchFilms
+
+  const catalogueRows = $derived.by(() => {
+    const mapped = researchFilms
       .filter((f) => f.scope === "catalog")
-      .map((f) => ({
-        film: f,
-        result: getResolution(
+      .map((f) => {
+        const result = getResolution(
           f.id,
-          state.criterion,
-          state.scope,
-          page.url.searchParams.get(`candidate-${f.id}`) ?? undefined
-        ),
-      }))
-  );
+          rState.criterion,
+          rState.scope,
+          page.url.searchParams.get(`candidate-${f.id}`) ?? undefined,
+        );
+        const maxMp = result
+          ? Math.max(
+              ...result.input.cyclesPerMmRange.map(
+                (r) => calculateSampling(r, rState.width, rState.height)!.megapixels,
+              ),
+            )
+          : -1;
+        return { film: f, result, maxMp };
+      });
+    return [...mapped].sort((a, b) => {
+      if (catalogSort === "mp" && b.maxMp !== a.maxMp) return b.maxMp - a.maxMp;
+      return a.film.name.localeCompare(b.film.name);
+    });
+  });
+
   const maximum = $derived(
     Math.max(
       1,
       ...rows.flatMap((row) =>
         row.result
           ? row.result.input.cyclesPerMmRange.map(
-              (r) => calculateSampling(r, state.width, state.height)!.megapixels
+              (r) => calculateSampling(r, rState.width, rState.height)!.megapixels,
             )
-          : []
-      )
-    )
+          : [],
+      ),
+    ),
   );
-  const explanation = $derived(criteria.find((c) => c.id === state.criterion)!.explanation);
+
+  const explanation = $derived(
+    criteria.find((c) => c.id === rState.criterion)!.explanation,
+  );
 
   function selectFilm(slot: number, value: string) {
-    const ids = [...state.filmIds];
+    const ids = [...rState.filmIds];
     const existing = ids.indexOf(value);
     if (value && existing >= 0 && existing !== slot) ids[existing] = ids[slot];
     ids[slot] = value;
     updateResearchUrl({ film1: ids[0], film2: ids[1] ?? "", film3: ids[2] ?? "" });
   }
 
+  function loadIntoNextSlot(filmId: string) {
+    if (rState.filmIds.includes(filmId)) return;
+    if (rState.filmIds.length < 3) {
+      selectFilm(rState.filmIds.length, filmId);
+    } else {
+      selectFilm(2, filmId);
+    }
+  }
+
   const presets = [
+    { name: "Half-frame", width: 18, height: 24 },
     { name: "35mm", width: 36, height: 24 },
+    { name: "XPan", width: 65, height: 24 },
     { name: "6×4.5", width: 56, height: 41.5 },
     { name: "6×6", width: 56, height: 56 },
     { name: "6×7", width: 67, height: 56 },
+    { name: "6×9", width: 84, height: 56 },
   ];
 </script>
 
 <div class="resolution-playground">
-  <div class="section-heading">
-    <div>
-      <p class="kicker">01 / SIDE-BY-SIDE</p>
-      <h2>Compare film resolution by frame size</h2>
-    </div>
-    <p>Pick up to 3 films, choose a frame format and test type—the cards below update live.</p>
-  </div>
+  <!-- Unified Interactive Stage: Controls + Live Constant-Scale Frame Diagram Side-by-Side -->
+  <div class="playground-stage">
+    <div class="stage-controls">
+      <div class="film-selectors">
+        {#each [0, 1, 2] as slot}
+          <label>
+            <span class="slot-label-row">
+              <span class="slot-dot-sm" style="background: {slotColors[slot]}"></span>
+              Film 0{slot + 1}
+            </span>
+            <select
+              aria-label={`Compare film ${slot + 1}`}
+              value={rState.filmIds[slot] ?? ""}
+              onchange={(e) => selectFilm(slot, e.currentTarget.value)}
+            >
+              {#if slot === 2}
+                <option value="">Optional 3rd film</option>
+              {/if}
+              {#each researchFilms as f}
+                <option
+                  value={f.id}
+                  disabled={rState.filmIds.includes(f.id) && rState.filmIds[slot] !== f.id}
+                >
+                  {f.name}{f.scope !== "catalog" ? " · reference" : ""}
+                </option>
+              {/each}
+            </select>
+          </label>
+        {/each}
+      </div>
 
-  <!-- Unified Controls Toolbar -->
-  <div class="playground-toolbar">
-    <div class="film-selectors">
-      {#each [0, 1, 2] as slot}
-        <label>
-          Film {slot + 1}
-          <select
-            aria-label={`Compare film ${slot + 1}`}
-            value={state.filmIds[slot] ?? ""}
-            onchange={(e) => selectFilm(slot, e.currentTarget.value)}
-          >
-            {#if slot === 2}
-              <option value="">Optional 3rd film</option>
-            {/if}
-            {#each researchFilms as f}
-              <option value={f.id} disabled={state.filmIds.includes(f.id) && state.filmIds[slot] !== f.id}>
-                {f.name}{f.scope !== "catalog" ? " · supplement" : ""}
-              </option>
-            {/each}
-          </select>
-        </label>
-      {/each}
-    </div>
-
-    <div class="toolbar-subgrid">
       <fieldset>
-        <legend>Frame format ({state.width} × {state.height} mm)</legend>
+        <legend>Frame format ({rState.width} × {rState.height} mm)</legend>
         <div class="segmented">
           {#each presets as p}
             <button
               type="button"
-              class:chosen={state.width === p.width && state.height === p.height}
-              aria-pressed={state.width === p.width && state.height === p.height}
+              class:chosen={rState.width === p.width && rState.height === p.height}
+              aria-pressed={rState.width === p.width && rState.height === p.height}
               onclick={() => updateResearchUrl({ width: p.width, height: p.height })}
             >
               {p.name}
@@ -122,49 +156,118 @@
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend>Test type</legend>
-        <div class="segmented">
-          {#each criteria as c}
-            <button
-              type="button"
-              class:chosen={state.criterion === c.id}
-              aria-pressed={state.criterion === c.id}
-              onclick={() => updateResearchUrl({ criterion: c.id })}
-            >
-              {c.label}
-            </button>
-          {/each}
-        </div>
-      </fieldset>
+      <div class="sliders-inline">
+        <label>
+          <span class="slider-head">Width <strong class="tabular-nums">{rState.width} mm</strong></span>
+          <input
+            aria-label="Frame width"
+            type="range"
+            min="10"
+            max="100"
+            step="0.5"
+            value={rState.width}
+            oninput={(e) => updateResearchUrl({ width: e.currentTarget.value })}
+          />
+        </label>
+        <label>
+          <span class="slider-head">Height <strong class="tabular-nums">{rState.height} mm</strong></span>
+          <input
+            aria-label="Frame height"
+            type="range"
+            min="10"
+            max="100"
+            step="0.5"
+            value={rState.height}
+            oninput={(e) => updateResearchUrl({ height: e.currentTarget.value })}
+          />
+        </label>
+      </div>
 
-      <label>
-        Data to include
-        <select
-          aria-label="Resolution data scope"
-          value={state.scope}
-          onchange={(e) => updateResearchUrl({ scope: e.currentTarget.value })}
-        >
-          <option value="product">This film's own data only</option>
-          <option value="base">Include confirmed base films</option>
-          <option value="conditional">Include suspected base films (what-if)</option>
-        </select>
-      </label>
+      <div class="criterion-scope-row">
+        <fieldset>
+          <legend>Test criterion</legend>
+          <div class="segmented">
+            {#each criteria as c}
+              <button
+                type="button"
+                class:chosen={rState.criterion === c.id}
+                aria-pressed={rState.criterion === c.id}
+                onclick={() => updateResearchUrl({ criterion: c.id })}
+              >
+                {c.label}
+              </button>
+            {/each}
+          </div>
+        </fieldset>
+
+        <label>
+          Evidence scope
+          <select
+            aria-label="Resolution data scope"
+            value={rState.scope}
+            onchange={(e) => updateResearchUrl({ scope: e.currentTarget.value })}
+          >
+            <option value="product">This film's own data only</option>
+            <option value="base">Include confirmed base films</option>
+            <option value="conditional">Include suspected base films (what-if)</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="fine" style="margin:0;">{explanation}</p>
+      {#if rState.scope !== "product"}
+        <p class="notice" style="margin:0;">
+          {rState.scope === "conditional"
+            ? "Suspected base films are unconfirmed. Numbers reflect the parent stock's original chemistry and edition."
+            : "Base-film estimates reflect the parent stock's original chemistry and edition rather than independent retail tests."}
+        </p>
+      {/if}
     </div>
 
-    <p class="fine" style="margin:0.75rem 0 0;">{explanation}</p>
-    {#if state.scope !== "product"}
-      <p class="notice" style="margin:0.75rem 0 0;">
-        {state.scope === "conditional"
-          ? "Suspected base films are unconfirmed. These numbers come from the parent stock using its original chemistry and version."
-          : "Base-film estimates use the parent stock's original chemistry and version—they aren't independent lab tests of the respooled roll."}
+    <!-- Constant-Scale Frame Diagram Right Beside Controls -->
+    <div class="frame-stage" aria-label={`Image area ${rState.width} by ${rState.height} millimetres`}>
+      <div class="frame-ruler">CONSTANT SCALE · 35MM DASHED REFERENCE</div>
+      <svg viewBox="0 0 280 240" role="img" aria-label={`Frame rectangle, ${rState.width} by ${rState.height} millimetres`}>
+        <defs>
+          <pattern id="frame-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="currentColor" opacity=".08" />
+          </pattern>
+        </defs>
+        <rect width="280" height="240" fill="url(#frame-grid)" />
+        <!-- 35mm Ghost Reference (36x24 scaled 2.0x) -->
+        <rect
+          class="frame-ref-35"
+          x={140 - 36}
+          y={120 - 24}
+          width={72}
+          height={48}
+          rx="2"
+        />
+        <!-- Active Frame Area (scaled 2.0x) -->
+        <rect
+          class="frame-outline"
+          x={140 - rState.width}
+          y={120 - rState.height}
+          width={rState.width * 2}
+          height={rState.height * 2}
+          rx="3"
+        />
+        <text x="140" y="116" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">
+          {rState.width} × {rState.height} mm
+        </text>
+        <text x="140" y="135" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="11">
+          {(rState.width * rState.height).toLocaleString("en-US")} mm² ({((rState.width * rState.height) / 864).toFixed(2)}× 35mm)
+        </text>
+      </svg>
+      <p class="frame-scan-note tabular-nums">
+        4,000 PPI scan: ~{(((rState.width / 25.4) * 4000 * (rState.height / 25.4) * 4000) / 1e6).toFixed(1)} MP file
       </p>
-    {/if}
+    </div>
   </div>
 
-  <!-- Live Comparison Cards Immediately Visible -->
+  <!-- Live Screen Reader Announcement -->
   <p class="visually-hidden" role="status">
-    {state.width} by {state.height} millimetres. {criteria.find((c) => c.id === state.criterion)!.label}.
+    {rState.width} by {rState.height} millimetres. {criteria.find((c) => c.id === rState.criterion)!.label}.
     {rows
       .map(
         (row) =>
@@ -172,34 +275,37 @@
           ": " +
           (row.result
             ? formatRange(
-                row.result.input.cyclesPerMmRange.map((r) => calculateSampling(r, state.width, state.height)!.megapixels)
+                row.result.input.cyclesPerMmRange.map(
+                  (r) => calculateSampling(r, rState.width, rState.height)!.megapixels,
+                ),
               ) +
               " megapixels, " +
               evidenceLabel(row.result)
-            : "unavailable")
+            : "unavailable"),
       )
       .join(". ")}
   </p>
 
+  <!-- Live Comparison Cards -->
   <div class="face-off" style={`--columns: ${rows.length}`}>
     {#each rows as row, index}
-      <article
-        class="comparison-card"
-        style={`--card-accent: ${["var(--comparison-1)", "var(--comparison-2)", "var(--comparison-3)"][index]}`}
-      >
-        <header>
-          <span class="film-number">0{index + 1}</span>
+      <article class="comparison-card" style={`--card-accent: ${slotColors[index]}`}>
+        <header class="card-head">
+          <div class="card-head-top">
+            <span class="film-number-pill" style="background: {slotColors[index]}">0{index + 1}</span>
+            <span class="pill">{row.film.process}</span>
+          </div>
           <h3><a href={`/research/films/${row.film.id}`}>{row.film.name}</a></h3>
-          <span class="pill">{row.film.process}</span>
         </header>
 
-        {#if state.scope === "conditional" && row.relation && row.relation.targetIds.length > 1}
-          <label style="margin-top:0.65rem;">
+        {#if rState.scope === "conditional" && row.relation && row.relation.targetIds.length > 1}
+          <label style="margin-top:0.5rem;">
             Proposed source stock
             <select
               aria-label={`Source stock for ${row.film.name}`}
               value={page.url.searchParams.get(`candidate-${row.film.id}`) ?? row.relation.targetIds[0]}
-              onchange={(e) => updateResearchUrl({ [`candidate-${row.film.id}`]: e.currentTarget.value })}
+              onchange={(e) =>
+                updateResearchUrl({ [`candidate-${row.film.id}`]: e.currentTarget.value })}
             >
               {#each row.relation.targetIds as id}
                 <option value={id}>{researchFilmById.get(id)?.name ?? id}</option>
@@ -210,14 +316,16 @@
 
         {#if row.result}
           {@const result = row.result}
-          {@const samples = result.input.cyclesPerMmRange.map((r) => calculateSampling(r, state.width, state.height)!)}
+          {@const samples = result.input.cyclesPerMmRange.map(
+            (r) => calculateSampling(r, rState.width, rState.height)!,
+          )}
           <span class="evidence-tag" class:conditional={result.basis === "conditional"}>
             {evidenceLabel(result)}
           </span>
-          {#key `${state.criterion}-${state.width}-${state.height}-${result.input.id}-${result.basis}`}
+          {#key `${rState.criterion}-${rState.width}-${rState.height}-${result.input.id}-${result.basis}`}
             <div class="result-value">
-              <strong>~{formatRange(samples.map((s) => s.megapixels))}</strong>
-              <span>MP equivalent · {state.width} × {state.height} mm</span>
+              <strong class="tabular-nums">~{formatRange(samples.map((s) => s.megapixels))}</strong>
+              <span>MP equivalent · {rState.width} × {rState.height} mm</span>
             </div>
           {/key}
           <div class="comparison-meter" aria-hidden="true">
@@ -226,14 +334,16 @@
               style={`width:${(samples[samples.length - 1].megapixels / maximum) * 100}%`}
             ></div>
           </div>
-          <p class="sampling-dimensions">
+          <p class="sampling-dimensions tabular-nums">
             {formatRange(samples.map((s) => s.widthPixels), 0)} × {formatRange(samples.map((s) => s.heightPixels), 0)} samples · {formatRange(result.input.cyclesPerMmRange)} cycles/mm
           </p>
           <details>
             <summary>Math &amp; source page</summary>
             <p>{result.note}</p>
-            <p>Original unit: {result.input.originalUnit}. {result.input.unitInterpretation ?? "MTF frequency is stated in cycles/mm."}</p>
-            <p>MP = {state.width} × {state.height} × (2 × R)² / 1,000,000</p>
+            <p>
+              Original unit: {result.input.originalUnit}. {result.input.unitInterpretation ?? "MTF frequency is stated in cycles/mm."}
+            </p>
+            <p><code>MP = {rState.width} × {rState.height} × (2 × R)² / 1,000,000</code></p>
             <a href={sourcePageUrl(result.input)} target="_blank" rel="noreferrer">
               {result.input.page ? `Source page ${result.input.page}` : "Specification page"} ↗
             </a>
@@ -244,7 +354,9 @@
         {:else}
           <div class="unavailable">
             <strong>No data for this test</strong>
-            <p>No {criteria.find((c) => c.id === state.criterion)!.label} measurement found with the current filter.</p>
+            <p>
+              No {criteria.find((c) => c.id === rState.criterion)!.label} measurement found with the current scope.
+            </p>
             <p class="fine">{resolutionSummary(row.film.id)}</p>
           </div>
         {/if}
@@ -266,112 +378,50 @@
             </dd>
           </div>
         </dl>
-        <a class="text-link" href={`/research/films/${row.film.id}`}>Full research →</a>
+
+        <div class="card-footer-links">
+          <a class="text-link" href={`/research/films/${row.film.id}`}>Full research →</a>
+          <a class="text-link muted-link" href={`/?film=${row.film.id}`}>Color profile →</a>
+        </div>
       </article>
     {/each}
   </div>
 
-  <!-- Interactive Frame Area Sliders -->
-  <div class="section-heading face-off-heading">
-    <div>
-      <p class="kicker">02 / CUSTOM FRAME SIZE</p>
-      <h2>Fine-tune frame width &amp; height</h2>
-    </div>
-    <p>Rows highlighted above differ between your selected films. Estimates use ideal 2× Nyquist sampling.</p>
-  </div>
-
-  <div class="playground-grid">
-    <div class="controls">
-      <label>
-        Width <span>{state.width} mm</span>
-        <input
-          aria-label="Frame width"
-          type="range"
-          min="10"
-          max="100"
-          step="0.5"
-          value={state.width}
-          oninput={(e) => updateResearchUrl({ width: e.currentTarget.value })}
-        />
-      </label>
-      <label>
-        Height <span>{state.height} mm</span>
-        <input
-          aria-label="Frame height"
-          type="range"
-          min="10"
-          max="100"
-          step="0.5"
-          value={state.height}
-          oninput={(e) => updateResearchUrl({ height: e.currentTarget.value })}
-        />
-      </label>
-      <div class="dimensions">
-        <label>
-          Width (mm)
-          <input
-            aria-label="Exact frame width"
-            type="number"
-            min="10"
-            max="100"
-            step="0.5"
-            value={state.width}
-            onchange={(e) => updateResearchUrl({ width: e.currentTarget.value })}
-          />
-        </label>
-        <label>
-          Height (mm)
-          <input
-            aria-label="Exact frame height"
-            type="number"
-            min="10"
-            max="100"
-            step="0.5"
-            value={state.height}
-            onchange={(e) => updateResearchUrl({ height: e.currentTarget.value })}
-          />
-        </label>
-      </div>
-      <p class="fine">
-        Scanning a {state.width} × {state.height} mm frame at 4,000 PPI produces a ~{(((state.width / 25.4) * 4000 * (state.height / 25.4) * 4000) / 1e6).toFixed(1)}M pixel file—but higher scan DPI can't add optical detail that isn't already on the film.
-      </p>
-    </div>
-
-    <div class="frame-stage" aria-label={`Image area ${state.width} by ${state.height} millimetres`}>
-      <div class="frame-ruler">IMAGE AREA / CONSTANT SCALE</div>
-      <svg viewBox="0 0 340 240" role="img" aria-label={`Frame rectangle, ${state.width} by ${state.height} millimetres`}>
-        <defs>
-          <pattern id="frame-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M20 0H0V20" fill="none" stroke="currentColor" opacity=".1" />
-          </pattern>
-        </defs>
-        <rect width="340" height="240" fill="url(#frame-grid)" />
-        <rect
-          class="frame-outline"
-          x={170 - state.width * 1.1}
-          y={120 - state.height * 1.1}
-          width={state.width * 2.2}
-          height={state.height * 2.2}
-          rx="3"
-        />
-        <text x="170" y="116" text-anchor="middle" fill="currentColor" font-size="16">{state.width} × {state.height} mm</text>
-        <text x="170" y="138" text-anchor="middle" fill="currentColor" font-size="12">
-          {(state.width * state.height).toLocaleString("en-US")} mm² ({((state.width * state.height) / 864).toFixed(2)}× 35mm)
-        </text>
-      </svg>
-    </div>
-  </div>
-
+  <!-- Ranked All-60 Film Resolution Index -->
   <details class="resolution-catalogue">
-    <summary>Browse all {catalogueRows.length} color films at {criteria.find((c) => c.id === state.criterion)!.label} ({state.width} × {state.height} mm)</summary>
+    <summary>
+      Browse all {catalogueRows.length} color films at {criteria.find((c) => c.id === rState.criterion)!.label} ({rState.width} × {rState.height} mm)
+    </summary>
+    <div class="catalogue-sort-bar">
+      <span class="fine">Sorted by:</span>
+      <button
+        type="button"
+        class="chip-btn"
+        class:active={catalogSort === "mp"}
+        onclick={() => (catalogSort = "mp")}
+      >
+        Highest MP
+      </button>
+      <button
+        type="button"
+        class="chip-btn"
+        class:active={catalogSort === "name"}
+        onclick={() => (catalogSort = "name")}
+      >
+        Name (A–Z)
+      </button>
+    </div>
     <div class="catalogue-results">
       {#each catalogueRows as row}
+        {@const isLoaded = rState.filmIds.includes(row.film.id)}
         <div class="catalogue-row">
           <a href={`/research/films/${row.film.id}`}>{row.film.name}</a>
           {#if row.result}
-            <strong class="cat-mp">
+            <strong class="cat-mp tabular-nums">
               ~{formatRange(
-                row.result.input.cyclesPerMmRange.map((r) => calculateSampling(r, state.width, state.height)!.megapixels)
+                row.result.input.cyclesPerMmRange.map(
+                  (r) => calculateSampling(r, rState.width, rState.height)!.megapixels,
+                ),
               )} MP
             </strong>
             <span class="fine">{evidenceLabel(row.result)}</span>
@@ -379,7 +429,13 @@
             <span class="cat-mp muted">—</span>
             <span class="fine">No data for this test</span>
           {/if}
-          <button type="button" onclick={() => selectFilm(0, row.film.id)}>Load slot 1</button>
+          <button
+            type="button"
+            disabled={isLoaded}
+            onclick={() => loadIntoNextSlot(row.film.id)}
+          >
+            {isLoaded ? "Loaded" : "+ Compare"}
+          </button>
         </div>
       {/each}
     </div>

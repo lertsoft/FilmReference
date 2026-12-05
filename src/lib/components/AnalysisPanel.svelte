@@ -10,1394 +10,1477 @@
     getSupplementalDocuments,
     documentationLabels,
   } from "$lib/data/datasheetAudit";
+  import {
+    relationshipByFilmId,
+    getResolution,
+    calculateSampling,
+    formatRange,
+    documentationSummary,
+  } from "$lib/data/filmResearch";
   import { t } from "$lib/i18n";
-  import ResearchSummary from "./ResearchSummary.svelte";
 
   interface Props {
     selectedFilms: FilmStock[];
   }
+
   let { selectedFilms }: Props = $props();
-  const colors = ["#ef4444", "#f59e0b", "#8b5cf6"];
+
+  const slotColors = [
+    "var(--comparison-1)",
+    "var(--comparison-2)",
+    "var(--comparison-3)",
+  ];
+
+  const hueChannels = [
+    { key: "red" as const, label: "R", color: "var(--film-red)" },
+    { key: "yellow" as const, label: "Y", color: "var(--film-yellow)" },
+    { key: "green" as const, label: "G", color: "var(--film-green)" },
+    { key: "cyan" as const, label: "C", color: "var(--film-cyan)" },
+    { key: "blue" as const, label: "B", color: "var(--film-blue)" },
+    { key: "magenta" as const, label: "M", color: "var(--film-magenta)" },
+  ];
+
+  let panelMode: "matrix" | "dossier" = $state("matrix");
+  let activeFilmIdx = $state(0);
+
+  $effect(() => {
+    if (activeFilmIdx >= selectedFilms.length) {
+      activeFilmIdx = 0;
+    }
+  });
+
+  const showMatrix = $derived(selectedFilms.length > 1 && panelMode === "matrix");
+  const activeFilm = $derived(selectedFilms[activeFilmIdx] ?? selectedFilms[0] ?? null);
+
+  function getMtfSummary(filmId: string): string {
+    const res = getResolution(filmId, "MTF50", "base");
+    if (!res) return "—";
+    const mps = res.input.cyclesPerMmRange.map(
+      (r) => calculateSampling(r, 36, 24)!.megapixels,
+    );
+    return `~${formatRange(mps)} MP`;
+  }
+
+  function rowDiffers(values: string[]): boolean {
+    return new Set(values).size > 1;
+  }
+
+  function inspectDossier(idx: number) {
+    activeFilmIdx = idx;
+    panelMode = "dossier";
+  }
 </script>
 
 <div class="analysis-container">
   <header class="analysis-header">
-    <div class="header-icon" aria-hidden="true">
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path
-          d="M2 12l10 5 10-5"
-        />
-      </svg>
-    </div>
-    <div class="header-text">
+    <div class="header-title">
       <h2>{$t.smartAnalysis}</h2>
-      <span class="header-badge">{$t.colorScience}</span>
+      <span class="header-count tabular-nums">
+        {selectedFilms.length === 0 ? "None" : `${selectedFilms.length} active`}
+      </span>
     </div>
-  </header>
-  {#if selectedFilms.length === 0}
-    <div class="empty-state">
-      <div class="empty-icon" aria-hidden="true">
-        <svg
-          width="32"
-          height="32"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          ><circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" /></svg
-        >
-      </div>
-      <p>{$t.selectFilmPrompt}</p>
-    </div>
-  {:else}
+
     {#if selectedFilms.length > 1}
-      <div class="comparison-summary">
-        <div class="summary-title">
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M18 20V10" /><path d="M12 20V4" /><path d="M6 20v-6" />
-          </svg>
-          <span>{$t.reportedDeltaTitle} (Comparison)</span>
-        </div>
-        <div class="summary-chips">
-          {#each selectedFilms as film, idx}
-            {@const metric = film.rendition?.overallSaturationDelta}
-            <div class="summary-chip">
-              <span class="chip-color-dot" style="background: {colors[idx]}"
-              ></span>
-              <span class="chip-name">{film.name}:</span>
-              {#if metric}
-                <span
-                  class="chip-val"
-                  class:positive={metric.value > 0 &&
-                    metric.unit === "percent-delta"}
-                  class:negative={metric.value < 0}
-                >
-                  {formatMeasurement(metric)}
-                </span>
-              {:else}
-                <span class="chip-val muted">No delta</span>
-              {/if}
-            </div>
-          {/each}
-        </div>
+      <div class="mode-switch" role="tablist" aria-label="Analysis layout">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={panelMode === "matrix"}
+          class="mode-btn"
+          class:active={panelMode === "matrix"}
+          onclick={() => (panelMode = "matrix")}
+        >
+          Side-by-side
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={panelMode === "dossier"}
+          class="mode-btn"
+          class:active={panelMode === "dossier"}
+          onclick={() => (panelMode = "dossier")}
+        >
+          Dossier
+        </button>
       </div>
     {/if}
+  </header>
 
-    <div class="records">
-      {#each selectedFilms as film, i}
-        {@const evidence = evidenceByFilmId.get(film.id)}
-        {@const assumption = getAssumptionProfile(film.id)}
-        <article class="record" style={`--film-color: ${colors[i]}`}>
-          <header class="record-header">
-            <div class="record-header-left">
-              {#if film.image}
-                <img
-                  src={film.image}
-                  alt={`${film.name} film packaging`}
-                  width="160"
-                  height="160"
-                  decoding="async"
-                  class="record-thumb"
-                  loading="lazy"
-                />
-              {/if}
-              <div>
-                <span class="index">0{i + 1}</span>
-                <h3>{film.name}</h3>
-              </div>
-            </div>
-            <span class={`badge badge-${film.verificationStatus}`}
-              >{film.verificationStatus}</span
+  {#if selectedFilms.length === 0}
+    <div class="empty-state">
+      <p>{$t.selectFilmPrompt}</p>
+    </div>
+  {:else if showMatrix}
+    <!-- Side-by-Side Comparison Matrix (Zero Scroll to Compare 2-3 Films) -->
+    <div class="matrix-scroll">
+      <div class="matrix-grid" style={`--cols: ${selectedFilms.length}`}>
+        <!-- Column Headers -->
+        <div class="matrix-row header-row">
+          <div class="matrix-label">Stock</div>
+          {#each selectedFilms as film, i}
+            <button
+              type="button"
+              class="matrix-film-head"
+              onclick={() => inspectDossier(i)}
+              title={`Open full dossier for ${film.name}`}
             >
-          </header>
-          <p class="description">{film.description}</p>
-          <div class="quick-spec-strip" aria-label="Key film specifications">
-            <span class="quick-spec-pill">{film.speed.label}</span>
-            <span class="quick-spec-pill">{film.process}</span>
-            <span class="quick-spec-pill">{film.formats.join(", ")}</span>
-            <span class="quick-spec-pill">{film.type}</span>
-          </div>
-
-          <!-- Assumption Profile Card -->
-          {#if assumption}
-            {@const assumptionSource = sourceById.get(assumption.sourceId)}
-            <section class="assumption-card">
-              <div class="assumption-card-header">
-                <div class="assumption-card-title">
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                    <polyline points="2 17 12 22 22 17" />
-                    <polyline points="2 12 12 17 22 12" />
-                  </svg>
-                  <span>Estimated 6-Color Profile</span>
-                </div>
-                <span class="assumption-basis-badge {assumption.basis}">
-                  {assumption.label}
-                </span>
-              </div>
-              <p class="assumption-notes-text">{assumption.summary}</p>
-              <div class="hue-mini-grid">
-                {#each [{ label: "R", val: assumption.values.red, color: "#ef4444" }, { label: "Y", val: assumption.values.yellow, color: "#eab308" }, { label: "G", val: assumption.values.green, color: "#22c55e" }, { label: "C", val: assumption.values.cyan, color: "#06b6d4" }, { label: "B", val: assumption.values.blue, color: "#3b82f6" }, { label: "M", val: assumption.values.magenta, color: "#d946ef" }] as h}
-                  <div class="hue-mini-cell">
-                    <span class="hue-dot" style="background: {h.color}"></span>
-                    <span class="hue-label">{h.label}</span>
-                    <span class="hue-value">{h.val.toFixed(1)}x</span>
-                  </div>
-                {/each}
-              </div>
-              <details class="assumption-details" open>
-                <summary>How this estimate was made</summary>
-                <div class="assumption-breakdown">
-                  <div class="assumption-block">
-                    <span class="assumption-sublabel">What it's based on</span>
-                    <ul>
-                      {#each assumption.assumptions as item}
-                        <li>{item}</li>
-                      {/each}
-                    </ul>
-                  </div>
-                  <div class="assumption-block">
-                    <span class="assumption-sublabel">What's still unknown</span>
-                    <ul>
-                      {#each assumption.unknowns as item}
-                        <li>{item}</li>
-                      {/each}
-                    </ul>
-                  </div>
-                  {#if assumptionSource}
-                    <div class="assumption-source-row">
-                      <span>Source:</span>
-                      <a
-                        href={assumptionSource.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {assumptionSource.title} ↗
-                      </a>
-                    </div>
-                  {/if}
-                </div>
-              </details>
-            </section>
-          {/if}
-
-          <ResearchSummary filmId={film.id} />
-
-          <!-- Technical Data Sheet Card -->
-          {#if getFilmDatasheet(film.id)}
-            {@const ds = getFilmDatasheet(film.id)!}
-            {@const supplementalDocs = getSupplementalDocuments(film.id)}
-            <section class="datasheet-card">
-              <div class="datasheet-card-header">
-                <div class="datasheet-card-title">
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                    />
-                    <polyline points="14 2 14 8 20 8" />
-                    <line x1="16" y1="13" x2="8" y2="13" />
-                    <line x1="16" y1="17" x2="8" y2="17" />
-                  </svg>
-                  <span>{documentationLabels[ds.documentKind]}</span>
-                </div>
-                {#if ds.publicationCode}
-                  <span class="datasheet-code-badge">{ds.publicationCode}</span>
+              <div class="head-top">
+                <span class="slot-pill" style="background: {slotColors[i]}">0{i + 1}</span>
+                {#if film.image}
+                  <img src={film.image} alt="" width="24" height="24" class="head-thumb" loading="lazy" />
                 {/if}
               </div>
-              <p class="datasheet-title-text">{ds.title}</p>
-              {#if ds.documentKind !== "technical-data"}
-                <p class="datasheet-scope-caveat">
-                  Note: This is a {documentationLabels[ds.documentKind].toLowerCase()}, not a full technical datasheet.
-                </p>
-              {/if}
-              {#if ds.notes}
-                <p class="datasheet-notes-text">{ds.notes}</p>
-              {/if}
-              <div class="datasheet-action-row">
-                <a
-                  href={ds.path}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="datasheet-action-btn primary"
-                  download={ds.filename}
-                >
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span
-                    >Download PDF ({(ds.fileSizeBytes / 1024).toFixed(0)} KB)</span
-                  >
-                </a>
-                <a
-                  href={ds.path}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="datasheet-action-btn secondary"
-                >
-                  <span>View PDF ↗</span>
-                </a>
-                <a
-                  href={ds.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="datasheet-action-btn secondary">Source ↗</a
-                >
-              </div>
-              {#if supplementalDocs.length > 0}
-                <div class="supplemental-docs-list">
-                  <span class="assumption-sublabel">Supplemental local PDFs</span>
-                  {#each supplementalDocs as sup}
-                    <div class="supplemental-doc-row">
-                      <span>{sup.title}</span>
-                      <div class="supplemental-doc-links">
-                        <a href={`/${sup.repositoryPath.replace(/^static\//, "")}`} target="_blank" rel="noopener noreferrer">View ↗</a>
-                        <a href={`/${sup.repositoryPath.replace(/^static\//, "")}`} download>Download ({(sup.fileSizeBytes / 1024).toFixed(0)} KB)</a>
-                      </div>
-                    </div>
-                  {/each}
-                </div>
-              {/if}
-            </section>
-          {:else if getFilmDocumentation(film.id)}
-            {@const review = getFilmDocumentation(film.id)!}
-            {@const supplementalDocs = getSupplementalDocuments(film.id)}
-            <section class="datasheet-card">
-              <p class="datasheet-title-text">
-                {documentationLabels[review.status]}
-              </p>
-              <p class="datasheet-notes-text">{review.reason}</p>
-              <a
-                href="/research#datasheets"
-                class="datasheet-action-btn secondary">See research notes ↗</a
-              >
-              {#if supplementalDocs.length > 0}
-                <div class="supplemental-docs-list">
-                  <span class="assumption-sublabel">Supplemental local PDFs</span>
-                  {#each supplementalDocs as sup}
-                    <div class="supplemental-doc-row">
-                      <span>{sup.title}</span>
-                      <div class="supplemental-doc-links">
-                        <a href={`/${sup.repositoryPath.replace(/^static\//, "")}`} target="_blank" rel="noopener noreferrer">View ↗</a>
-                        <a href={`/${sup.repositoryPath.replace(/^static\//, "")}`} download>Download ({(sup.fileSizeBytes / 1024).toFixed(0)} KB)</a>
-                      </div>
-                    </div>
-                  {/each}
-                </div>
-              {/if}
-            </section>
-          {/if}
-          <!-- Reported Saturation Delta Card -->
-          <section class="delta-card">
-            <div class="delta-card-header">
-              <div class="delta-card-title">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M18 20V10" /><path d="M12 20V4" /><path
-                    d="M6 20v-6"
-                  />
-                </svg>
-                <span>{$t.reportedDeltaTitle}</span>
-              </div>
-              {#if film.rendition?.overallSaturationDelta}
-                {@const metric = film.rendition.overallSaturationDelta}
-                <span
-                  class="delta-value-badge"
-                  class:positive={metric.value > 0 &&
-                    metric.unit === "percent-delta"}
-                  class:negative={metric.value < 0}
-                >
+              <span class="head-name">{film.name}</span>
+              <span class="head-sub">{film.manufacturer}</span>
+            </button>
+          {/each}
+        </div>
+
+        <!-- ISO / Speed -->
+        <div
+          class="matrix-row"
+          class:differs={rowDiffers(selectedFilms.map((f) => f.speed.label))}
+        >
+          <div class="matrix-label">Speed</div>
+          {#each selectedFilms as film}
+            <div class="matrix-cell mono">{film.speed.label}</div>
+          {/each}
+        </div>
+
+        <!-- Process -->
+        <div
+          class="matrix-row"
+          class:differs={rowDiffers(selectedFilms.map((f) => f.process))}
+        >
+          <div class="matrix-label">Process</div>
+          {#each selectedFilms as film}
+            <div class="matrix-cell mono">{film.process}</div>
+          {/each}
+        </div>
+
+        <!-- Formats -->
+        <div
+          class="matrix-row"
+          class:differs={rowDiffers(selectedFilms.map((f) => f.formats.join(", ")))}
+        >
+          <div class="matrix-label">Formats</div>
+          {#each selectedFilms as film}
+            <div class="matrix-cell">{film.formats.join(", ")}</div>
+          {/each}
+        </div>
+
+        <!-- Reported Saturation Delta -->
+        <div
+          class="matrix-row"
+          class:differs={rowDiffers(
+            selectedFilms.map((f) =>
+              f.rendition?.overallSaturationDelta
+                ? formatMeasurement(f.rendition.overallSaturationDelta)
+                : "—",
+            ),
+          )}
+        >
+          <div class="matrix-label">Sat. Delta</div>
+          {#each selectedFilms as film, i}
+            {@const metric = film.rendition?.overallSaturationDelta}
+            <div class="matrix-cell">
+              {#if metric}
+                <strong class="mono tabular-nums" style="color: {slotColors[i]}">
                   {formatMeasurement(metric)}
-                </span>
-              {/if}
-            </div>
-
-            {#if film.rendition?.overallSaturationDelta}
-              {@const metric = film.rendition.overallSaturationDelta}
-              <!-- Diverging visual scale meter -->
-              <div class="delta-meter" aria-hidden="true">
-                <div class="delta-meter-track">
-                  <div class="delta-meter-center"></div>
-                  {#if metric.unit === "percent-difference-magnitude"}
-                    <div
-                      class="delta-meter-fill unresolved"
-                      style="left: calc(50% - {Math.min(
-                        45,
-                        Math.abs(metric.value) * 1.8,
-                      )}%); width: {Math.min(
-                        90,
-                        Math.abs(metric.value) * 3.6,
-                      )}%;"
-                    ></div>
-                  {:else if metric.value < 0}
-                    <div
-                      class="delta-meter-fill negative"
-                      style="right: 50%; width: {Math.min(
-                        48,
-                        Math.abs(metric.value) * 2,
-                      )}%;"
-                    ></div>
-                  {:else}
-                    <div
-                      class="delta-meter-fill positive"
-                      style="left: 50%; width: {Math.min(
-                        48,
-                        Math.abs(metric.value) * 2,
-                      )}%;"
-                    ></div>
-                  {/if}
-                </div>
-                <div class="delta-meter-labels">
-                  <span>-25% desaturated</span>
-                  <span class="center-label">0% baseline</span>
-                  <span>+15% saturated</span>
-                </div>
-              </div>
-
-              <div class="delta-summary-row">
-                <p class="delta-reading">
-                  {#if metric.unit === "percent-difference-magnitude"}
-                    <strong>|{metric.value}%| delta</strong> relative to digital
-                    target (polarity not stated)
-                  {:else if metric.value < 0}
-                    <strong>{Math.abs(metric.value)}% less saturated</strong> than
-                    digital target baseline
-                  {:else}
-                    <strong>{metric.value}% more saturated</strong> than digital
-                    target baseline
-                  {/if}
-                </p>
+                </strong>
                 {#if typeof metric.timestampSeconds === "number"}
                   <a
-                    class="delta-timestamp-link"
+                    class="cell-link"
                     href={`${sourceById.get(metric.sourceId)?.url}&t=${metric.timestampSeconds}s`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <polygon points="5 3 19 12 5 21 5 3" />
-                    </svg>
-                    <span
-                      >Source video {Math.floor(
-                        metric.timestampSeconds / 60,
-                      )}:{String(metric.timestampSeconds % 60).padStart(2, "0")}
-                      ↗</span
-                    >
+                    {Math.floor(metric.timestampSeconds / 60)}:{String(metric.timestampSeconds % 60).padStart(2, "0")} ↗
                   </a>
                 {/if}
-              </div>
-              <p class="fine-print">
-                <b>Method:</b>
-                {metric.method} · <b>Uncertainty:</b>
-                {metric.uncertainty === null
-                  ? metric.uncertaintyNote
-                  : `±${metric.uncertainty}%`}
-              </p>
-            {:else if film.rendition?.saturationByHue}
-              <div class="delta-notice-inline">
-                <p>
-                  No overall saturation score was reported in the video—check the Estimated profiles tab for the 6-color shape.
-                </p>
-              </div>
-            {:else}
-              <div class="delta-notice-inline">
-                <p>
-                  No saturation test data for this film yet.
-                </p>
-              </div>
-            {/if}
-          </section>
+              {:else}
+                <span class="muted">—</span>
+              {/if}
+            </div>
+          {/each}
+        </div>
 
-          <div class="spec-section-header">
-            <h4>Specs</h4>
-          </div>
-          <dl class="spec-grid">
-            <div>
-              <dt>Speed</dt>
-              <dd>{film.speed.label}</dd>
-            </div>
-            <div>
-              <dt>Process</dt>
-              <dd>{film.process}</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>{film.lifecycle}</dd>
-            </div>
-            <div>
-              <dt>Formats</dt>
-              <dd>{film.formats.join(", ")}</dd>
-            </div>
-            <div>
-              <dt>Version</dt>
-              <dd>{film.generation ?? "Not specified"}</dd>
-            </div>
-            <div>
-              <dt>Emulsion family</dt>
-              <dd>{film.emulsionFamilyId}</dd>
-            </div>
-          </dl>
-
-          <details class="supporting-details">
-            <summary>Color notes &amp; sources</summary>
-            {#if film.bestFor && film.bestFor.length}
-              <section class="block applications-block">
-                <h4>Good for</h4>
-                <div class="tag-list">
-                  {#each film.bestFor as tag}
-                    <span class="app-tag">{tag}</span>
+        <!-- 6-Color Profile Micro-Bars -->
+        <div class="matrix-row">
+          <div class="matrix-label">6-Color</div>
+          {#each selectedFilms as film}
+            {@const profile = getAssumptionProfile(film.id)}
+            <div class="matrix-cell">
+              {#if profile}
+                <div class="mini-spectrum" aria-label={`6-color profile for ${film.name}`}>
+                  {#each hueChannels as ch}
+                    {@const val = profile.values[ch.key]}
+                    <div class="spec-col" title={`${ch.label}: ${val.toFixed(2)}×`}>
+                      <div class="spec-bar-track">
+                        <div
+                          class="spec-bar-fill"
+                          style="height: {Math.min(100, (val / 1.5) * 100)}%; background: {ch.color}"
+                        ></div>
+                      </div>
+                      <span class="spec-ch">{ch.label}</span>
+                    </div>
                   {/each}
                 </div>
-                <p class="fine-print">
-                  Based on manufacturer and photographer notes, not lab tests.
-                </p>
-              </section>
+                <span class="cell-caption">{profile.label}</span>
+              {:else}
+                <span class="muted">—</span>
+              {/if}
+            </div>
+          {/each}
+        </div>
+
+        <!-- MTF50 35mm Resolution -->
+        <div
+          class="matrix-row"
+          class:differs={rowDiffers(selectedFilms.map((f) => getMtfSummary(f.id)))}
+        >
+          <div class="matrix-label">MTF50 35mm</div>
+          {#each selectedFilms as film}
+            <div class="matrix-cell mono">{getMtfSummary(film.id)}</div>
+          {/each}
+        </div>
+
+        <!-- Base Film -->
+        <div
+          class="matrix-row"
+          class:differs={rowDiffers(
+            selectedFilms.map((f) => relationshipByFilmId.get(f.id)?.candidate ?? "Standalone"),
+          )}
+        >
+          <div class="matrix-label">Base Film</div>
+          {#each selectedFilms as film}
+            {@const rel = relationshipByFilmId.get(film.id)}
+            <div class="matrix-cell">
+              {#if rel}
+                <span>{rel.candidate}</span>
+                <span class="cell-caption">{rel.established ? "Confirmed" : "Suspected"}</span>
+              {:else}
+                <span class="muted">None recorded</span>
+              {/if}
+            </div>
+          {/each}
+        </div>
+
+        <!-- Datasheet / Links -->
+        <div class="matrix-row">
+          <div class="matrix-label">Datasheet</div>
+          {#each selectedFilms as film, i}
+            {@const ds = getFilmDatasheet(film.id)}
+            <div class="matrix-cell cell-actions">
+              {#if ds}
+                <a
+                  href={ds.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cell-pdf-btn"
+                >
+                  PDF ({(ds.fileSizeBytes / 1024).toFixed(0)} KB) ↗
+                </a>
+              {:else}
+                <span class="muted">No PDF</span>
+              {/if}
+              <button
+                type="button"
+                class="cell-dossier-btn"
+                onclick={() => inspectDossier(i)}
+              >
+                Full notes →
+              </button>
+            </div>
+          {/each}
+        </div>
+      </div>
+
+      <p class="matrix-footnote">
+        Shaded rows mark differences between selected stocks. Click any stock header to open its full dossier, video evidence, and sources.
+      </p>
+    </div>
+  {:else if activeFilm}
+    <!-- Focused Single-Film Dossier (with Quick Switcher when 2-3 selected) -->
+    {@const film = activeFilm}
+    {@const slotIdx = selectedFilms.findIndex((f) => f.id === film.id)}
+    {@const evidence = evidenceByFilmId.get(film.id)}
+    {@const assumption = getAssumptionProfile(film.id)}
+    {@const relation = relationshipByFilmId.get(film.id)}
+    {@const mtfResult = getResolution(film.id, "MTF50", "base")}
+    {@const ds = getFilmDatasheet(film.id)}
+    {@const supplementalDocs = getSupplementalDocuments(film.id)}
+
+    {#if selectedFilms.length > 1}
+      <div class="dossier-tabs" role="tablist" aria-label="Select film dossier">
+        {#each selectedFilms as f, idx}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === activeFilmIdx}
+            class="dossier-tab"
+            class:active={idx === activeFilmIdx}
+            onclick={() => (activeFilmIdx = idx)}
+          >
+            <span class="tab-dot" style="background: {slotColors[idx]}" aria-hidden="true"></span>
+            <span class="tab-label">{f.name}</span>
+          </button>
+        {/each}
+      </div>
+    {/if}
+
+    <div class="dossier-scroll">
+      <article class="dossier">
+        <header class="dossier-head">
+          <div class="dossier-identity">
+            {#if film.image}
+              <img
+                src={film.image}
+                alt={`${film.name} film packaging`}
+                width="42"
+                height="42"
+                decoding="async"
+                class="dossier-thumb"
+                loading="lazy"
+              />
+            {/if}
+            <div class="dossier-titles">
+              <div class="title-line">
+                <span class="slot-pill" style="background: {slotColors[slotIdx >= 0 ? slotIdx : 0]}">
+                  0{(slotIdx >= 0 ? slotIdx : 0) + 1}
+                </span>
+                <h3>{film.name}</h3>
+              </div>
+              <span class="dossier-sub">
+                {film.manufacturer} · {film.type}
+              </span>
+            </div>
+          </div>
+          <span class={`status-badge status-${film.verificationStatus}`}>
+            {film.verificationStatus}
+          </span>
+        </header>
+
+        <p class="dossier-desc">{film.description}</p>
+
+        <!-- Single Unified Specification Grid (No Duplication) -->
+        <dl class="spec-grid">
+          <div>
+            <dt>Speed</dt>
+            <dd class="mono">{film.speed.label}</dd>
+          </div>
+          <div>
+            <dt>Process</dt>
+            <dd class="mono">{film.process}</dd>
+          </div>
+          <div>
+            <dt>Formats</dt>
+            <dd>{film.formats.join(", ")}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{film.lifecycle}</dd>
+          </div>
+          <div>
+            <dt>MTF50 (35mm)</dt>
+            <dd class="mono">
+              {#if mtfResult}
+                ~{formatRange(
+                  mtfResult.input.cyclesPerMmRange.map(
+                    (r) => calculateSampling(r, 36, 24)!.megapixels,
+                  ),
+                )} MP
+              {:else}
+                —
+              {/if}
+            </dd>
+          </div>
+          <div>
+            <dt>Base film</dt>
+            <dd>{relation ? relation.candidate : "None recorded"}</dd>
+          </div>
+        </dl>
+
+        <!-- 6-Color Profile Breakdown -->
+        {#if assumption}
+          {@const assumptionSource = sourceById.get(assumption.sourceId)}
+          <section class="dossier-block">
+            <div class="block-head">
+              <h4>6-Color Profile</h4>
+              <span class="basis-pill">{assumption.label}</span>
+            </div>
+            <p class="block-copy">{assumption.summary}</p>
+            <div class="hue-bars">
+              {#each hueChannels as ch}
+                {@const val = assumption.values[ch.key]}
+                <div class="hue-row">
+                  <span class="hue-code" style="color: {ch.color}">{ch.label}</span>
+                  <div class="hue-track">
+                    <div class="hue-ref-mark" aria-hidden="true"></div>
+                    <div
+                      class="hue-fill"
+                      style="width: {Math.min(100, (val / 1.6) * 100)}%; background: {ch.color}"
+                    ></div>
+                  </div>
+                  <span class="hue-val tabular-nums">{val.toFixed(2)}×</span>
+                </div>
+              {/each}
+            </div>
+            <details class="inline-disclosure">
+              <summary>How this profile was estimated</summary>
+              <div class="disclosure-body">
+                <p class="sub-heading">Basis</p>
+                <ul>
+                  {#each assumption.assumptions as item}
+                    <li>{item}</li>
+                  {/each}
+                </ul>
+                <p class="sub-heading">Unknowns</p>
+                <ul>
+                  {#each assumption.unknowns as item}
+                    <li>{item}</li>
+                  {/each}
+                </ul>
+                {#if assumptionSource}
+                  <p class="source-row">
+                    Source:
+                    <a href={assumptionSource.url} target="_blank" rel="noopener noreferrer">
+                      {assumptionSource.title} ↗
+                    </a>
+                  </p>
+                {/if}
+              </div>
+            </details>
+          </section>
+        {/if}
+
+        <!-- Reported Saturation Delta -->
+        <section class="dossier-block">
+          <div class="block-head">
+            <h4>{$t.reportedDeltaTitle}</h4>
+            {#if film.rendition?.overallSaturationDelta}
+              {@const metric = film.rendition.overallSaturationDelta}
+              <span class="delta-badge tabular-nums">
+                {formatMeasurement(metric)}
+              </span>
+            {/if}
+          </div>
+
+          {#if film.rendition?.overallSaturationDelta}
+            {@const metric = film.rendition.overallSaturationDelta}
+            <div class="delta-meter" aria-hidden="true">
+              <div class="delta-track">
+                <div class="delta-center"></div>
+                {#if metric.unit === "percent-difference-magnitude"}
+                  <div
+                    class="delta-fill unresolved"
+                    style="left: calc(50% - {Math.min(44, Math.abs(metric.value) * 1.8)}%); width: {Math.min(88, Math.abs(metric.value) * 3.6)}%;"
+                  ></div>
+                {:else if metric.value < 0}
+                  <div
+                    class="delta-fill negative"
+                    style="right: 50%; width: {Math.min(48, Math.abs(metric.value) * 1.9)}%;"
+                  ></div>
+                {:else}
+                  <div
+                    class="delta-fill positive"
+                    style="left: 50%; width: {Math.min(48, Math.abs(metric.value) * 1.9)}%;"
+                  ></div>
+                {/if}
+              </div>
+              <div class="delta-axis">
+                <span>-25%</span>
+                <span>0%</span>
+                <span>+15%</span>
+              </div>
+            </div>
+
+            <div class="delta-meta-row">
+              <p class="block-copy">
+                {#if metric.unit === "percent-difference-magnitude"}
+                  <strong>|{metric.value}%| delta</strong> vs. digital target (sign not stated)
+                {:else if metric.value < 0}
+                  <strong>{Math.abs(metric.value)}% less saturated</strong> than digital target
+                {:else}
+                  <strong>{metric.value}% more saturated</strong> than digital target
+                {/if}
+              </p>
+              {#if typeof metric.timestampSeconds === "number"}
+                <a
+                  class="timestamp-link"
+                  href={`${sourceById.get(metric.sourceId)?.url}&t=${metric.timestampSeconds}s`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Video {Math.floor(metric.timestampSeconds / 60)}:{String(metric.timestampSeconds % 60).padStart(2, "0")} ↗
+                </a>
+              {/if}
+            </div>
+            <p class="fine-note">
+              Method: {metric.method} · Uncertainty: {metric.uncertainty === null ? metric.uncertaintyNote : `±${metric.uncertainty}%`}
+            </p>
+          {:else}
+            <p class="block-copy muted">
+              No overall saturation delta published for this stock yet.
+            </p>
+          {/if}
+        </section>
+
+        <!-- Datasheet & Research Links -->
+        <section class="dossier-block">
+          <div class="block-head">
+            <h4>{ds ? documentationLabels[ds.documentKind] : "Datasheet & Research"}</h4>
+            {#if ds?.publicationCode}
+              <span class="basis-pill mono">{ds.publicationCode}</span>
+            {/if}
+          </div>
+
+          {#if ds}
+            <p class="doc-title">{ds.title}</p>
+            {#if ds.notes}
+              <p class="block-copy">{ds.notes}</p>
+            {/if}
+            <div class="action-row">
+              <a
+                href={ds.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+                download={ds.filename}
+              >
+                Download PDF ({(ds.fileSizeBytes / 1024).toFixed(0)} KB)
+              </a>
+              <a
+                href={ds.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                View ↗
+              </a>
+              <a href={`/research/films/${film.id}`} class="btn-secondary">
+                Full research →
+              </a>
+            </div>
+          {:else}
+            {@const review = getFilmDocumentation(film.id)}
+            <p class="block-copy">
+              {review ? review.reason : documentationSummary(film.id)}
+            </p>
+            <div class="action-row">
+              <a href={`/research/films/${film.id}`} class="btn-secondary">
+                Full research →
+              </a>
+              <a href={`/research?view=resolution&film1=${film.id}`} class="btn-secondary">
+                Resolution playground →
+              </a>
+            </div>
+          {/if}
+
+          {#if supplementalDocs.length > 0}
+            <div class="supp-list">
+              <span class="sub-heading">Supplemental PDFs</span>
+              {#each supplementalDocs as sup}
+                <div class="supp-row">
+                  <span>{sup.title}</span>
+                  <a
+                    href={`/${sup.repositoryPath.replace(/^static\//, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View ↗
+                  </a>
+                </div>
+              {/each}
+            </div>
+          {/if}
+        </section>
+
+        <!-- Supporting Notes, PARVEC Evidence & Sources -->
+        <details class="inline-disclosure supporting">
+          <summary>Color notes, video evidence &amp; sources</summary>
+          <div class="disclosure-body">
+            {#if film.bestFor?.length}
+              <p class="sub-heading">Common uses (manufacturer &amp; photographer notes)</p>
+              <div class="tag-list">
+                {#each film.bestFor as tag}
+                  <span class="tag-pill">{tag}</span>
+                {/each}
+              </div>
             {/if}
 
             {#if film.rendition}
-              <section class="block rendition-block">
-                <h4>PARVEC Part 1 Color Test</h4>
-                <p>{film.rendition.summary}</p>
-                {#if film.rendition.saturationByHue}
-                  <div class="metric">
-                    <strong>Six-axis overlay</strong><span
-                      >Source-linked saturation ratios; uncertainty is recorded
-                      per channel.</span
-                    >
-                  </div>
-                {/if}
-                {#if film.rendition.hueObservations.length}
-                  <dl class="observations">
-                    {#each film.rendition.hueObservations as observation}<div>
-                        <dt>{observation.family}</dt>
-                        <dd>{observation.observation}</dd>
-                      </div>{/each}
-                  </dl>
-                {/if}
-                <details>
-                  <summary>Test setup &amp; limits</summary>
-                  <p>{film.rendition.methodology}</p>
-                  <ul>
-                    {#each film.rendition.limitations as limitation}<li>
-                        {limitation}
-                      </li>{/each}
-                  </ul>
-                </details>
-              </section>
-            {:else}
-              <section class="block withheld">
-                <b>Specs only for now.</b> We don't have color test measurements for this film yet, so no numeric score is shown.
-              </section>
+              <p class="sub-heading">PARVEC Part 1 observations</p>
+              <p class="block-copy">{film.rendition.summary}</p>
+              {#if film.rendition.hueObservations.length}
+                <dl class="obs-list">
+                  {#each film.rendition.hueObservations as obs}
+                    <div>
+                      <dt>{obs.family}</dt>
+                      <dd>{obs.observation}</dd>
+                    </div>
+                  {/each}
+                </dl>
+              {/if}
             {/if}
 
             {#if evidence}
-              <section class="block evidence">
-                <div class="evidence-heading">
-                  <h4>PARVEC video frame</h4>
-                  <span>{evidence.timestampLabel}</span>
+              <p class="sub-heading">PARVEC video frame ({evidence.timestampLabel})</p>
+              {#if evidence.rightsStatus === "cleared" && evidence.publicPath}
+                <img
+                  src={evidence.publicPath}
+                  width={evidence.cropDimensions.width}
+                  height={evidence.cropDimensions.height}
+                  decoding="async"
+                  alt={`${film.name} vectorscope analysis frame at ${evidence.timestampLabel}`}
+                  class="evidence-img"
+                  loading="lazy"
+                />
+              {:else}
+                <div class="rights-row">
+                  <span>Frame archived locally</span>
+                  <a href={evidence.deepLink} target="_blank" rel="noopener noreferrer">
+                    Watch at {evidence.timestampLabel} ↗
+                  </a>
                 </div>
-                {#if evidence.rightsStatus === "cleared" && evidence.publicPath}
-                  <img
-                    src={evidence.publicPath}
-                    width={evidence.cropDimensions.width}
-                    height={evidence.cropDimensions.height}
-                    decoding="async"
-                    alt={`${film.name} vectorscope analysis frame from PARVEC at ${evidence.timestampLabel}`}
-                    loading="lazy"
-                  />
-                {:else}
-                  <div class="rights-gate">
-                    <span
-                      >Screenshot archived locally for reference</span
-                    ><a
-                      href={evidence.deepLink}
-                      target="_blank"
-                      rel="noopener noreferrer">Watch at {evidence.timestampLabel} ↗</a
-                    >
-                  </div>
-                {/if}
-                <p class="fine-print">
-                  Captured {evidence.capturedAt} · {evidence.cropDimensions
-                    .width}×{evidence.cropDimensions.height} JPEG · SHA-256 {evidence.cropSha256.slice(
-                    0,
-                    12,
-                  )}…
-                </p>
-              </section>
+              {/if}
+              <p class="fine-note">
+                {evidence.capturedAt} · {evidence.cropDimensions.width}×{evidence.cropDimensions.height} · SHA-256 {evidence.cropSha256.slice(0, 12)}…
+              </p>
             {/if}
 
-            <section class="block sources">
-              <h4>Specification sources</h4>
-              <ul>
-                {#each film.specificationSourceIds as sourceId}
-                  {@const source = sourceById.get(sourceId)}
-                  {#if source}<li>
-                      <a
-                        href={source.url}
-                        target="_blank"
-                        rel="noopener noreferrer">{source.title} ↗</a
-                      ><span
-                        >{source.official
-                          ? "first-party"
-                          : "research source"}</span
-                      >
-                    </li>{/if}
-                {/each}
-              </ul>
-            </section>
-          </details>
-        </article>
-      {/each}
+            <p class="sub-heading">Specification sources</p>
+            <ul class="source-list">
+              {#each film.specificationSourceIds as sourceId}
+                {@const source = sourceById.get(sourceId)}
+                {#if source}
+                  <li>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>
+                    <span class="source-kind">{source.official ? "first-party" : "research"}</span>
+                  </li>
+                {/if}
+              {/each}
+            </ul>
+          </div>
+        </details>
+      </article>
     </div>
   {/if}
 </div>
 
 <style>
-  .supporting-details {
-    border-top: 1px solid var(--border-medium);
-    margin-top: 1rem;
-  }
-  .supporting-details > summary {
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 0.75rem 0;
-    color: var(--text-primary);
-  }
-
   .analysis-container {
     height: 100%;
     min-block-size: 0;
     display: flex;
     flex-direction: column;
   }
+
   .analysis-header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 0.65rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.6rem;
     border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 0.65rem;
-    margin-bottom: 0.75rem;
     flex-shrink: 0;
   }
-  .header-icon {
+
+  .header-title {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    background: var(--bg-elevated);
-    border-radius: 8px;
-    color: var(--accent-primary);
-    flex-shrink: 0;
+    gap: 0.45rem;
   }
-  .header-text h2 {
-    font-size: 0.96rem;
+
+  .header-title h2 {
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--text-primary);
-    margin: 0 0 0.1rem;
-  }
-  .header-badge {
-    font-size: 0.72rem;
-    color: var(--accent-primary);
-    background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
-  }
-  .badge,
-  dt,
-  .fine-print {
-    font-family: "JetBrains Mono", monospace;
+    margin: 0;
   }
 
-  /* Comparison summary strip */
-  .comparison-summary {
-    background: var(--bg-card);
+  .header-count {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.1rem 0.42rem;
+    border-radius: var(--radius-full);
+    background: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 0.6rem 0.75rem;
-    margin-bottom: 0.85rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  .summary-title {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
     color: var(--text-muted);
-    font-weight: 600;
   }
-  .summary-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .summary-chip {
+
+  .mode-switch {
     display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: var(--bg-elevated);
+    background: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    padding: 0.2rem 0.45rem;
-    font-size: 0.7rem;
-  }
-  .chip-color-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-  }
-  .chip-name {
-    color: var(--text-secondary);
-    font-size: 0.65rem;
-  }
-  .chip-val {
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 600;
-    font-size: 0.7rem;
-  }
-  .chip-val.positive {
-    color: var(--accent-warning);
-  }
-  .chip-val.negative {
-    color: var(--accent-secondary);
-  }
-  .chip-val.muted {
-    color: var(--text-muted);
-    font-weight: normal;
-    font-size: 0.65rem;
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
   }
 
-  .records {
+  .mode-btn {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.24rem 0.56rem;
+    border-radius: 4px;
+    color: var(--text-secondary);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .mode-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .mode-btn.active {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .empty-state {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+  }
+
+  /* Matrix View */
+  .matrix-scroll,
+  .dossier-scroll {
     flex: 1 1 0;
     min-block-size: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
-    display: grid;
-    align-content: start;
-    gap: 1.1rem;
-    padding-right: 0.3rem;
-  }
-  .record {
-    border: 1px solid var(--border-subtle);
-    border-left: 3px solid var(--film-color);
-    border-radius: 10px;
-    background: var(--bg-secondary);
-    padding: 1.1rem;
-    min-width: 0;
-  }
-  .record-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem;
-  }
-  .record-header-left {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    min-width: 0;
-  }
-  .record-thumb {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-    border-radius: 6px;
-    background: var(--bg-card);
-    padding: 2px;
-    border: 1px solid var(--border-subtle);
-    flex-shrink: 0;
-  }
-  .record-header h3 {
-    font-size: 1.05rem;
-    line-height: 1.25;
-    margin: 0;
-    font-weight: 600;
-  }
-  .index {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--film-color);
-  }
-  .badge {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    border: 1px solid currentColor;
-    border-radius: 4px;
-    padding: 0.2rem 0.45rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
-  }
-  .badge-estimated,
-  .badge-conflicting {
-    color: var(--accent-warning);
-  }
-  .badge-verified,
-  .badge-reported {
-    color: var(--accent-success);
-  }
-  .measurement-source {
-    font-size: 0.8rem;
-  }
-  .description {
-    color: var(--text-primary);
-    line-height: 1.62;
-    font-size: 0.9rem;
-    margin: 0.75rem 0 0.65rem;
-  }
-  .quick-spec-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-bottom: 0.85rem;
-  }
-  .quick-spec-pill {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: 5px;
-    padding: 0.2rem 0.5rem;
+    padding-right: 0.25rem;
   }
 
-  /* Assumption Profile Card */
-  .assumption-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 0.9rem 0.95rem;
-    margin: 0.85rem 0;
-    border-left: 3px solid var(--film-color);
-  }
-  .assumption-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .assumption-card-title {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-secondary);
-    font-weight: 600;
-  }
-  .assumption-basis-badge {
-    font-size: 0.72rem;
-    font-family: "JetBrains Mono", monospace;
-    padding: 0.16rem 0.5rem;
-    border-radius: 4px;
-    letter-spacing: 0.02em;
-  }
-  .assumption-basis-badge.parvec-visual-transcription {
-    background: rgba(245, 158, 11, 0.14);
-    color: var(--accent-warning);
-    border: 1px solid rgba(245, 158, 11, 0.28);
-  }
-  .assumption-basis-badge.datasheet-qualitative-estimate {
-    background: rgba(6, 182, 212, 0.12);
-    color: var(--accent-secondary);
-    border: 1px solid rgba(6, 182, 212, 0.25);
-  }
-  .assumption-basis-badge.base-stock-analogy-estimate {
-    background: rgba(139, 92, 246, 0.12);
-    color: #a78bfa;
-    border: 1px solid rgba(139, 92, 246, 0.28);
-  }
-  .assumption-basis-badge.editorial-qualitative-estimate {
-    background: rgba(148, 163, 184, 0.14);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-medium);
-  }
-  .assumption-notes-text {
-    font-size: 0.84rem;
-    color: var(--text-primary);
-    opacity: 0.92;
-    line-height: 1.55;
-    margin: 0.55rem 0 0.75rem;
-  }
-  .assumption-details {
-    margin-top: 0.75rem;
-  }
-  .assumption-details > summary {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--accent-primary);
-  }
-  .assumption-breakdown {
-    margin-top: 0.55rem;
-    padding-top: 0.55rem;
-    border-top: 1px solid var(--border-subtle);
+  .matrix-grid {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
-  }
-  .assumption-block {
-    background: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    padding: 0.55rem 0.7rem;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-secondary);
   }
-  .assumption-sublabel {
-    display: block;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-secondary);
+
+  .matrix-row {
+    display: grid;
+    grid-template-columns: 78px repeat(var(--cols), minmax(0, 1fr));
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .matrix-row:last-child {
+    border-bottom: 0;
+  }
+
+  .matrix-row.differs {
+    background: var(--bg-card);
+  }
+
+  .header-row {
+    background: var(--bg-card);
+  }
+
+  .matrix-label {
+    padding: 0.5rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
     font-weight: 600;
-    margin-bottom: 0.35rem;
-  }
-  .assumption-block ul {
-    margin: 0;
-    padding-left: 1.1rem;
-    font-size: 0.81rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
-  }
-  .assumption-block li + li {
-    margin-top: 0.35rem;
-  }
-  .assumption-source-row {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-  }
-  .assumption-source-row a {
-    color: var(--accent-primary);
-    text-decoration: none;
-  }
-  .assumption-source-row a:hover {
-    text-decoration: underline;
-  }
-  .datasheet-scope-caveat {
-    font-size: 0.8rem;
-    color: var(--accent-warning);
-    margin: 0.3rem 0 0.45rem;
-    line-height: 1.45;
-  }
-  .supplemental-docs-list {
-    margin-top: 0.75rem;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-  .supplemental-doc-row {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    margin-top: 0.35rem;
+    border-right: 1px solid var(--border-subtle);
   }
-  .supplemental-doc-links {
+
+  .matrix-film-head {
+    padding: 0.55rem;
     display: flex;
-    gap: 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.22rem;
+    text-align: left;
+    border-right: 1px solid var(--border-subtle);
+    transition: background-color var(--transition-fast);
   }
-  .supplemental-doc-links a {
+
+  .matrix-film-head:last-child {
+    border-right: 0;
+  }
+
+  .matrix-film-head:hover {
+    background: var(--bg-card-hover);
+  }
+
+  .head-top {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .head-thumb {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+    padding: 1px;
+  }
+
+  .head-name {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+
+  .head-sub {
+    font-size: 0.67rem;
+    color: var(--text-muted);
+  }
+
+  .slot-pill {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    font-weight: 700;
+    padding: 0.08rem 0.34rem;
+    border-radius: 4px;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .matrix-cell {
+    padding: 0.5rem 0.55rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.18rem;
+    border-right: 1px solid var(--border-subtle);
+    min-width: 0;
+  }
+
+  .matrix-cell:last-child {
+    border-right: 0;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .muted {
+    color: var(--text-muted);
+  }
+
+  .cell-caption {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .cell-link {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
     color: var(--accent-primary);
-    text-decoration: none;
   }
-  .supplemental-doc-links a:hover {
-    text-decoration: underline;
-  }
-  .hue-mini-grid {
+
+  .mini-spectrum {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 0.4rem;
+    gap: 3px;
+    align-items: end;
+    height: 40px;
   }
-  .hue-mini-cell {
+
+  .spec-col {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.2rem;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    padding: 0.4rem 0.25rem;
+    gap: 2px;
+    height: 100%;
   }
-  .hue-mini-cell .hue-dot {
+
+  .spec-bar-track {
+    width: 100%;
+    flex: 1;
+    background: var(--bg-elevated);
+    border-radius: 2px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .spec-bar-fill {
+    width: 100%;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .spec-ch {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: var(--text-muted);
+    line-height: 1;
+  }
+
+  .cell-actions {
+    gap: 0.3rem;
+  }
+
+  .cell-pdf-btn {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+  }
+
+  .cell-pdf-btn:hover {
+    text-decoration: underline;
+  }
+
+  .cell-dossier-btn {
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .cell-dossier-btn:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+  }
+
+  .matrix-footnote {
+    margin-top: 0.65rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Dossier View */
+  .dossier-tabs {
+    display: flex;
+    gap: 0.3rem;
+    margin-bottom: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .dossier-tab {
+    flex: 1;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.36rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .dossier-tab:hover {
+    color: var(--text-primary);
+    border-color: var(--border-medium);
+  }
+
+  .dossier-tab.active {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .tab-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-  }
-  .hue-mini-cell .hue-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-  }
-  .hue-mini-cell .hue-value {
-    font-size: 0.78rem;
-    font-weight: 600;
-    font-family: "JetBrains Mono", monospace;
-    color: var(--text-primary);
+    flex-shrink: 0;
   }
 
-  /* Reported Delta Card */
-  .delta-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 0.9rem 0.95rem;
-    margin: 0.85rem 0;
-    border-left: 3px solid var(--film-color);
-  }
-  .delta-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-  .delta-card-title {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-secondary);
-    font-weight: 600;
-  }
-  .delta-value-badge {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.82rem;
-    font-weight: 700;
-    padding: 0.15rem 0.45rem;
-    border-radius: 5px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    color: var(--film-color);
-  }
-  .delta-value-badge.positive {
-    color: var(--accent-warning);
-    background: rgba(245, 158, 11, 0.1);
-    border-color: rgba(245, 158, 11, 0.3);
-  }
-  .delta-value-badge.negative {
-    color: var(--accent-secondary);
-    background: rgba(6, 182, 212, 0.1);
-    border-color: rgba(6, 182, 212, 0.3);
-  }
-
-  .delta-meter {
-    margin: 0.55rem 0 0.35rem;
-  }
-  .delta-meter-track {
-    position: relative;
-    height: 7px;
-    background: var(--bg-elevated);
-    border-radius: 4px;
+  .tab-label {
+    white-space: nowrap;
     overflow: hidden;
-    border: 1px solid var(--border-subtle);
-  }
-  .delta-meter-center {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--text-muted);
-    opacity: 0.6;
-    z-index: 2;
-  }
-  .delta-meter-fill {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    border-radius: 3px;
-    z-index: 1;
-    transition: width 0.3s ease;
-  }
-  .delta-meter-fill.negative {
-    background: linear-gradient(90deg, #3b82f6, #06b6d4);
-  }
-  .delta-meter-fill.positive {
-    background: linear-gradient(90deg, #f59e0b, #ef4444);
-  }
-  .delta-meter-fill.unresolved {
-    background: linear-gradient(90deg, #8b5cf6, #ec4899);
-  }
-  .delta-meter-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.68rem;
-    color: var(--text-secondary);
-    font-family: "JetBrains Mono", monospace;
-    margin-top: 0.25rem;
-  }
-  .center-label {
-    text-align: center;
-    color: var(--text-secondary);
+    text-overflow: ellipsis;
   }
 
-  .delta-summary-row {
+  .dossier {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    margin-top: 0.55rem;
+    gap: 0.8rem;
   }
-  .delta-reading {
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin: 0;
+
+  .dossier-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem;
   }
-  .delta-reading strong {
-    color: var(--text-primary);
-  }
-  .delta-timestamp-link {
-    display: inline-flex;
+
+  .dossier-identity {
+    display: flex;
     align-items: center;
-    gap: 0.35rem;
-    font-size: 0.76rem;
-    color: var(--accent-primary);
-    font-family: "JetBrains Mono", monospace;
-    text-decoration: none;
-    padding: 0.25rem 0.55rem;
-    background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent);
-    border-radius: 5px;
-    width: fit-content;
-    transition: background 0.2s ease;
+    gap: 0.6rem;
+    min-width: 0;
   }
-  .delta-timestamp-link:hover {
-    background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-    text-decoration: underline;
+
+  .dossier-thumb {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 7px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 2px;
+    flex-shrink: 0;
   }
-  .delta-notice-inline {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    font-style: italic;
-    padding: 0.3rem 0;
+
+  .dossier-titles {
+    min-width: 0;
   }
-  .delta-notice-inline p {
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .title-line h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
     margin: 0;
+  }
+
+  .dossier-sub {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 0.12rem;
+  }
+
+  .status-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.16rem 0.44rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-medium);
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .status-verified,
+  .status-reported {
+    color: var(--accent-success);
+    border-color: rgba(52, 179, 126, 0.35);
+  }
+
+  .status-estimated,
+  .status-conflicting {
+    color: var(--accent-warning);
+    border-color: var(--accent-warning-border);
+  }
+
+  .dossier-desc {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
   }
 
   .spec-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .spec-grid div {
-    padding: 0.65rem 0.75rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .spec-grid div:nth-child(odd) {
-    border-right: 1px solid var(--border-subtle);
-  }
-  dt {
-    color: var(--text-muted);
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  dd {
-    font-size: 0.84rem;
-    color: var(--text-primary);
-    overflow-wrap: anywhere;
-    margin-top: 0.2rem;
-  }
-  .block {
-    border-top: 1px solid var(--border-subtle);
-    margin-top: 1rem;
-    padding-top: 0.85rem;
-  }
-  .block h4 {
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin-bottom: 0.5rem;
-  }
-  .block p,
-  .block li {
-    color: var(--text-secondary);
-    font-size: 0.82rem;
-    line-height: 1.55;
-  }
-  .metric {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    margin: 0.75rem 0;
-    padding: 0.75rem;
-    background: var(--bg-card);
-    border-left: 2px solid var(--film-color);
-  }
-  .approximate-metric {
-    border-left-style: dashed;
-  }
-  .metric strong {
-    color: var(--film-color);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 1.05rem;
-    overflow-wrap: anywhere;
-  }
-  .metric span {
-    color: var(--text-secondary);
-    font-size: 0.76rem;
-  }
-  .withheld {
-    border: 1px dashed var(--border-medium);
-    padding: 0.75rem;
-    color: var(--text-secondary);
-    font-size: 0.8rem;
-    line-height: 1.5;
-  }
-  .observations div {
-    margin-top: 0.65rem;
-  }
-  details {
-    margin-top: 0.8rem;
-  }
-  summary {
-    cursor: pointer;
-    color: var(--accent-primary);
-    font-size: 0.8rem;
-  }
-  details p,
-  details ul {
-    margin-top: 0.5rem;
-  }
-  details ul {
-    padding-left: 1rem;
-  }
-  .evidence-heading span {
-    font-family: "JetBrains Mono", monospace;
-    color: var(--film-color);
-    font-size: 0.8rem;
-  }
-  .evidence img {
-    width: 100%;
-    height: auto;
-    margin-top: 0.5rem;
-  }
-  .rights-gate {
-    background: repeating-linear-gradient(
-      -45deg,
-      transparent 0 8px,
-      var(--border-subtle) 8px 9px
-    );
-    border: 1px dashed var(--border-medium);
-    padding: 0.8rem;
-    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.45rem;
-    font-size: 0.8rem;
-    line-height: 1.5;
-  }
-  a {
-    color: var(--accent-primary);
-  }
-  .spec-section-header {
-    margin-top: 0.9rem;
-    margin-bottom: 0.5rem;
-  }
-  .spec-section-header h4 {
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--text-secondary);
-  }
-  .tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0.4rem 0;
-  }
-  .app-tag {
-    font-size: 0.76rem;
-    padding: 0.25rem 0.55rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 5px;
-    color: var(--text-primary);
-  }
-  .fine-print {
-    color: var(--text-secondary) !important;
-    font-size: 0.74rem !important;
-    line-height: 1.45 !important;
-    overflow-wrap: anywhere;
-    margin-top: 0.5rem;
-  }
-  .sources ul {
-    list-style: none;
-    display: grid;
-    gap: 0.55rem;
-  }
-  .sources li {
-    display: flex;
-    flex-direction: column;
-  }
-  .sources li span {
-    color: var(--text-muted);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.74rem;
-  }
-  .empty-state {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: var(--text-muted);
-    padding: 2rem;
-  }
-  .empty-icon {
-    margin-bottom: 1rem;
-    opacity: 0.5;
-  }
-  .empty-state p {
-    max-width: 220px;
-    font-size: 0.875rem;
-    line-height: 1.5;
   }
 
-  /* Datasheet Card */
-  .datasheet-card {
-    background: var(--bg-card);
-    border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, transparent);
-    border-radius: 8px;
-    padding: 0.9rem 0.95rem;
-    margin: 0.85rem 0;
+  .spec-grid > div {
+    padding: 0.48rem 0.6rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
   }
-  .datasheet-card-header {
+
+  .spec-grid dt {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .spec-grid dd {
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-top: 0.12rem;
+  }
+
+  .dossier-block {
+    padding: 0.75rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .block-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
   }
-  .datasheet-card-title {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent-primary);
-    font-weight: 600;
-  }
-  .datasheet-code-badge {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.14rem 0.45rem;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
-    color: var(--accent-primary);
-    border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
-  }
-  .datasheet-title-text {
-    font-size: 0.86rem;
+
+  .block-head h4 {
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--text-primary);
-    margin: 0.45rem 0 0.25rem;
-    line-height: 1.4;
+    margin: 0;
   }
-  .datasheet-notes-text {
-    font-size: 0.81rem;
+
+  .basis-pill,
+  .delta-badge {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    padding: 0.12rem 0.42rem;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
     color: var(--text-secondary);
-    line-height: 1.5;
-    margin: 0.25rem 0 0.65rem;
   }
-  .datasheet-action-row {
+
+  .delta-badge {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary-border);
+    background: var(--accent-primary-tint);
+  }
+
+  .doc-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .block-copy {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .hue-bars {
     display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .hue-row {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) 38px;
     align-items: center;
     gap: 0.45rem;
-    margin-top: 0.55rem;
-    flex-wrap: wrap;
   }
-  .datasheet-action-btn {
+
+  .hue-code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .hue-track {
+    position: relative;
+    height: 7px;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .hue-ref-mark {
+    position: absolute;
+    left: 62.5%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border-strong);
+    z-index: 2;
+  }
+
+  .hue-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+  }
+
+  .hue-val {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+
+  .delta-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+
+  .delta-track {
+    position: relative;
+    height: 12px;
+    background: var(--bg-scope);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .delta-center {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: var(--border-strong);
+    z-index: 2;
+  }
+
+  .delta-fill {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    border-radius: 4px;
+  }
+
+  .delta-fill.negative {
+    background: var(--accent-secondary);
+  }
+
+  .delta-fill.positive {
+    background: var(--accent-primary);
+  }
+
+  .delta-fill.unresolved {
+    background: var(--accent-primary-tint);
+    border: 1px dashed var(--accent-primary);
+  }
+
+  .delta-axis {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--text-muted);
+  }
+
+  .delta-meta-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .timestamp-link {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+  }
+
+  .fine-note {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.15rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    justify-content: center;
+    padding: 0.38rem 0.68rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .btn-primary {
+    background: var(--accent-primary);
+    color: var(--accent-primary-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-primary-hover);
+    color: var(--accent-primary-ink);
+  }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border-medium);
+    color: var(--text-secondary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .supp-list {
+    margin-top: 0.25rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .supp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+  }
+
+  .inline-disclosure {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.4rem;
     font-size: 0.76rem;
-    font-weight: 500;
-    padding: 0.35rem 0.65rem;
-    border-radius: 5px;
-    text-decoration: none;
-    transition: all 0.15s ease;
   }
-  .datasheet-action-btn.primary {
-    background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
-    color: var(--accent-primary);
-    border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
+
+  .inline-disclosure.supporting {
+    padding: 0.65rem 0.75rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
   }
-  .datasheet-action-btn.primary:hover {
-    background: color-mix(in srgb, var(--accent-primary) 30%, transparent);
-    color: #ffffff;
-    border-color: color-mix(in srgb, var(--accent-primary) 60%, transparent);
+
+  .inline-disclosure summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-primary);
+    user-select: none;
   }
-  .datasheet-action-btn.secondary {
+
+  .disclosure-body {
+    margin-top: 0.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    color: var(--text-secondary);
+  }
+
+  .disclosure-body ul {
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sub-heading {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .tag-pill {
+    font-size: 0.71rem;
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-full);
     background: var(--bg-elevated);
     color: var(--text-secondary);
+  }
+
+  .obs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .obs-list > div {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 0.45rem;
+  }
+
+  .obs-list dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: capitalize;
+  }
+
+  .obs-list dd {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .evidence-img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
   }
-  .datasheet-action-btn.secondary:hover {
+
+  .rights-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
     background: var(--bg-card);
-    color: var(--text-primary);
-    border-color: var(--border-medium);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    font-size: 0.74rem;
+  }
+
+  .source-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .source-kind {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .source-row {
+    font-size: 0.73rem;
   }
 </style>

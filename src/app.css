@@ -1,73 +1,83 @@
 /* Use native fonts on phones; keep optional local typefaces on wider screens. */
 @media (min-width: 769px) {
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: optional;
-  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: optional;
+    src: url('/fonts/inter-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
 
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: optional;
-  src: url('/fonts/inter-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: optional;
+    src: url('/fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
 
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: optional;
-  src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: optional;
+    src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
 
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: optional;
-  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: optional;
+    src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
 }
 
 /* ========================================
-   DARK THEME (Default)
+   CALIBRATED DARKROOM (Default Dark Theme)
+   Neutral achromatic surfaces so color charts
+   are judged without simultaneous contrast bias.
    ======================================== */
 :root {
   color-scheme: dark;
-  --site-header-height: 56px;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --site-header-height: 54px;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Background Colors */
-  --bg-primary: #0d0d12;
-  --bg-secondary: #141419;
-  --bg-card: #1a1a22;
-  --bg-card-hover: #22222d;
-  --bg-elevated: #252530;
+  /* Neutral Darkroom Surfaces */
+  --bg-primary: #10100f;
+  --bg-secondary: #161615;
+  --bg-card: #1b1b19;
+  --bg-card-hover: #222220;
+  --bg-elevated: #282825;
+  --bg-scope: #0c0c0b;
 
-  /* Text Colors */
-  --text-primary: #f5f5f7;
-  --text-secondary: #b0b0bc;
-  --text-muted: #8d8d9b;
+  /* Ink Hierarchy (all body/muted >= 4.5:1 on surfaces) */
+  --text-primary: #f2f1ed;
+  --text-secondary: #b6b4ad;
+  --text-muted: #8f8d85;
 
-  /* Accent Colors */
+  /* Primary Violet Accent (echoes Portra canister mark) */
   --accent-primary: #8b5cf6;
   --accent-primary-hover: #a78bfa;
-  --accent-secondary: #06b6d4;
-  --accent-success: #10b981;
-  --accent-warning: #f59e0b;
-  --accent-danger: #ef4444;
+  --accent-primary-ink: #ffffff;
+  --accent-primary-tint: rgba(139, 92, 246, 0.14);
+  --accent-primary-border: rgba(139, 92, 246, 0.36);
 
-  /* Film Color Palette */
+  /* Semantic Status & Technical Data Accents */
+  --accent-secondary: #4fb0c1;
+  --accent-success: #34b37e;
+  --accent-warning: #f59e0b;
+  --accent-warning-tint: rgba(245, 158, 11, 0.12);
+  --accent-warning-border: rgba(245, 158, 11, 0.34);
+  --accent-danger: #e0524c;
+
+  /* Spectrum Reference Channels (R/Y/G/C/B/M) */
   --film-red: #ef4444;
   --film-yellow: #eab308;
   --film-green: #22c55e;
@@ -75,38 +85,31 @@
   --film-blue: #3b82f6;
   --film-magenta: #d946ef;
 
-  /* Comparison Palette */
-  --comparison-1: #ef4444;
-  --comparison-2: #f59e0b;
-  --comparison-3: #8b5cf6;
+  /* Comparison Series Palette (RGB Emulsion Tri-Pack — distinct from amber UI) */
+  --comparison-1: #e5484d;
+  --comparison-2: #3b9eff;
+  --comparison-3: #30b983;
 
-  /* Chart Colors */
-  --chart-reference: #6b7280;
-  --chart-film-1: #ef4444;
-  --chart-film-2: #f59e0b;
-  --chart-film-3: #8b5cf6;
-  --chart-grid: rgba(255, 255, 255, 0.06);
-  --chart-axis: rgba(255, 255, 255, 0.08);
+  /* Chart Graticule & Reference */
+  --chart-reference: #807e77;
+  --chart-film-1: #e5484d;
+  --chart-film-2: #3b9eff;
+  --chart-film-3: #30b983;
+  --chart-grid: rgba(242, 241, 237, 0.08);
+  --chart-axis: rgba(242, 241, 237, 0.16);
 
-  /* Borders & Shadows */
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-medium: rgba(255, 255, 255, 0.12);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+  /* Hairline Borders & Controlled Elevation */
+  --border-subtle: rgba(242, 241, 237, 0.08);
+  --border-medium: rgba(242, 241, 237, 0.16);
+  --border-strong: rgba(242, 241, 237, 0.26);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.48);
 
-  /* Glass Effect */
-  --glass-bg: rgba(20, 20, 28, 0.75);
+  /* Chrome Surface */
+  --chrome-bg: rgba(16, 16, 15, 0.94);
 
-  /* Chart gradient background */
-  --chart-gradient-end: rgba(26, 26, 34, 0.5);
-
-  /* Gradient Overlays */
-  --gradient-primary: radial-gradient(ellipse at 20% 0%, rgba(139, 92, 246, 0.09) 0%, transparent 50%);
-  --gradient-secondary: radial-gradient(ellipse at 80% 100%, rgba(6, 182, 212, 0.06) 0%, transparent 50%);
-
-  /* Spacing */
+  /* Spacing Scale */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -114,85 +117,88 @@
   --space-xl: 2rem;
   --space-2xl: 3rem;
 
-  /* Border Radius */
+  /* Controlled Corner Radii */
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-lg: 12px;
   --radius-full: 9999px;
 
-  /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
-  --transition-slow: 400ms ease;
+  /* Responsive State Motion (150-220ms) */
+  --transition-fast: 140ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 210ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* ========================================
-   LIGHT THEME
+   5000K LIGHTBOX (Light Theme)
+   Archival neutral paper ground for daylight viewing.
    ======================================== */
 :root.light {
   color-scheme: light;
-  /* Background Colors */
-  --bg-primary: #f8f9fc;
-  --bg-secondary: #ffffff;
+
+  /* 5000K Viewing-Table Surfaces */
+  --bg-primary: #f4f3ee;
+  --bg-secondary: #faf9f6;
   --bg-card: #ffffff;
-  --bg-card-hover: #f3f4f6;
-  --bg-elevated: #e5e7eb;
+  --bg-card-hover: #f2f0e9;
+  --bg-elevated: #eae8e0;
+  --bg-scope: #f7f6f1;
 
-  /* Text Colors */
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #5f6674;
+  /* Carbon Ink Hierarchy */
+  --text-primary: #171614;
+  --text-secondary: #4a4842;
+  --text-muted: #65625b;
 
-  /* Accent Colors - slightly adjusted for light mode contrast */
+  /* Primary Violet Accent (Light mode contrast tuned) */
   --accent-primary: #7c3aed;
   --accent-primary-hover: #6d28d9;
-  --accent-secondary: #0891b2;
-  --accent-success: #10b981;
-  --accent-warning: #f59e0b;
-  --accent-danger: #ef4444;
+  --accent-primary-ink: #ffffff;
+  --accent-primary-tint: rgba(124, 58, 237, 0.1);
+  --accent-primary-border: rgba(124, 58, 237, 0.3);
 
-  /* Film Color Palette */
+  /* Semantic Status & Technical Data Accents */
+  --accent-secondary: #0f7285;
+  --accent-success: #167c50;
+  --accent-warning: #b45309;
+  --accent-warning-tint: rgba(180, 83, 9, 0.1);
+  --accent-warning-border: rgba(180, 83, 9, 0.3);
+  --accent-danger: #c63530;
+
+  /* Spectrum Reference Channels */
   --film-red: #dc2626;
-  --film-yellow: #d97706;
-  --film-green: #16a34a;
-  --film-cyan: #0891b2;
-  --film-blue: #2563eb;
-  --film-magenta: #c026d3;
+  --film-yellow: #b45309;
+  --film-green: #15803d;
+  --film-cyan: #0e7490;
+  --film-blue: #1d4ed8;
+  --film-magenta: #a21caf;
 
-  /* Comparison Palette */
-  --comparison-1: #dc2626;
-  --comparison-2: #d97706;
-  --comparison-3: #7c3aed;
+  /* Comparison Series Palette */
+  --comparison-1: #c93338;
+  --comparison-2: #1d6fd8;
+  --comparison-3: #188253;
 
-  /* Chart Colors - increased contrast for light mode */
-  --chart-reference: #9ca3af;
-  --chart-film-1: #dc2626;
-  --chart-film-2: #d97706;
-  --chart-film-3: #7c3aed;
-  --chart-grid: rgba(0, 0, 0, 0.08);
-  --chart-axis: rgba(0, 0, 0, 0.14);
+  /* Chart Graticule & Reference */
+  --chart-reference: #716e66;
+  --chart-film-1: #c93338;
+  --chart-film-2: #1d6fd8;
+  --chart-film-3: #188253;
+  --chart-grid: rgba(23, 22, 20, 0.09);
+  --chart-axis: rgba(23, 22, 20, 0.18);
 
-  /* Borders & Shadows */
-  --border-subtle: rgba(0, 0, 0, 0.06);
-  --border-medium: rgba(0, 0, 0, 0.12);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
-  --shadow-glow: 0 0 40px rgba(124, 58, 237, 0.1);
+  /* Hairline Borders & Controlled Elevation */
+  --border-subtle: rgba(23, 22, 20, 0.09);
+  --border-medium: rgba(23, 22, 20, 0.17);
+  --border-strong: rgba(23, 22, 20, 0.28);
+  --shadow-sm: 0 1px 4px rgba(23, 22, 20, 0.07);
+  --shadow-md: 0 4px 14px rgba(23, 22, 20, 0.09);
+  --shadow-lg: 0 10px 28px rgba(23, 22, 20, 0.13);
 
-  /* Glass Effect */
-  --glass-bg: rgba(255, 255, 255, 0.85);
-
-  /* Gradient Overlays */
-  --gradient-primary: radial-gradient(ellipse at 20% 0%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
-  --gradient-secondary: radial-gradient(ellipse at 80% 100%, rgba(6, 182, 212, 0.04) 0%, transparent 50%);
-
-  /* Chart gradient background */
-  --chart-gradient-end: rgba(255, 255, 255, 0);
+  /* Chrome Surface */
+  --chrome-bg: rgba(244, 243, 238, 0.95);
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -204,7 +210,8 @@ body {
   font-family: var(--font-body);
   background: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.6;
+  caret-color: var(--accent-primary);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--transition-base), color var(--transition-base);
@@ -219,32 +226,23 @@ body {
   }
 }
 
-/* Background gradient effect */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--gradient-primary), var(--gradient-secondary);
-  pointer-events: none;
-  z-index: 0;
-  transition: background var(--transition-slow);
+/* Calibrated Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-elevated) transparent;
 }
 
-/* Scrollbar Styling */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-elevated);
+  background: var(--border-medium);
   border-radius: var(--radius-full);
 }
 
@@ -252,7 +250,7 @@ body::before {
   background: var(--text-muted);
 }
 
-/* Typography */
+/* Typography Scale (Tight Operate/Read Steps) */
 h1,
 h2,
 h3,
@@ -261,30 +259,33 @@ h5,
 h6 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.24;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 2.25rem;
+  font-size: 1.85rem;
 }
 
 h2 {
-  font-size: 1.65rem;
+  font-size: 1.38rem;
 }
 
 h3 {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
 }
 
 h4 {
-  font-size: 1.1rem;
+  font-size: 0.98rem;
 }
 
 /* Links & Buttons */
 a {
   color: var(--accent-primary);
   text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
   transition: color var(--transition-fast);
 }
 
@@ -300,103 +301,25 @@ button {
   color: inherit;
 }
 
-:is(a, button, input, select, textarea, summary):focus-visible {
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-primary);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 button:disabled {
   cursor: not-allowed;
 }
 
-/* Card Component Base */
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  transition: all var(--transition-base);
-}
-
-.card:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-medium);
-}
-
-/* Glass Effect */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border-subtle);
-}
-
-/* Badge */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-xs) var(--space-sm);
-  font-size: 0.75rem;
-  font-weight: 500;
-  border-radius: var(--radius-full);
-  background: var(--bg-elevated);
-  color: var(--text-secondary);
-}
-
-.badge.accent {
-  background: rgba(139, 92, 246, 0.15);
-  color: var(--accent-primary);
-}
-
-/* Animation Keyframes */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.6;
-  }
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.3s ease-out forwards;
-}
-
 /* Utility Classes */
-.text-mono {
-  font-family: 'JetBrains Mono', monospace;
+.text-mono,
+code,
+kbd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Accessibility */
@@ -416,16 +339,16 @@ button:disabled {
   position: fixed;
   top: 8px;
   left: 16px;
-  transform: translateY(-150%);
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  padding: 10px 16px;
+  transform: translateY(-160%);
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  padding: 9px 14px;
   z-index: 10000;
-  border-radius: 6px;
-  font-size: 13px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-fast);
 }
 
 .skip-link:focus {
@@ -434,7 +357,7 @@ button:disabled {
 
 ::selection {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--accent-primary-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

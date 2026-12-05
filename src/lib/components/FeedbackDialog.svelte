@@ -423,7 +423,7 @@
 
   .topic-option.selected {
     border-color: var(--accent-primary);
-    background: rgba(139, 92, 246, 0.12);
+    background: var(--accent-primary-tint);
     color: var(--text-primary);
     font-weight: 500;
   }
@@ -476,7 +476,7 @@
   .form-field textarea:focus {
     outline: none;
     border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    box-shadow: 0 0 0 3px var(--accent-primary-tint);
   }
 
   .form-field textarea[aria-invalid="true"] {
@@ -509,14 +509,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 48px;
-    padding: 0.65rem 1.2rem;
+    min-height: 44px;
+    padding: 0.6rem 1.2rem;
     border-radius: var(--radius-sm);
     background: var(--accent-primary);
-    color: #ffffff;
-    font-size: 0.9rem;
+    color: var(--accent-primary-ink);
+    font-size: 0.88rem;
     font-weight: 600;
-    transition: background var(--transition-fast);
+    transition: background-color var(--transition-fast);
   }
 
   .submit-btn:hover {
