@@ -14,16 +14,23 @@
   const focusedId = $derived(filmId ?? readResearchState(page.url.searchParams).family);
   const film = $derived(researchFilmById.get(focusedId)!);
   const own = $derived(relationshipByFilmId.get(focusedId));
-  const edges = $derived([
-    ...(own
+
+  const parentEdges = $derived(
+    own
       ? own.targetIds.length
-        ? own.targetIds.map((id) => ({ id, relation: own, incoming: false }))
-        : [{ id: "", relation: own, incoming: false }]
-      : []),
-    ...stockRelationships
+        ? own.targetIds.map((id) => ({ id, relation: own }))
+        : [{ id: "", relation: own }]
+      : [],
+  );
+
+  const childEdges = $derived(
+    stockRelationships
       .filter((r) => r.filmId !== focusedId && r.targetIds.includes(focusedId))
-      .map((r) => ({ id: r.filmId, relation: r, incoming: true })),
-  ]);
+      .map((r) => ({ id: r.filmId, relation: r })),
+  );
+
+  const confirmedChildren = $derived(childEdges.filter((e) => e.relation.established));
+  const suspectedChildren = $derived(childEdges.filter((e) => !e.relation.established));
 
   function focus(id: string) {
     updateResearchUrl({ family: id });
@@ -31,125 +38,251 @@
 
   const featuredFamilies = [
     "kodak_vision3_500t",
-    "kodak_portra_400",
+    "kodak_vision3_250d",
     "kodak_aerocolor_iv_2460",
+    "kodak_portra_400",
     "kodak_ektachrome_100d",
-    "lomochrome_color_92",
     "cinestill_800t",
   ];
+
+  function countLinks(id: string): number {
+    const outgoing = relationshipByFilmId.get(id)?.targetIds.length ?? 0;
+    const incoming = stockRelationships.filter((r) => r.filmId !== id && r.targetIds.includes(id)).length;
+    return outgoing + incoming;
+  }
 </script>
 
 <div class="family-explorer">
-  <div class="section-heading">
-    <div>
-      <p class="kicker">RESPOOLS &amp; BASE FILMS</p>
-      <h2>Film family explorer</h2>
-    </div>
-    <p>Solid lines mark manufacturer-confirmed respools; dashed lines show suspected or community-discussed links.</p>
-  </div>
-
   {#if !filmId}
     <div class="toolbar-card family-toolbar">
-      <label class="family-select" style="margin:0;">
-        Select any film stock
-        <select
-          aria-label="Family explorer film"
-          value={focusedId}
-          onchange={(e) => focus(e.currentTarget.value)}
-        >
-          {#each researchFilms as f}
-            <option value={f.id}>{f.name}{f.scope !== "catalog" ? " · reference" : ""}</option>
-          {/each}
-        </select>
-      </label>
-      <div class="family-shortcuts">
-        <span class="kicker" style="margin-right:0.25rem;">POPULAR FAMILIES</span>
-        {#each featuredFamilies as id}
-          <button
-            type="button"
-            class="chip-btn"
-            class:active={focusedId === id}
-            onclick={() => focus(id)}
+      <div class="family-toolbar-top">
+        <label class="family-select" style="margin:0;">
+          Inspect film lineage
+          <select
+            aria-label="Family explorer film"
+            value={focusedId}
+            onchange={(e) => focus(e.currentTarget.value)}
           >
-            {researchFilmById.get(id)?.name}
-          </button>
+            {#each researchFilms as f}
+              <option value={f.id}>{f.name}{f.scope !== "catalog" ? " · reference" : ""}</option>
+            {/each}
+          </select>
+        </label>
+        <p class="family-legend">
+          <span><span class="line-key solid"></span> Confirmed respool</span>
+          <span><span class="line-key dashed"></span> Suspected / community-discussed</span>
+        </p>
+      </div>
+
+      <div class="family-shortcuts" role="group" aria-label="Major emulsion families">
+        {#each featuredFamilies as id}
+          {@const item = researchFilmById.get(id)}
+          {#if item}
+            <button
+              type="button"
+              class="chip-btn"
+              class:active={focusedId === id}
+              onclick={() => focus(id)}
+            >
+              {item.name}
+              <span class="chip-count tabular-nums">{countLinks(id)}</span>
+            </button>
+          {/if}
         {/each}
       </div>
     </div>
   {/if}
 
-  <p class="family-legend">
-    <span class="line-key solid"></span> Confirmed by manufacturer
-    <span class="line-key dashed"></span> Suspected or unconfirmed
-  </p>
-
-  <div class="family-root">
-    <span class="kicker">SELECTED FILM</span>
-    <h3>{film.name}</h3>
-    <p>{film.process} · {film.scope === "catalog" ? "Catalog film" : "Reference film"}</p>
-    <div class="card-actions" style="margin-top:0.65rem;">
-      <a class="card-link-primary" href={`/research/films/${film.id}`}>Full film research →</a>
-      <a href={`/research?view=resolution&film1=${film.id}`}>Compare resolution</a>
-    </div>
-  </div>
-
-  {#if edges.length}
-    <ul class="family-branches">
-      {#each edges as edge}
-        <li class:established={edge.relation.established}>
-          <span class="connection" aria-hidden="true"></span>
-          <div class="family-node">
-            <div class="node-top-row">
-              <p class="kicker">
-                {edge.incoming ? "RESPOOL OR VARIANT OF THIS FILM" : "BASE OR PARENT FILM"}
-              </p>
+  <!-- Parent / Base Stock Row -->
+  {#if parentEdges.length > 0}
+    <div class="lineage-tier">
+      <h3 class="tier-label">Parent / Base Emulsion</h3>
+      <div class="lineage-grid">
+        {#each parentEdges as edge}
+          {@const targetFilm = edge.id ? researchFilmById.get(edge.id) : undefined}
+          <article class="lineage-node" class:established={edge.relation.established} class:suspected={!edge.relation.established}>
+            <div class="node-head">
+              <div class="node-id-group">
+                {#if targetFilm?.image}
+                  <img src={targetFilm.image} alt="" width="34" height="34" class="node-thumb" loading="lazy" />
+                {/if}
+                <div>
+                  {#if edge.id && !filmId}
+                    <button type="button" class="node-button" onclick={() => focus(edge.id)}>
+                      {targetFilm?.name ?? edge.relation.candidate} ↗
+                    </button>
+                  {:else if edge.id}
+                    <a class="node-button" href={`/research?view=family&family=${edge.id}`}>
+                      {targetFilm?.name ?? edge.relation.candidate} ↗
+                    </a>
+                  {:else}
+                    <h4>{edge.relation.candidate}</h4>
+                  {/if}
+                  {#if targetFilm}
+                    <span class="node-meta">{targetFilm.manufacturer} · {targetFilm.process}</span>
+                  {/if}
+                </div>
+              </div>
               <span class="pill" class:established={edge.relation.established} class:proposed={!edge.relation.established}>
                 {edge.relation.label}
               </span>
             </div>
-            {#if edge.id && !filmId}
-              <button type="button" class="node-button" onclick={() => focus(edge.id)}>
-                {researchFilmById.get(edge.id)?.name ?? edge.relation.candidate} ↗
-              </button>
-            {:else if edge.id}
-              <a class="node-button" href={`/research?view=family&family=${edge.id}`}>
-                {researchFilmById.get(edge.id)?.name ?? edge.relation.candidate} ↗
-              </a>
-            {:else}
-              <h3>{edge.relation.candidate}</h3>
-            {/if}
-            <p>{edge.relation.finding}</p>
-            {#if edge.relation.userProposal}
-              <details>
-                <summary>Notes on this hypothesis</summary>
-                <p>{edge.relation.userProposal}</p>
-              </details>
-            {/if}
+            <p class="node-finding">{edge.relation.finding}</p>
             <details>
               <summary>Sources ({edge.relation.sourceIds.length})</summary>
               <ul>
-                {#each edge.relation.sourceIds as id}
-                  {@const source = researchSourceById.get(id)}
+                {#each edge.relation.sourceIds as sid}
+                  {@const source = researchSourceById.get(sid)}
                   {#if source}
                     <li><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a></li>
                   {/if}
                 {/each}
               </ul>
               {#if edge.relation.nextEvidence}
-                <p>What would confirm this: {edge.relation.nextEvidence}</p>
+                <p class="fine">What would confirm this: {edge.relation.nextEvidence}</p>
               {/if}
             </details>
-          </div>
-        </li>
-      {/each}
-    </ul>
-  {:else}
+          </article>
+        {/each}
+      </div>
+      <div class="tier-connector" class:dashed={!parentEdges.some((e) => e.relation.established)} aria-hidden="true"></div>
+    </div>
+  {/if}
+
+  <!-- Focused Hub Card -->
+  <div class="family-root">
+    <div class="root-identity">
+      {#if film.image}
+        <img src={film.image} alt={`${film.name} packaging`} width="48" height="48" class="root-thumb" loading="lazy" />
+      {/if}
+      <div>
+        <h3>{film.name}</h3>
+        <p class="root-meta">
+          {film.manufacturer} · {film.process} · {film.scope === "catalog" ? "Catalog film" : "Reference film"}
+        </p>
+      </div>
+    </div>
+    <div class="root-actions">
+      <a class="card-link-primary" href={`/research/films/${film.id}`}>Full research →</a>
+      <a href={`/?film=${film.id}`}>Compare color</a>
+      <a href={`/research?view=resolution&film1=${film.id}`}>Compare resolution</a>
+    </div>
+  </div>
+
+  <!-- Confirmed Respools / Variants -->
+  {#if confirmedChildren.length > 0}
+    <div class="lineage-tier">
+      <div class="tier-connector" aria-hidden="true"></div>
+      <h3 class="tier-label">Confirmed respools &amp; variants ({confirmedChildren.length})</h3>
+      <div class="lineage-grid">
+        {#each confirmedChildren as edge}
+          {@const childFilm = researchFilmById.get(edge.id)}
+          <article class="lineage-node established">
+            <div class="node-head">
+              <div class="node-id-group">
+                {#if childFilm?.image}
+                  <img src={childFilm.image} alt="" width="34" height="34" class="node-thumb" loading="lazy" />
+                {/if}
+                <div>
+                  {#if !filmId}
+                    <button type="button" class="node-button" onclick={() => focus(edge.id)}>
+                      {childFilm?.name ?? edge.id} ↗
+                    </button>
+                  {:else}
+                    <a class="node-button" href={`/research?view=family&family=${edge.id}`}>
+                      {childFilm?.name ?? edge.id} ↗
+                    </a>
+                  {/if}
+                  {#if childFilm}
+                    <span class="node-meta">{childFilm.manufacturer} · {childFilm.process}</span>
+                  {/if}
+                </div>
+              </div>
+              <span class="pill established">{edge.relation.label}</span>
+            </div>
+            <p class="node-finding">{edge.relation.finding}</p>
+            <details>
+              <summary>Sources ({edge.relation.sourceIds.length})</summary>
+              <ul>
+                {#each edge.relation.sourceIds as sid}
+                  {@const source = researchSourceById.get(sid)}
+                  {#if source}
+                    <li><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a></li>
+                  {/if}
+                {/each}
+              </ul>
+            </details>
+          </article>
+        {/each}
+      </div>
+    </div>
+  {/if}
+
+  <!-- Suspected / Community-Discussed Links -->
+  {#if suspectedChildren.length > 0}
+    <div class="lineage-tier">
+      <div class="tier-connector dashed" aria-hidden="true"></div>
+      <h3 class="tier-label">Suspected or unconfirmed links ({suspectedChildren.length})</h3>
+      <div class="lineage-grid">
+        {#each suspectedChildren as edge}
+          {@const childFilm = researchFilmById.get(edge.id)}
+          <article class="lineage-node suspected">
+            <div class="node-head">
+              <div class="node-id-group">
+                {#if childFilm?.image}
+                  <img src={childFilm.image} alt="" width="34" height="34" class="node-thumb" loading="lazy" />
+                {/if}
+                <div>
+                  {#if !filmId}
+                    <button type="button" class="node-button" onclick={() => focus(edge.id)}>
+                      {childFilm?.name ?? edge.id} ↗
+                    </button>
+                  {:else}
+                    <a class="node-button" href={`/research?view=family&family=${edge.id}`}>
+                      {childFilm?.name ?? edge.id} ↗
+                    </a>
+                  {/if}
+                  {#if childFilm}
+                    <span class="node-meta">{childFilm.manufacturer} · {childFilm.process}</span>
+                  {/if}
+                </div>
+              </div>
+              <span class="pill proposed">{edge.relation.label}</span>
+            </div>
+            <p class="node-finding">{edge.relation.finding}</p>
+            {#if edge.relation.userProposal}
+              <details>
+                <summary>Hypothesis notes</summary>
+                <p>{edge.relation.userProposal}</p>
+              </details>
+            {/if}
+            <details>
+              <summary>Sources ({edge.relation.sourceIds.length})</summary>
+              <ul>
+                {#each edge.relation.sourceIds as sid}
+                  {@const source = researchSourceById.get(sid)}
+                  {#if source}
+                    <li><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a></li>
+                  {/if}
+                {/each}
+              </ul>
+              {#if edge.relation.nextEvidence}
+                <p class="fine">What would confirm this: {edge.relation.nextEvidence}</p>
+              {/if}
+            </details>
+          </article>
+        {/each}
+      </div>
+    </div>
+  {/if}
+
+  {#if parentEdges.length === 0 && childEdges.length === 0}
     <p class="empty-message">
-      We don't have a recorded base film for {film.name}. That doesn't necessarily mean its emulsion is completely unique—just that no confirmed link is documented here.
+      No recorded base film or respool links for {film.name}. That does not guarantee an exclusive emulsion—only that no documented link is recorded here.
     </p>
   {/if}
 
   <p class="fine" style="margin-top:1.25rem;">
-    A solid line means the brand confirmed a shared base film—it doesn't guarantee identical resolution, coating batch, or C-41 vs. ECN-2 results.
+    Solid connections denote brand-confirmed shared base films; they do not imply identical coating batch, remjet state, or C-41 vs. ECN-2 output.
   </p>
 </div>

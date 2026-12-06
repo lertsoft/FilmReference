@@ -11,9 +11,12 @@
 
   let { selectedFilms, showReference }: Props = $props();
 
-  const colors = ["#ef4444", "#f59e0b", "#8b5cf6"];
+  const slotColors = [
+    "var(--comparison-1)",
+    "var(--comparison-2)",
+    "var(--comparison-3)",
+  ];
 
-  // Reference benchmarks derived directly from sourced PARVEC Part 1 film records
   const benchmarkFilms = filmStocks
     .filter((f) => f.rendition?.overallSaturationDelta)
     .map((f) => {
@@ -27,7 +30,7 @@
           m.unit === "percent-difference-magnitude"
             ? "Sign unresolved in narration"
             : f.verificationStatus === "conflicting"
-              ? "Spoken increase; ranking chart uses unsigned Mean Absolute Difference"
+              ? "Spoken increase; ranking chart uses unsigned MAD"
               : "Reported decrease",
       };
     })
@@ -36,8 +39,7 @@
   let showBenchmarks = $state(false);
 
   function getBarWidth(value: number): number {
-    // Range is roughly -25% to +15%
-    return Math.min(100, Math.abs(value) * 3.5);
+    return Math.min(48, Math.abs(value) * 1.9);
   }
 </script>
 
@@ -48,109 +50,97 @@
       <p class="subtitle">{$t.digitalTargetBaseline}</p>
     </div>
     <button
+      type="button"
       class="benchmark-toggle"
+      class:active={showBenchmarks}
       onclick={() => (showBenchmarks = !showBenchmarks)}
       aria-expanded={showBenchmarks}
     >
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M3 3v18h18" />
-        <path d="M18 9l-5 5-4-4-4 4" />
-      </svg>
-      <span>{showBenchmarks ? "Hide all 6 benchmarks" : "Show all 6 benchmarks"}</span>
+      <span>{showBenchmarks ? "Hide 6 PARVEC benchmarks" : "Show all 6 PARVEC benchmarks"}</span>
     </button>
   </header>
 
-  <!-- Visual Scale Indicator -->
   <div class="scale-bar" aria-hidden="true">
-    <div class="scale-label left">-25% desaturated</div>
-    <div class="scale-center-line">
-      <span class="center-marker">0% (Digital Target)</span>
-    </div>
-    <div class="scale-label right">+15% saturated</div>
+    <span class="scale-tick left">-25% desaturated</span>
+    <span class="scale-tick center">0% baseline</span>
+    <span class="scale-tick right">+15% saturated</span>
   </div>
 
   <div class="bars-list">
-    <!-- Reference Baseline Row if enabled -->
     {#if showReference}
       <div class="film-row reference-row">
         <div class="film-meta">
-          <span class="film-badge reference-badge">Baseline</span>
-          <span class="film-title">{$t.digitalTargetBaseline}</span>
+          <span class="reference-badge">0.0%</span>
+          <span class="film-title">Digital Target</span>
         </div>
         <div class="bar-track">
           <div class="center-zero"></div>
           <div class="reference-point" title="Control capture under high-CRI light"></div>
         </div>
         <div class="metric-col">
-          <span class="metric-val zero">0.0%</span>
-          <span class="metric-sub">Normalized</span>
+          <span class="metric-val zero tabular-nums">0.0%</span>
+          <span class="metric-sub">Baseline</span>
         </div>
       </div>
     {/if}
 
-    <!-- Selected Films Rows -->
     {#each selectedFilms as film, i}
       {@const metric = film.rendition?.overallSaturationDelta}
-      <div class="film-row" style="--film-accent: {colors[i]}">
+      <div class="film-row">
         <div class="film-meta">
-          <span class="film-indicator-dot" style="background: {colors[i]}"></span>
+          <span class="film-indicator-dot" style="background: {slotColors[i]}"></span>
           <div class="name-block">
             <span class="film-title">{film.name}</span>
-            <span class="film-sub">{film.speed.label} · {film.manufacturer}</span>
+            <span class="film-sub">{film.speed.label} · {film.process}</span>
           </div>
         </div>
 
         <div class="bar-track">
           <div class="center-zero"></div>
-
           {#if metric}
             {#if metric.unit === "percent-delta"}
               {#if metric.value < 0}
-                <!-- Negative Delta Bar: extends left from center -->
                 <div
                   class="bar negative"
-                  style="width: {getBarWidth(metric.value)}%; background: {colors[i]}"
+                  style="width: {getBarWidth(metric.value)}%; background: {slotColors[i]}"
                 >
-                  <span class="bar-inner-label">{metric.value}%</span>
+                  <span class="bar-inner-label tabular-nums">{metric.value}%</span>
                 </div>
               {:else}
-                <!-- Positive Delta Bar: extends right from center -->
                 <div
                   class="bar positive"
-                  style="width: {getBarWidth(metric.value)}%; background: {colors[i]}"
+                  style="width: {getBarWidth(metric.value)}%; background: {slotColors[i]}"
                 >
-                  <span class="bar-inner-label">+{metric.value}%</span>
+                  <span class="bar-inner-label tabular-nums">+{metric.value}%</span>
                 </div>
               {/if}
             {:else}
-              <!-- Unresolved Magnitude: symmetric indicator -->
               <div class="unresolved-indicator">
-                <span class="unresolved-span" style="width: {getBarWidth(metric.value) * 1.5}%">
-                  ↔ ±{metric.value}% (sign unresolved)
+                <span class="unresolved-span tabular-nums">
+                  ±{metric.value}% (sign unresolved)
                 </span>
               </div>
             {/if}
           {:else}
-            <!-- No aggregate published -->
             <div class="no-data-track">
-              <span>{film.verificationStatus === "spec-only" ? "Spec-only (no study)" : "No published aggregate in Part 1"}</span>
+              <span>{film.verificationStatus === "spec-only" ? "Spec-only (no color study)" : "No published aggregate in Part 1"}</span>
             </div>
           {/if}
         </div>
 
         <div class="metric-col">
           {#if metric}
-            <span class="metric-val" style="color: {colors[i]}">
+            <span class="metric-val tabular-nums" style="color: {slotColors[i]}">
               {formatMeasurement(metric)}
             </span>
-            {#if metric.timestampSeconds}
+            {#if typeof metric.timestampSeconds === "number"}
               <a
                 class="source-link"
                 href={`${sourceById.get(metric.sourceId)?.url}&t=${metric.timestampSeconds}s`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Source {Math.floor(metric.timestampSeconds / 60)}:{String(metric.timestampSeconds % 60).padStart(2, "0")} ↗
+                {Math.floor(metric.timestampSeconds / 60)}:{String(metric.timestampSeconds % 60).padStart(2, "0")} ↗
               </a>
             {/if}
           {:else}
@@ -161,25 +151,30 @@
       </div>
     {:else}
       <div class="empty-state">
-        <p>Select up to 3 films on the left to compare saturation against the reference.</p>
+        <p>Select up to three film stocks on the left to compare reported saturation changes.</p>
       </div>
     {/each}
   </div>
 
-  <!-- Optional All 6 Benchmarks Table -->
   {#if showBenchmarks}
     <div class="benchmarks-drawer">
-      <h5>All 6 Author-Reported Benchmarks (PARVEC Part 1)</h5>
-      <p class="benchmarks-caption">
-        These are the only overall figures reported in the video (28:52–29:33). The other 8 films in the test only had visual vectorscopes published.
-      </p>
+      <h5>All 6 Author-Reported Benchmarks (PARVEC Part 1, 28:52–29:33)</h5>
       <div class="benchmarks-grid">
         {#each benchmarkFilms as bench}
           <div class="benchmark-item">
             <div class="bench-header">
               <strong>{bench.name}</strong>
-              <span class="bench-delta" class:negative={bench.delta < 0} class:positive={bench.delta > 0 && bench.unit === "percent-delta"} class:unresolved={bench.unit === "percent-difference-magnitude"}>
-                {bench.unit === "percent-difference-magnitude" ? `±${bench.delta}%` : (bench.delta > 0 ? `+${bench.delta}%` : `${bench.delta}%`)}
+              <span
+                class="bench-delta tabular-nums"
+                class:negative={bench.delta < 0}
+                class:positive={bench.delta > 0 && bench.unit === "percent-delta"}
+                class:unresolved={bench.unit === "percent-difference-magnitude"}
+              >
+                {bench.unit === "percent-difference-magnitude"
+                  ? `±${bench.delta}%`
+                  : bench.delta > 0
+                    ? `+${bench.delta}%`
+                    : `${bench.delta}%`}
               </span>
             </div>
             <p class="bench-note">{bench.note}</p>
@@ -189,11 +184,12 @@
     </div>
   {/if}
 
-  <footer class="chart-footer">
-    <div class="scientific-note">
-      <strong>How to read these numbers:</strong> Relative saturation change is <code>100 * (S_film / S_ref - 1)</code>. Negative scores (like Portra 400 at -18%) mean the film rendered less saturated than the digital baseline. ColorPlus and Lomography 400 are marked "sign unresolved" because the video's narration and ranking graphic don't clarify + vs. -.
-    </div>
-  </footer>
+  <details class="delta-disclosure">
+    <summary>Formula &amp; measurement notes</summary>
+    <p>
+      Relative saturation change is <code>100 * (S_film / S_ref - 1)</code>. Negative values (e.g., Portra 400 at -18%) indicate lower saturation than the digital control target. ColorPlus and Lomography 400 are marked sign-unresolved because narration and graphic polarity were ambiguous.
+    </p>
+  </details>
 </div>
 
 <style>
@@ -201,116 +197,112 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 0.2rem 0;
+    gap: 0.65rem;
+    padding: 0.15rem 0;
   }
 
   .chart-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    padding-bottom: 0.55rem;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--border-subtle);
   }
 
   .header-titles h4 {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--text-primary);
-    margin: 0 0 0.2rem;
-  }
-
-  .subtitle {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
     margin: 0;
   }
 
+  .subtitle {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin: 0.1rem 0 0;
+  }
+
   .benchmark-toggle {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.72rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sm);
+    padding: 0.34rem 0.65rem;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .benchmark-toggle:hover,
+  .benchmark-toggle.active {
+    background: var(--accent-primary-tint);
+    border-color: var(--accent-primary-border);
     color: var(--accent-primary);
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: 6px;
-    padding: 0.35rem 0.65rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
   }
 
-  .benchmark-toggle:hover {
-    background: rgba(139, 92, 246, 0.2);
-  }
-
-  /* Scale indicator bar */
   .scale-bar {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    padding: 0.25rem 1rem;
+    padding: 0.25rem 0.75rem;
     font-size: 0.68rem;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-muted);
-    background: var(--bg-card);
-    border-radius: 6px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
   }
 
-  .scale-label.left {
+  .scale-tick.left {
     text-align: left;
-    color: #38bdf8;
+    color: var(--accent-secondary);
   }
 
-  .scale-label.right {
-    text-align: right;
-    color: #f59e0b;
-  }
-
-  .scale-center-line {
+  .scale-tick.center {
     text-align: center;
     color: var(--text-primary);
     font-weight: 600;
   }
 
-  /* Bars List */
+  .scale-tick.right {
+    text-align: right;
+    color: var(--accent-primary);
+  }
+
   .bars-list {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    margin-top: 0.25rem;
+    gap: 0.55rem;
   }
 
   .film-row {
     display: grid;
-    grid-template-columns: 180px 1fr 110px;
+    grid-template-columns: 165px minmax(0, 1fr) 88px;
     align-items: center;
-    gap: 1rem;
-    padding: 0.85rem 1rem;
-    background: var(--bg-card);
-    border-radius: 8px;
+    gap: 0.85rem;
+    padding: 0.65rem 0.8rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
-  .film-row:hover {
-    background: var(--bg-card-hover);
-    border-color: var(--border-medium);
+  .reference-row {
+    background: transparent;
+    border-style: dashed;
   }
 
   .film-meta {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.55rem;
     min-width: 0;
   }
 
   .film-indicator-dot {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     flex-shrink: 0;
   }
@@ -322,7 +314,7 @@
   }
 
   .film-title {
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     font-weight: 600;
     color: var(--text-primary);
     white-space: nowrap;
@@ -331,17 +323,25 @@
   }
 
   .film-sub {
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
   }
 
-  /* Bar track & center line */
+  .reference-badge {
+    font-size: 0.65rem;
+    font-family: var(--font-mono);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    padding: 0.12rem 0.36rem;
+    border-radius: 4px;
+  }
+
   .bar-track {
     position: relative;
-    height: 32px;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 6px;
+    height: 28px;
+    background: var(--bg-scope);
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -353,8 +353,8 @@
     left: 50%;
     top: 0;
     bottom: 0;
-    width: 2px;
-    background: rgba(255, 255, 255, 0.2);
+    width: 1.5px;
+    background: var(--border-strong);
     z-index: 2;
   }
 
@@ -363,26 +363,11 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 12px;
-    height: 12px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background: #6b7280;
-    border: 2px solid #9ca3af;
+    background: var(--chart-reference);
     z-index: 3;
-  }
-
-  .reference-row {
-    background: transparent;
-    border-style: dashed;
-  }
-
-  .reference-badge {
-    font-size: 0.62rem;
-    font-family: 'JetBrains Mono', monospace;
-    background: rgba(107, 114, 128, 0.2);
-    color: #9ca3af;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
   }
 
   .bar {
@@ -392,9 +377,9 @@
     border-radius: 4px;
     display: flex;
     align-items: center;
-    padding: 0 0.5rem;
+    padding: 0 0.4rem;
     z-index: 1;
-    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: width var(--transition-base);
   }
 
   .bar.negative {
@@ -412,11 +397,10 @@
   }
 
   .bar-inner-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     font-weight: 700;
     color: #ffffff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
   }
 
   .unresolved-indicator {
@@ -428,14 +412,13 @@
 
   .unresolved-span {
     display: inline-block;
-    padding: 0.2rem 0.5rem;
-    background: rgba(245, 158, 11, 0.18);
-    border: 1px dashed #f59e0b;
+    padding: 0.14rem 0.45rem;
+    background: var(--accent-primary-tint);
+    border: 1px dashed var(--accent-primary);
     border-radius: 4px;
-    color: #fbbf24;
+    color: var(--accent-primary);
     font-size: 0.65rem;
-    font-family: 'JetBrains Mono', monospace;
-    text-align: center;
+    font-family: var(--font-mono);
     white-space: nowrap;
   }
 
@@ -443,11 +426,9 @@
     width: 100%;
     text-align: center;
     color: var(--text-muted);
-    font-size: 0.68rem;
-    font-style: italic;
+    font-size: 0.69rem;
   }
 
-  /* Metric column */
   .metric-col {
     display: flex;
     flex-direction: column;
@@ -456,124 +437,128 @@
   }
 
   .metric-val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.88rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
     font-weight: 700;
   }
 
-  .metric-val.zero {
-    color: #9ca3af;
-  }
-
+  .metric-val.zero,
   .metric-val.muted {
     color: var(--text-muted);
   }
 
   .metric-sub {
-    font-size: 0.62rem;
+    font-size: 0.65rem;
     color: var(--text-muted);
   }
 
   .source-link {
-    font-size: 0.62rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     color: var(--accent-primary);
-    text-decoration: none;
-    margin-top: 0.15rem;
   }
 
   .source-link:hover {
     text-decoration: underline;
   }
 
-  /* Benchmarks drawer */
   .benchmarks-drawer {
-    margin-top: 0.5rem;
-    padding: 1rem;
+    padding: 0.85rem;
     background: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
   }
 
   .benchmarks-drawer h5 {
-    font-size: 0.8rem;
-    margin: 0 0 0.25rem;
+    font-size: 0.78rem;
+    margin: 0 0 0.55rem;
     color: var(--text-primary);
-  }
-
-  .benchmarks-caption {
-    font-size: 0.7rem;
-    color: var(--text-secondary);
-    margin: 0 0 0.75rem;
-    line-height: 1.4;
   }
 
   .benchmarks-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.45rem;
   }
 
   .benchmark-item {
-    padding: 0.6rem;
+    padding: 0.55rem 0.65rem;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
   }
 
   .bench-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 0.4rem;
     font-size: 0.75rem;
   }
 
   .bench-delta {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-weight: 700;
   }
 
-  .bench-delta.negative { color: #38bdf8; }
-  .bench-delta.positive { color: #f59e0b; }
-  .bench-delta.unresolved { color: #fbbf24; }
+  .bench-delta.negative {
+    color: var(--accent-secondary);
+  }
+
+  .bench-delta.positive,
+  .bench-delta.unresolved {
+    color: var(--accent-primary);
+  }
 
   .bench-note {
-    font-size: 0.62rem;
+    font-size: 0.66rem;
     color: var(--text-muted);
-    margin: 0.25rem 0 0;
+    margin: 0.2rem 0 0;
   }
 
-  .chart-footer {
+  .delta-disclosure {
     border-top: 1px solid var(--border-subtle);
-    padding-top: 0.75rem;
-  }
-
-  .scientific-note {
-    font-size: 0.68rem;
-    line-height: 1.5;
+    padding-top: 0.4rem;
+    font-size: 0.74rem;
     color: var(--text-muted);
   }
 
-  .scientific-note code {
-    font-family: 'JetBrains Mono', monospace;
-    background: var(--bg-card);
+  .delta-disclosure summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .delta-disclosure p {
+    margin-top: 0.35rem;
+    line-height: 1.5;
+  }
+
+  .delta-disclosure code {
+    font-size: 0.72rem;
+    background: var(--bg-secondary);
     padding: 0.1rem 0.3rem;
-    border-radius: 3px;
+    border-radius: 4px;
+    color: var(--text-primary);
   }
 
   .empty-state {
-    padding: 2rem;
+    padding: 2rem 1rem;
     text-align: center;
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 720px) {
     .film-row {
       grid-template-columns: 1fr;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
+
     .metric-col {
-      align-items: flex-start;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
       text-align: left;
     }
   }
